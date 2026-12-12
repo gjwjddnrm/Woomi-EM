@@ -54,6 +54,9 @@ for _o, _n in _m9.PAIRS: B = rep(B, _o, _n)
 # 화기작업: 허가서 PDF의 작업자 명단·화기작업자 읽기
 _spW = _u2.spec_from_file_location("patch_hotwork_workers", HERE / "patch_hotwork_workers.py"); _mW = _u2.module_from_spec(_spW); _spW.loader.exec_module(_mW)
 for _o, _n in _mW.PAIRS: B = rep(B, _o, _n)
+# 소방안전관리자 이름 바꾸면 바로 반영 (화기작업 쪽)
+_spM = _u2.spec_from_file_location("patch_mgrname", HERE / "patch_mgrname.py"); _mM = _u2.module_from_spec(_spM); _spM.loader.exec_module(_mM)
+for _o, _n in _mM.PAIRS_B: B = rep(B, _o, _n)
 # 보안: 그림 주소 src="${…}" 는 모두 검사·이스케이프 (조작된 백업으로 속성 탈출 → 화면 위조 차단)
 import re as _re
 def _wsrc(t, need):
@@ -166,6 +169,7 @@ for _o, _n in _mS2.PAIRS: s = rep(s, _o, _n)
 # 안전점검: 별지 9 소방시설 오동작 관리대장 (날짜별 기록의 마지막 장)
 _spB9 = _u.spec_from_file_location("patch_b9", HERE / "patch_b9.py"); _mB9 = _u.module_from_spec(_spB9); _spB9.loader.exec_module(_mB9)
 for _o, _n in _mB9.PAIRS: s = rep(s, _o, _n)
+for _o, _n in _mM.PAIRS_A: s = rep(s, _o, _n)
 s = _wsrc(s, 30)
 # CSP 에서 'unsafe-inline' 을 빼기 위해: 인라인 onclick 을 data-속성으로 바꾸고 공통 처리기(보안 코어)에서 처리
 s, _n1 = _re.subn(r'onclick="location\.hash=\'(#[^\'"]*)\'"', r'data-wroute="\1"', s)

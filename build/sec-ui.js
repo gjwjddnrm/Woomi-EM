@@ -190,7 +190,12 @@
     $("wsecChangeBtn").addEventListener("click", onChangePw);
     $("wsecProfileBtn").addEventListener("click", function(){
       if(!$("wsecSetSite").value.trim() || !$("wsecSetManager").value.trim()) return setMsg("현장명과 이름을 모두 입력해 주세요.");
-      S.setProfile($("wsecSetSite").value, $("wsecSetManager").value).then(function(){ renderProfile(); setMsg("✅ 현장 정보를 저장했어요. (서류의 소방안전관리자 이름은 화면을 다시 불러오면 바뀌어요)"); }, function(e){ setMsg("저장 실패: " + e.message); });
+      var oldMgr = S.getProfile().manager;
+      S.setProfile($("wsecSetSite").value, $("wsecSetManager").value).then(function(){
+        renderProfile();
+        try{ if(typeof window.__wApplyManager === "function") window.__wApplyManager(S.getProfile().manager, oldMgr); }catch(e){ console.error(e); }   // 서류의 소방안전관리자 이름도 바로
+        setMsg("✅ 현장 정보를 저장했어요. 작성 중인 서류의 소방안전관리자 이름도 바꿨어요. (이미 저장된 기록은 그때 이름 그대로예요)");
+      }, function(e){ setMsg("저장 실패: " + e.message); });
     });
     $("wsecExportBtn").addEventListener("click", onExport);
     $("wsecImportBtn").addEventListener("click", onImport);
