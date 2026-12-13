@@ -173,6 +173,9 @@ _spB9 = _u.spec_from_file_location("patch_b9", HERE / "patch_b9.py"); _mB9 = _u.
 for _o, _n in _mB9.PAIRS: s = rep(s, _o, _n)
 for _o, _n in _mM.PAIRS_A: s = rep(s, _o, _n)
 for _o, _n in _mAl.PAIRS_A: s = rep(s, _o, _n)
+# 안전점검 점검자·확인자 직접 바꾸기 (한 번 바꾸면 계속)
+_spIn = _u2.spec_from_file_location("patch_inspector", HERE / "patch_inspector.py"); _mIn = _u2.module_from_spec(_spIn); _spIn.loader.exec_module(_mIn)
+for _o, _n in _mIn.PAIRS_A: s = rep(s, _o, _n)
 s = _wsrc(s, 30)
 # CSP 에서 'unsafe-inline' 을 빼기 위해: 인라인 onclick 을 data-속성으로 바꾸고 공통 처리기(보안 코어)에서 처리
 s, _n1 = _re.subn(r'onclick="location\.hash=\'(#[^\'"]*)\'"', r'data-wroute="\1"', s)
