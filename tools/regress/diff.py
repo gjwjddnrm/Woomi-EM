@@ -59,8 +59,8 @@ def main():
         else:
             new = [e for e in cs.get("errors", []) if e not in set(bs.get("errors", []))]
             if new: problems.append(f"[동작회귀] 버튼 클릭 시 새 오류 {len(new)}건: " + " | ".join(new[:5]))
-            if cs.get("clicked", 0) < bs.get("clicked", 0) * 0.9:
-                problems.append(f"[동작회귀] 눌린 버튼 수 감소 {bs.get('clicked')} → {cs.get('clicked')}")
+            lost = sorted(set(bs.get("labels", [])) - set(cs.get("labels", [])))   # 눌린 횟수가 아니라 "어떤 버튼"이 눌렸는지로 비교
+            if lost: problems.append(f"[동작회귀] 살아 있는 화면에서 눌리던 버튼 {len(lost)}종이 사라짐: " + ", ".join(lost[:8]))
 
     # 3) 보안 회귀
     sec = cur.get("security", {})

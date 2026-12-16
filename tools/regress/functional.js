@@ -15,7 +15,7 @@ async function newApp(browser, pw) {
   page.on("pageerror", e => errors.push("ERR " + e.message));
   page.on("console", m => { if (m.type() === "error") errors.push("CON " + m.text().slice(0, 160)); });
   await page.goto(BASE, { waitUntil: "load", timeout: 30000 });
-  await page.waitForSelector("#wsecGo", { timeout: 20000 });
+  await page.waitForSelector("#wsecGo", { timeout: 20000 }); await page.waitForTimeout(300);   // 잠금 화면이 50ms 뒤 첫 칸으로 커서를 옮기므로 그 뒤에 입력
   const isSetup = await page.evaluate(() => !window.WoomiSec.hasPassword());
   if (isSetup) { await page.fill("#wsecSite", "기능현장"); await page.fill("#wsecManager", "검증자"); await page.fill("#wsecPw", pw); await page.fill("#wsecPw2", pw); }
   else await page.fill("#wsecPw", pw);
@@ -26,7 +26,7 @@ async function newApp(browser, pw) {
 }
 
 async function unlock(page, pw) {
-  await page.goto(BASE, { waitUntil: "load" }); await page.waitForSelector("#wsecGo");
+  await page.goto(BASE, { waitUntil: "load" }); await page.waitForSelector("#wsecGo"); await page.waitForTimeout(300);
   await page.fill("#wsecPw", pw); await page.click("#wsecGo");
   await page.waitForFunction(() => !document.documentElement.classList.contains("wsec-locked"), { timeout: 15000 });
   await page.waitForTimeout(500);
@@ -139,7 +139,7 @@ async function run() {
       return raw == null;
     });
     const result = { b64: b64, wiped: wiped };
-    await page.reload({ waitUntil: "load" }); await page.waitForSelector("#wsecGo");
+    await page.reload({ waitUntil: "load" }); await page.waitForSelector("#wsecGo"); await page.waitForTimeout(300);
     await page.fill("#wsecPw", PW); await page.click("#wsecGo");
     await page.waitForFunction(() => !document.documentElement.classList.contains("wsec-locked"), { timeout: 15000 }); await page.waitForTimeout(500);
     const restored = await page.evaluate(async ({ b64, pw }) => {
@@ -182,7 +182,7 @@ async function run() {
     page.on("filechooser", () => {});
     const stub = () => { window.print = () => {}; window.open = () => null; HTMLAnchorElement.prototype.click = function(){}; };
     await page.evaluate(stub);
-    const sweep = { clicked: 0, errors: [] };
+    const sweep = { clicked: 0, errors: [], labels: [] };
     const SCREENS = [["b3", "#form/byeolji-3-1", null], ["b56", "#form/byeolji-5", null], ["hotwork", "#hotwork", "#hotworkFrame"]];
     for (const [name, hash, frameSel] of SCREENS) {
       await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(700);
@@ -197,14 +197,16 @@ async function run() {
             const b = document.querySelectorAll("button")[i];
             if (!b || !b.offsetParent || b.disabled) return false;
             if (b.closest("#wsecLock,#wsecSettings,[data-wsec-lock],[data-wsec-settings]") || b.matches("[data-wsec-lock],[data-wsec-settings]")) return false;   // 보안(잠금/설정/삭제) 버튼은 제외
-            b.click(); return true;
+            const lab = (b.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30);
+            b.click(); return lab || "(빈 라벨)";
           }, i);
-          if (ok) { sweep.clicked++; await page.waitForTimeout(120); }
+          if (ok) { sweep.clicked++; sweep.labels.push(name + ":" + ok); await page.waitForTimeout(120); }
         } catch (e) { /* 화면이 바뀌어 요소가 사라진 경우 등 */ }
         for (const m of errors.slice(before)) if (m.startsWith("ERR")) sweep.errors.push(`${name}#${i}: ${m.slice(0, 140)}`);
       }
     }
     sweep.errors = [...new Set(sweep.errors.map(e => e.replace(/^[^:]+: /, "")))].sort();
+    sweep.labels.sort();
     out.behavior.clickSweep = sweep;
     await ctx.close();
   } catch(e){ out.errors.clickSweep = e.message; }

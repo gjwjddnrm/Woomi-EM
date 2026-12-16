@@ -89,8 +89,8 @@ s = rep(s, app_marker,
         '<div id="hotworkView" class="view-hidden"><iframe id="hotworkFrame" title="화기작업 신청서·허가서"></iframe></div>\n'
         f'<script type="application/octet-stream" id="woomiHotworkSrc">{B_b64}</script>\n'
         '<script type="text/x-woomi-app">\n(function mergeB56(){')
-s = rep(s, "</script>\n<script>\n  /* ================= 화기작업 허가 캘린더",
-        "</script>\n<script type=\"text/x-woomi-app\">\n  /* ================= 화기작업 허가 캘린더")
+s = rep(s, "</script>\n<script>\n  /* ================= 라우터",
+        "</script>\n<script type=\"text/x-woomi-app\">\n  /* ================= 라우터")
 
 # 라우터: #hotwork 화면 추가
 s = rep(s,
@@ -118,7 +118,7 @@ s = _wsrc(s, 30)
 # CSP 에서 'unsafe-inline' 을 빼기 위해: 인라인 onclick 을 data-속성으로 바꾸고 공통 처리기(보안 코어)에서 처리
 s, _n1 = _re.subn(r'onclick="location\.hash=\'(#[^\'"]*)\'"', r'data-wroute="\1"', s)
 s, _n2 = _re.subn(r'onclick="downloadDeadlineICS\(\'([^\'"]*)\'\)"', r'data-wics="\1"', s)
-if (_n1, _n2) != (36, 1): raise SystemExit(f"인라인 처리기 수가 달라졌어요: {_n1}, {_n2}")
+if (_n1, _n2) != (11, 0): raise SystemExit(f"인라인 처리기 수가 달라졌어요: {_n1}, {_n2}")
 if _re.search(r'\son[a-z]+\s*=\s*["\']', s): raise SystemExit("남은 인라인 이벤트 처리기가 있어요 (CSP 에서 막힘): " + _re.search(r'.{60}\son[a-z]+\s*=\s*["\'].{60}', s).group(0))
 s = rep(s, "</body>", f"<script>\n{ui}</script>\n</body>")
 _hashes = sorted(set(_script_hashes(s) + _B_HASHES))

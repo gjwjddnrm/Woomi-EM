@@ -14,7 +14,7 @@ async function run() {
 
   const result = { boot: [], screens: {} };
   await page.goto(BASE, { waitUntil: "load", timeout: 30000 });
-  await page.waitForSelector("#wsecGo", { timeout: 20000 });
+  await page.waitForSelector("#wsecGo", { timeout: 20000 }); await page.waitForTimeout(300);   // 잠금 화면이 50ms 뒤 첫 칸으로 커서를 옮기므로 그 뒤에 입력
   // 최초 설정
   await page.fill("#wsecSite", "스모크현장"); await page.fill("#wsecManager", "김검증");
   await page.fill("#wsecPw", PW); await page.fill("#wsecPw2", PW);
