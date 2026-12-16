@@ -1755,6 +1755,9 @@
   }
   .b3a-log-item.active{ border-color:#3b6fd6; background:#f0f5ff; }
   .b3a-log-item-main{ flex:1; min-width:0; cursor:pointer; }
+  .b3a-warn-badge{ display:inline-block; padding:0 6px; margin-right:2px; border-radius:10px; background:#fff1d0; border:1px solid #f0c36d; color:#8a5a00; font-size:12px; line-height:18px; cursor:pointer; }
+  .b3a-warn-badge:hover{ background:#ffe6a8; }
+  .b3a-log-warn{ margin-top:3px; padding:3px 6px; border-radius:5px; background:#fff4dc; color:#8a5a00; font-size:11.5px; line-height:1.4; white-space:normal; word-break:keep-all; }
   .b3a-log-item-date{ font-size:12px; font-weight:700; color:#333; }
   .b3a-log-item-snip{ font-size:11px; color:#888; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .b3a-log-item-del{
@@ -2126,6 +2129,119 @@
   input[type="checkbox"]{ accent-color:var(--navy); width:15px; height:15px; vertical-align:-3px; margin-right:4px; }
   .reset-btn{ border:1px solid #d5dbe5; border-style:solid; background:#fff; color:#344054; border-radius:6px; font-weight:600; box-shadow:0 1px 1px rgba(16,24,40,.04); }
   .reset-btn:hover{ background:#f6f8fb; border-color:#b9c2d3; color:var(--navy); }
+
+  .pv-name-img{ max-height:7mm; max-width:100%; vertical-align:middle; }
+  .b3b-table.b3b-hand td{ text-align:center; vertical-align:middle; height:var(--rh, 8.9mm); padding:0 1mm; }
+  .b3b-table.b3b-hand td.sig-td{ padding:0 1mm; }
+  .b3b-table.b3b-hand .pv-name-img{ height:6.2mm; max-height:6.2mm; width:auto; max-width:100%; object-fit:contain; display:block; margin:0 auto; }
+  .b3b-table.b3b-hand .sig-td img{ height:7mm !important; max-height:7mm !important; width:auto !important; max-width:100% !important; object-fit:contain; display:block; margin:0 auto; }
+  .report-table .photo-box.has-cap{ display:flex; flex-direction:column; }
+  .report-table .photo-row .photo-box.has-photo.has-cap img{ flex:1 1 auto; min-height:0; height:auto; }
+  .report-table .photo-cap{ flex:none; text-align:center; font-size:10pt; font-weight:600; padding-top:1.5mm; color:#1c2230; }
+  .b3a-tr-grow, .b3a-tr-crow{ display:flex; align-items:center; gap:6px; margin:4px 0; }
+  .b3a-tr-grow .b3a-tr-gimg{ width:96px; height:32px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line,#ccc); border-radius:4px; background:#fff; font-size:11px; color:#888; flex:none; }
+  .b3a-tr-grow .b3a-tr-gimg img{ max-width:92px; max-height:28px; object-fit:contain; }
+  .b3a-tr-grow input, .b3a-tr-crow input{ flex:1; min-width:0; }
+  .b3a-tr-grow b{ flex:none; font-size:12px; width:38px; text-align:right; }
+  .b3a-tr-crow span{ flex:none; width:16px; font-size:12px; color:#27407f; font-weight:700; }
+  .b3a-tr-crow img{ width:56px; height:42px; object-fit:cover; border:1px solid #ccc; border-radius:4px; flex:none; }
+  .b3b-row .b3b-img-cell{ position:relative; height:32px; min-width:0; border:1px solid #d5dbe5; border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:0 14px 0 4px; }
+  .b3b-row .b3b-img-cell img{ max-height:28px; max-width:100%; object-fit:contain; }
+  .b3b-row .b3b-img-cell button{ position:absolute; top:1px; right:1px; border:0; background:none; color:#98a2b3; font-size:10px; cursor:pointer; padding:1px 2px; line-height:1; }
+  .b3b-row .b3b-img-cell button:hover{ color:#c0392b; }
+  #b3a-photo-caps-edit{ margin-top:8px; }
+  .b3a-imp-row{ display:grid; grid-template-columns:20px 64px 1fr 24px; gap:6px; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e2e5ea; }
+  .b3a-imp-row textarea{ grid-column:1 / -1; grid-row:2; }
+  .b3a-imp-row > button, .b3a-imp-row > span:last-child{ grid-column:4; grid-row:1; }
+  .b3a-imp-row img{ width:64px; height:48px; object-fit:cover; border:1px solid #d5dbe5; border-radius:4px; }
+  .b3a-imp-row select{ padding:6px 4px; font-size:12px; border:1px solid #d5dbe5; border-radius:6px; }
+  .b3a-imp-row textarea{ width:100%; min-width:0; min-height:64px; padding:6px 8px; font:inherit; font-size:12.5px; line-height:1.5; border:1px solid #d5dbe5; border-radius:6px; resize:vertical; }
+  .b3a-imp-row button{ border:0; background:none; color:#c0392b; cursor:pointer; font-size:14px; }
+  .b3a-imp-row input[type=checkbox]{ margin:0; }
+  #b3a-pv-lack, #b3a-pv-improve{ white-space:pre-line; vertical-align:top; padding-top:2.5mm; line-height:1.65; }
+  .report-table.b3a-imp-table td.imp-head{ background:#e9eef7; font-weight:700; text-align:center; vertical-align:middle; height:8mm; padding:0; font-size:10.5pt; }
+  .report-table.b3a-imp-table td.imp-photo{ width:80mm; padding:1.5mm 1.5mm 0; vertical-align:top; }
+  .report-table.b3a-imp-table td.imp-photo .imp-img{ height:58mm; }
+  .report-table.b3a-imp-table td.imp-photo img{ display:block; width:100%; height:100%; object-fit:contain; }
+  .report-table.b3a-imp-table td.imp-photo .imp-cap{ height:7mm; line-height:7mm; margin:1.5mm -1.5mm 0; border-top:1px solid #555; text-align:center; font-weight:700; font-size:10.5pt; }
+  .report-table.b3a-imp-table td.imp-text{ white-space:pre-line; font-size:10pt; line-height:1.6; vertical-align:middle; padding:2mm 3mm; }
+  .b3a-ocr-roster-row.b3a-rrow{ display:grid; grid-template-columns:18px 1fr 1fr 1fr 40px; gap:4px; align-items:center; }
+  .b3a-rrow .no{ font-size:11px; color:#98a2b3; text-align:center; }
+  .b3a-rrow .b3a-rcell{ height:30px; min-width:0; border:1px solid #d5dbe5; border-radius:5px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; font-size:11px; color:#b0b7c3; }
+  .b3a-rrow .b3a-rcell img{ max-height:26px; max-width:100%; object-fit:contain; }
+  .b3a-rrow button{ font-size:11px; padding:4px 2px; }
+  .b3a-plist-title{ font-size:12px; color:#5a6272; margin:0 0 6px; }
+  .b3a-plist-row{ display:grid; grid-template-columns:18px 64px 1fr 24px; gap:6px; align-items:center; margin-bottom:6px; }
+  .b3a-plist-row .no{ font-size:12px; font-weight:700; color:#27407f; text-align:center; }
+  .b3a-plist-row img{ width:64px; height:48px; object-fit:cover; border:1px solid #d5dbe5; border-radius:4px; }
+  .b3a-plist-row input{ width:100%; min-width:0; padding:7px 8px; font-size:13px; border:1px solid #d5dbe5; border-radius:6px; }
+  .b3a-plist-row button{ border:0; background:none; color:#c0392b; cursor:pointer; font-size:14px; }
+  .b3b-row .b3b-img-thumb{ height:26px; max-width:70px; border:1px solid var(--line,#ccc); border-radius:4px; background:#fff; object-fit:contain; }
+
+  #b56Panel .b3c-sep{ margin:22px 0; border:0; border-top:2px dashed var(--line,#dde); }
+  #b56CombinedView .ch1-paper + .ch1-paper{ margin-top:24px; }
+  @media print{ #b56CombinedView .ch1-paper + .ch1-paper{ break-before:page; page-break-before:always; margin-top:0; } }
+  #b56RecList .b56-rec{ display:flex; align-items:center; gap:6px; padding:7px 9px; border:1px solid #e2e5ea; border-radius:8px; margin-bottom:5px; cursor:pointer; font-size:13px; background:#fff; }
+  #b56RecList .b56-rec.on{ border-color:#2451c9; background:#eef3ff; }
+  #b56RecList .b56-rec b{ flex:none; }
+  #b56SelStatus:empty{ display:none; }
+  #b56RecList .b56-rec input[type=checkbox]{ flex:none; margin:0 2px 0 0; width:16px; height:16px; cursor:pointer; }
+  #b56RecList .b56-rec span{ flex:1; min-width:0; color:#5a6272; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #b56RecList .b56-rec button{ flex:none; border:0; background:none; color:#c0392b; cursor:pointer; }
+  .b56-btns{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .b56-btns button{ flex:1 1 0; min-width:0; margin:0 !important; padding:0 4px !important; height:40px !important; box-sizing:border-box; font-size:12px !important; font-weight:700; line-height:1 !important; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:3px; }   /* 버튼 높이·글자 모두 같게 */
+  /* 검토 목록 머리줄(넣기 체크 · 번호 · 문서번호 · 날짜)이 입력칸 위에 겹치지 않게 한 줄 따로 */
+  #b5-pdf-review-list .rev-row-editor .rev-row-no{ position:static; display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; margin:-2px 0 10px; padding-bottom:8px; border-bottom:1px dashed #d5dbe5; font-size:12px; line-height:1.5; color:#5a6272; }
+  #b5-pdf-review-list .rev-row-editor .rev-row-no input{ margin:0 3px 0 0; vertical-align:-2px; }
+  #b5-pdf-review-list textarea[data-f="issue"]{ min-height:150px; }
+  #b5-pdf-review-list textarea[data-f="result"]{ min-height:64px; }
+  .rev-row-editor.b56-off{ opacity:.45; }
+  .rev-row-editor.b56-off textarea, .rev-row-editor.b56-off input[type=text]{ background:#f4f5f7; }
+  .b56-inc{ font-weight:700; color:#27407f; }
+  .b56-kindtag{ display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#eef3ff; color:#27407f; margin-left:4px; }
+  .b56-kindtag.none{ background:#f1f2f4; color:#8a92a3; }
+  .b56-photos{ display:flex; gap:6px; margin:6px 0; }
+  .b56-photos figure{ flex:1; margin:0; text-align:center; font-size:11px; color:#5a6272; }
+  .b56-photos img{ width:100%; height:92px; object-fit:contain; background:#f7f8fa; border:1px solid #e2e5ea; border-radius:4px; }
+  .b56-siggrp{ margin-bottom:10px; }
+  .b56-siggrp-t{ font-size:12.5px; font-weight:700; color:#27407f; margin:4px 0 6px; padding-bottom:3px; border-bottom:1px solid #e3e7ef; }
+  .b56-siggrp-t span{ font-weight:500; color:#8a92a3; font-size:11.5px; margin-left:4px; }
+  .b56-sigrow{ display:grid; grid-template-columns:minmax(0, 1fr) 92px 170px; gap:6px; align-items:center; margin-bottom:6px; font-size:13px; }
+  .b56-sigrow .sig{ height:34px; border:1px dashed #c5cbd6; border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; color:#98a2b3; overflow:hidden; }
+  .b56-sigrow .sig img{ max-height:30px; max-width:88px; }
+  .b56-sigrow .sig{ cursor:pointer; }
+  .b56-sigrow.armed .sig{ border:1.5px solid #2451c9; background:#eef3ff; color:#2451c9; }
+  .b56-pastebox{ margin:-2px 0 8px; padding:8px 10px; border:1.5px solid #2451c9; border-radius:8px; background:#eef3ff; font-size:12px; color:#27407f; outline:none; }
+  /* 버튼 3칸(서명·사진·삭제)을 같은 크기로, 삭제가 없어도 자리는 비워 두어 줄이 딱 맞게 */
+  .b56-sigrow .acts{ display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; }
+  .b56-sigrow .acts > button, .b56-sigrow .acts > .b56-slot{ box-sizing:border-box; width:100% !important; height:32px !important; min-height:0 !important; margin:0 !important; padding:0 4px !important; font-size:11.5px !important; font-weight:600; line-height:1 !important; border-radius:7px !important; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+  #b56SigModal{ position:fixed; inset:0; z-index:9000; display:none; align-items:center; justify-content:center; background:rgba(15,20,40,.5); margin:0 !important; }
+  #b56SigModal.on{ display:flex; }
+  #b56SigModal .box{ background:#fff; border-radius:12px; padding:16px; width:min(420px, 92vw); }
+  #b56SigModal canvas{ width:100%; aspect-ratio:2.6/1; border:1.5px dashed #b8c3da; border-radius:8px; touch-action:none; background:#fff; }
+  .b56-done-sig{ display:block; max-height:8mm; max-width:100%; margin:1mm auto 0; }
+  .b56-ph{ display:flex; gap:2mm; margin-bottom:1.5mm; }
+  .b56-ph figure{ flex:1; margin:0; }
+  .b56-ph img{ display:block; width:100%; height:34mm; object-fit:contain; border:1px solid #bbb; background:#fff; }
+  .b56-ph figcaption{ font-size:8.5pt; text-align:center; font-weight:700; margin-top:.5mm; }
+  .b56-subm{ display:inline-flex; align-items:center; gap:2mm; margin-right:4mm; }
+  .b56-subm img{ max-height:9mm; max-width:30mm; }
+
+  .b56-page .b56-t9{ height:auto; }
+  .b56-page .b56-t9 th{ background:#dce6f2; font-weight:700; font-size:12px; padding:2mm 1mm; }
+  .b56-page .b56-t9 th.b9-band{ font-size:14px; letter-spacing:1px; padding:2.4mm 1mm; }
+  .b56-page .b56-t9 td{ font-size:11px; line-height:1.35; padding:1mm 1.5mm; vertical-align:middle; word-break:keep-all; overflow-wrap:break-word; }
+  .b56-page .b56-t9 td.c{ text-align:center; }
+  .b56-page .b56-t9 td.l{ text-align:left; }
+  .b56-page .b56-t9 td .b56-sn{ flex-wrap:wrap; justify-content:center; white-space:normal; }
+  @media print{ #b56Pages9 > .b56-page:first-child{ break-before:page; page-break-before:always; } }
+
+  /* (WOOMI) 나란히 놓인 입력칸: 높이를 똑같이, 같은 줄에 맞춤 */
+  .field input[type="text"], .field input[type="date"], .field input[type="time"], .field input[type="number"], .field input[type="tel"], .field input[type="email"], .field select{ box-sizing:border-box; height:38px; }
+  .field-row > .field{ display:flex; flex-direction:column; }
+  .field-row > .field > input, .field-row > .field > select{ margin-top:auto; }
+  .field-row > .field{ margin-bottom:0 !important; }   /* 한 칸만 아래 여백이 있으면 입력칸이 어긋남 → 여백은 줄 전체에 */
+  .rev-row-editor .field-row:not(:last-child){ margin-bottom:10px; }
   #b3aSaveLogBtn{ background:var(--navy); color:#fff; border-color:var(--navy); }
   #b3aSaveLogBtn:hover{ background:var(--navy-2); color:#fff; }
   .save-note{ background:var(--accent-soft); color:#27407f; border:1px solid #dbe5f7; border-radius:8px; }
@@ -2147,6 +2263,114 @@
   .photo-thumb-wrap{ display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; }
   .photo-thumb-wrap .photo-thumb{ width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
   .paste-zone{ white-space:normal; word-break:keep-all; }
+</style>
+<style>
+  /* 별지 5·6 인쇄용 A4 쪽 — 원래 서식(별지 5·6) 모양 그대로, 쪽 단위로 다시 그림 */
+  #b56Main .b56-src{ display:none !important; }
+  @media screen{
+    #b56CombinedView:not(.view-hidden){ display:grid; grid-template-columns:minmax(340px, 420px) minmax(0, 1fr); grid-template-rows:58px minmax(0, 1fr); height:100vh; min-height:0; align-items:stretch; }
+    #b56Top{ grid-column:1 / -1; display:flex; align-items:center; gap:10px; padding:0 18px; background:linear-gradient(180deg,#1d2d52,#14213d); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); z-index:5; }
+    #b56Top .b56-logo{ width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#ff8a4c,#e2562b); display:flex; align-items:center; justify-content:center; font-size:17px; flex:none; }
+    #b56Top .b56-brand{ background:none; border:0; padding:0; margin:0; box-shadow:none; }
+    #b56Top .b56-brand b{ display:block; font-size:15.5px; letter-spacing:-.2px; }
+    #b56Top .b56-brand span{ display:block; font-size:11.5px; color:#9fb0d6; margin-top:1px; }
+    #b56Top .sp{ flex:1; }
+    #b56Top .tb{ display:flex; align-items:center; gap:6px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#fff; padding:8px 12px; border-radius:9px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
+    #b56Top .tb:hover{ background:rgba(255,255,255,.16); }
+    #b56Top .tb.pri{ background:#e2562b; border-color:#e2562b; font-weight:700; }
+    #b56Top .tb:disabled{ opacity:.6; cursor:default; }
+    .b56-i{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+    #b56CombinedView > #b56Panel{ position:relative !important; top:auto !important; height:auto !important; max-height:none !important; min-height:0; overflow-y:auto !important; padding-top:0 !important; padding-bottom:0 !important; }
+    #b56Panel #b56Tabs{ position:sticky; top:0; z-index:4; background:#fff; margin:0 -22px 12px; padding:6px 22px 0; }
+    #b56Panel .b56-pane{ padding-bottom:24px; }
+    #b56Panel #b56SaveBar{ position:sticky; bottom:0; z-index:4; background:#fff; margin:14px -22px 0 !important; padding:10px 22px 12px; border-top:1px solid #e3e7ef; box-shadow:0 -6px 14px rgba(16,24,40,.06); }
+    #b56CombinedView > #b56Main{ min-height:0; height:auto; overflow:auto; padding-top:22px; }
+    #b56Main > .preview-toolbar{ display:none !important; }
+  }
+  @media print{ #b56Top{ display:none !important; } }
+  .b56-tabs{ display:flex; gap:4px; margin:0 0 12px; border-bottom:1px solid var(--line,#dfe4ec); }
+  .b56-tab{ flex:1; padding:10px 6px 11px; border:0; background:transparent; font:inherit; font-size:13.5px; font-weight:600; color:#8a93a3; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-1px; }
+  .b56-tab.on{ color:#1e3a8a; border-bottom-color:#e8541f; }
+  .b56-pane{ display:none; }
+  .b56-pane.on{ display:block; }
+  .b56-pane fieldset{ min-width:0; box-sizing:border-box; }
+  .b56-page{ width:210mm; max-width:none; height:297mm; min-height:0; padding:14mm 13mm 12mm; box-sizing:border-box; margin:0 auto 20px; display:flex; flex-direction:column; }
+  .b56-page .byeolji-header{ flex:none; margin-bottom:0; }
+  .b56-page .ch1-table{ margin-top:0; table-layout:fixed; border:1.5px solid #333; }
+  .b56-page .ch1-table th{ background:#dce6f1; border:1px solid #555; font-size:12.5px; padding:4px 3px; line-height:1.3; text-align:center; vertical-align:middle; word-break:keep-all; font-weight:700; }
+  .b56-page .ch1-table td{ border:1px solid #777; font-size:12px; padding:4px 6px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; vertical-align:middle; }
+  .b56-page .ch1-table td.c{ text-align:center; }
+  .b56-page .ch1-table td.r{ text-align:right; padding-right:6mm; }   /* 겹쳐 찍은 서명이 칸 밖으로 안 나가게 */
+  .b56-page .b56-meta{ flex:none; margin-top:3mm; }
+  .b56-page .b56-meta th, .b56-page .b56-meta td{ height:9mm; white-space:nowrap; font-size:13px; }
+  .b56-page .b56-fill{ flex:1 1 auto; min-height:0; margin-top:2.5mm; display:flex; flex-direction:column; }
+  .b56-page .b56-fill > table{ flex:1 1 auto; height:100%; }
+  .b56-page .b56-foot{ flex:none; margin-top:2.5mm; }
+  .b56-page .b56-foot th, .b56-page .b56-foot td{ height:11mm; font-size:13px; }
+  .b56-page .b56-sn{ display:inline-flex; align-items:center; gap:1mm; white-space:nowrap; }
+  .b56-page .b56-sn img{ max-height:9mm; max-width:24mm; vertical-align:middle; }
+  .b56-page .b56-sn .ph{ color:#333; }
+  .b56-page .b56-signed{ position:relative; display:inline-block; }
+  .b56-page .b56-sn .b56-signed img{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); max-height:8mm; max-width:19mm; width:auto; height:auto; pointer-events:none; z-index:1; }
+  .b56-page .b56-kd{ font-size:11.5px; line-height:1.35; }
+  .b56-page .b56-kd div{ display:flex; justify-content:space-between; align-items:flex-start; gap:2px; padding-left:1em; text-indent:-1em; }
+  .b56-page .b56-kd div span:first-child{ flex:1 1 auto; min-width:0; }
+  .b56-page .b56-kd div span + span{ flex:none; white-space:nowrap; text-indent:0; }
+  .b56-page .b56-kd6{ font-size:11.5px; line-height:1.4; }
+  .b56-page .b56-t6 td:nth-child(2){ padding-left:4px; padding-right:3px; }
+  .b56-page .b56-kd6 div{ padding-left:1.1em; text-indent:-1.1em; word-break:keep-all; overflow-wrap:break-word; }
+  .b56-page .ch1-table td.pl{ word-break:keep-all; overflow-wrap:break-word; padding-left:3px; padding-right:3px; }
+  .b56-page .b56-iss{ white-space:pre-line; }
+  .b56-page .b56-t5 td.done .b56-co{ font-size:11px; color:#333; margin-bottom:.5mm; }
+  .b56-page .b56-t5 td.done{ text-align:center; padding:2px; }
+  .b56-page .b56-t5 td.done .b56-sn{ flex-wrap:wrap; justify-content:center; white-space:normal; }
+  .b56-page .b56-t6 tbody tr{ height:50%; }
+  .b56-page .b56-t6 td.pc{ vertical-align:top; padding:2mm; }
+  .b56-page .b56-t6 td.pc.iss{ vertical-align:middle; }
+  .b56-page .b56-pbox{ display:flex; align-items:center; justify-content:center; }
+  .b56-page .b56-pbox img{ display:block; max-width:100%; max-height:100%; object-fit:contain; }
+  .b56-page .b56-t6 td.iss .b56-pbox{ height:72mm; margin-bottom:2mm; }
+  .b56-page .b56-t6 td.res .b56-pbox{ height:92mm; }
+  .b56-page .b56-txt{ margin-top:2mm; white-space:pre-line; font-size:11.5px; line-height:1.4; text-align:center; }
+  @media print{
+    .b56-page{ margin:0 !important; height:296mm; box-shadow:none !important; overflow:hidden; }
+    #b56Pages6 > .b56-page:first-child{ break-before:page; page-break-before:always; }
+  }
+</style>
+<style>
+  @media screen{
+    /* 화면 id를 [id=...]로 씀: 그 id 글자가 들어간 규칙은 인쇄용 보관함에도 복사되기 때문 */
+    .app[id="b3CombinedView"]:not(.view-hidden){ display:grid !important; grid-template-columns:minmax(340px, 420px) minmax(0, 1fr) !important; grid-template-rows:58px minmax(0, 1fr) !important; height:100vh; min-height:0 !important; align-items:stretch !important; }
+    #b3Top{ grid-column:1 / -1; display:flex; align-items:center; gap:10px; padding:0 18px; background:linear-gradient(180deg,#1d2d52,#14213d); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); z-index:5; }
+    #b3Top .b56-logo{ width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#ff8a4c,#e2562b); display:flex; align-items:center; justify-content:center; font-size:17px; flex:none; }
+    #b3Top .b56-brand b{ display:block; font-size:15.5px; letter-spacing:-.2px; }
+    #b3Top .b56-brand span{ display:block; font-size:11.5px; color:#9fb0d6; margin-top:1px; }
+    #b3Top .sp{ flex:1; }
+    #b3Top .tb{ display:flex; align-items:center; gap:6px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#fff; padding:8px 12px; border-radius:9px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
+    #b3Top .tb:hover{ background:rgba(255,255,255,.16); }
+    #b3Top .tb.pri{ background:#e2562b; border-color:#e2562b; font-weight:700; }
+    #b3Top .tb:disabled{ opacity:.6; cursor:default; }
+    #b3cPanel{ position:relative !important; top:auto !important; height:auto !important; max-height:none !important; min-height:0; overflow-y:auto !important; align-self:stretch !important; padding-top:0 !important; }
+    #b3cPanel #b3aTabs{ position:sticky; top:0; z-index:4; background:#fff; margin:0 -22px 12px; padding:6px 22px 0; }
+    #b3cPanel .b3-head-hidden{ display:none !important; }
+    #b3cMain{ min-height:0; height:auto; overflow:auto; padding-top:22px; padding-bottom:48px; }
+    #b3cMain > .preview-toolbar{ display:none !important; }
+  }
+  @media print{ #b3Top, .woomi-pvhead{ display:none !important; } }
+  /* (WOOMI) 세 화면 상단 바·탭 줄을 화기작업 화면과 똑같이 */
+  @media screen{
+    #b3Top, #b56Top{ gap:14px !important; background:linear-gradient(180deg,#16264a,#0e1a33) !important; font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif !important; }
+    #b3Top .b56-logo, #b56Top .b56-logo{ width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#ff8a4c,#e2562b) !important; box-shadow:0 2px 8px rgba(226,86,43,.5); font-size:0 !important; }
+    .b56-lg{ width:19px; height:19px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    #b3Top .tb, #b56Top .tb{ font-family:inherit !important; }
+    #b3cPanel #b3aTabs, #b56Panel #b56Tabs{ margin:0 -22px 14px !important; padding:10px 12px 0 !important; background:#fafbfd !important; border-bottom:1px solid #e3e7ef !important; gap:4px; }
+    #b3aTabs .b3a-tab, #b56Tabs .b56-tab{ color:#6b7488 !important; font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif !important; }
+    #b3aTabs .b3a-tab:hover, #b56Tabs .b56-tab:hover{ color:#1c2538 !important; }
+    .woomi-pvhead{ width:210mm; max-width:100%; margin:0 auto -8px; display:flex; align-items:center; justify-content:space-between; color:#55607a; font-size:12.5px; font-family:"Pretendard","Malgun Gothic",sans-serif; flex:none; }
+    .woomi-pvhead b{ color:#0e1a33; }
+    #b3aTabs .b3a-tab.on, #b56Tabs .b56-tab.on{ color:#0e1a33 !important; border-bottom-color:#e2562b !important; }
+  }
+
 </style>
 <style>
   /* 화면 미리보기도 인쇄와 똑같이: A4 한 장씩 따로, 같은 여백 */
@@ -2171,7 +2395,7 @@
 <style>
   /* 서명 버튼 3개: 크기 통일 */
   .field-row:has(#b3a-sig-upload-btn){ grid-template-columns:1fr; gap:6px; }
-  #b3a-sig-upload-btn, #b3a-sig-clear, #b3a-sig-clear-default{
+  #b3a-sig-paste-btn, #b3a-sig-upload-btn, #b3a-sig-clear, #b3a-sig-clear-default{
     width:100%; height:38px; margin:0; padding:0 10px; box-sizing:border-box; font-size:12.5px; line-height:1;
     display:flex; align-items:center; justify-content:center; border-radius:8px;
   }
@@ -2186,6 +2410,7 @@
   </div>
   <ul class="gs-nav">
     <li><button class="gs-navlink" data-route="form/byeolji-3-1" onclick="location.hash='#form/byeolji-3-1'"><span class="gs-navicon">📝</span> 소방안전교육 및 훈련서류</button></li>
+    <li><button class="gs-navlink" data-route="form/byeolji-5" onclick="location.hash='#form/byeolji-5'"><span class="gs-navicon">🛠</span> 안전점검 지적내역서·조치결과통보서</button></li>
   </ul>
   <div class="gs-footer">소방안전 교육 및 훈련 서류</div>
 </aside>
@@ -3221,6 +3446,8 @@
       <input type="file" id="b3a-ocr-pdf-file" accept="application/pdf" multiple style="display:none" />
       <p id="b3a-ocr-filename" class="save-note" style="display:none"></p>
       <button type="button" class="reset-btn" id="b3a-ocr-start-btn" style="margin-top:8px">📄 PDF에서 자동 채우기</button>
+      <button type="button" class="reset-btn" id="b3a-tr-start-btn" style="margin-top:6px">🚒 훈련 보고서(스캔본)로 읽기</button>
+      <p class="save-note" style="margin:4px 0 0">비상대비훈련 실시 보고서·사진대지·참석확인서가 담긴 PDF는 이 버튼으로 읽어요. 참석자 소속·이름·서명은 손글씨 그대로 그림으로 들어가요.</p>
       <button type="button" class="reset-btn" id="b3a-ocr-clear-btn" style="margin-top:6px">🗑 선택한 PDF 비우기</button>
       <p id="b3a-ocr-status" class="save-note" style="display:none"></p>
 
@@ -3239,6 +3466,16 @@
           <div class="field"><label for="b3a-ocr-r-place">장소</label><input type="text" id="b3a-ocr-r-place" /></div>
         </div>
         <div class="field"><label for="b3a-ocr-r-trade">대상 공종(협력업체)</label><input type="text" id="b3a-ocr-r-trade" /></div>
+        <div id="b3a-tr-extra" style="display:none">
+          <div class="field"><label for="b3a-ocr-r-done">실시 근로자수 (실참석)</label><input type="number" id="b3a-ocr-r-done" /></div>
+          <div class="field"><label>업체별 인원 (참석확인서)</label><div id="b3a-tr-groups"></div><datalist id="b3a-tr-co-list"></datalist>
+            <p class="save-note" style="margin:4px 0 0">손글씨 업체명을 보고 업체명을 입력하거나 목록에서 고르세요. 같은 업체는 자동으로 합쳐서 "대상 공종"에 들어가요. 한 번 입력한 업체명은 다음부터 목록에 나와요.</p></div>
+          <div class="field"><label for="b3a-ocr-r-lack">미비점 (보고서의 문제점)</label><textarea id="b3a-ocr-r-lack" rows="3"></textarea></div>
+          <div class="field"><label for="b3a-ocr-r-improve">개선사항</label><textarea id="b3a-ocr-r-improve" rows="6"></textarea></div>
+          <div class="field"><label>사진 설명 (선택한 사진 순서대로, 보고서의 사진 아래에 들어가요)</label><div id="b3a-tr-caps"></div></div>
+          <div class="field"><label>개선 전·후 사진 (훈련 사진 뒤 "개선 전·후" 쪽에 들어가요)</label><div id="b3a-tr-imp"></div></div>
+          <p class="save-note" style="margin:4px 0 0">🚒 훈련 보고서: 구분은 <b>화재 시 대피훈련 + 초기대응체계 기본 훈련</b>으로 들어가요. 스캔본이라 글자를 잘못 읽은 곳이 있으면 여기서 고쳐 주세요.</p>
+        </div>
         <p class="save-note" id="b3a-ocr-r-gubun-hint"></p>
         <div class="field">
           <label>PDF에서 찾은 사진 (넣을 사진을 순서대로 눌러 선택하세요. 선택한 순서대로 배치돼요)</label>
@@ -3253,7 +3490,7 @@
         </div>
         <button type="button" class="reset-btn" id="b3a-ocr-batch-btn" style="display:none;width:100%;margin-top:6px;font-weight:700">📚 모든 날짜를 각각 기록으로 저장</button>
         <div class="field-row" style="margin-top:6px">
-          <button type="button" class="reset-btn" id="b3a-ocr-apply-btn" style="flex:1">✅ 이 값으로 폼에 적용</button>
+          <button type="button" class="reset-btn" id="b3a-ocr-apply-btn" style="flex:1">✅ 이 값으로 기록 저장</button>
           <button type="button" class="reset-btn" id="b3a-ocr-cancel-btn" style="flex:1">취소</button>
         </div>
       </div>
@@ -3278,6 +3515,7 @@
     </div>
 
     <div class="b3a-pane" id="b3aPane2">
+    <div id="b3a-check-box" class="save-note" style="display:none;margin:0 0 12px;background:#fff8e6;color:#7a5200;border-color:#f0c36d"></div>
     <fieldset id="b3aSaveFieldset">
       <legend>기록 저장</legend>
       <div class="field-row">
@@ -3326,6 +3564,9 @@
       <div style="display:none">
       <label style="margin-top:10px;display:block">협력업체별 인원 · 역할</label>
       <input type="hidden" id="b3a-workers" />
+      <input type="hidden" id="b3a-photo-note" />
+      <input type="hidden" id="b3a-date-note" />
+      <input type="hidden" id="b3a-check-note" />
       <datalist id="b3a-role-list"><option value="용접"></option><option value="화기감시자"></option><option value="용단"></option><option value="연마"></option></datalist>
       <div id="b3a-workers-editor"></div>
       <div class="field-row" style="margin-top:6px">
@@ -3389,6 +3630,8 @@
         <div id="b3a-sig-pad-wrap" class="sig-pad-wrap"></div>
         <input type="file" id="b3a-sig-upload" accept="image/*" style="display:none" />
         <div class="field-row" style="margin-top:6px">
+          <button type="button" class="reset-btn" id="b3a-sig-paste-btn">📋 화면 캡처 붙여넣기 (Ctrl+V)</button>
+          <div id="b3a-sig-paste-hint" style="display:none;padding:8px 10px;border:1.5px solid #2451c9;border-radius:8px;background:#eef3ff;color:#27407f;font-size:12px">📋 <b>지금 Ctrl+V</b>를 누르면 복사한 서명 사진(화면 캡처)이 들어가요. <button type="button" class="photo-remove-btn" style="margin-left:4px;padding:3px 8px;font-size:11.5px">취소</button></div>
           <button type="button" class="reset-btn" id="b3a-sig-upload-btn">🖼️ 서명 이미지 업로드</button>
           <button type="button" class="photo-remove-btn" id="b3a-sig-clear">서명 지우기</button>
           <button type="button" class="photo-remove-btn" id="b3a-sig-clear-default">기본 서명 삭제</button>
@@ -3712,6 +3955,12 @@
   </main>
 </div>
 
+
+<!-- ============ 별지 5 · 6 한 화면 (WOOMI) ============ -->
+<div id="b56CombinedView" class="app view-hidden">
+  <aside class="panel" id="b56Panel"></aside>
+  <main class="preview-wrap" id="b56Main"></main>
+</div>
 <!-- ============ FORM: 별지 9 소방시설 오동작 관리대장 ============ -->
 <div id="byeolji9FormView" class="app view-hidden">
   <aside class="panel">
@@ -4510,6 +4759,22 @@
   <main class="preview-wrap" id="b3cMain"></main>
 </div>
 <script>
+(function mergeB56(){
+  const a = document.getElementById("byeolji5FormView"), b = document.getElementById("byeolji6FormView");
+  const panel = document.getElementById("b56Panel"), main = document.getElementById("b56Main");
+  if(!a || !b || !panel || !main) return;
+  const pa = a.querySelector("aside.panel"), pb = b.querySelector("aside.panel");
+  const ma = a.querySelector("main.preview-wrap"), mb = b.querySelector("main.preview-wrap");
+  [pa, pb].forEach(p => p.querySelectorAll(".back-link, .brand").forEach(e => e.remove()));
+  while(pa.firstChild) panel.appendChild(pa.firstChild);
+  const sep = document.createElement("hr"); sep.className = "b3c-sep"; panel.appendChild(sep);
+  while(pb.firstChild) panel.appendChild(pb.firstChild);
+  const tt = ma.querySelector(".preview-toolbar .title"); if(tt) tt.textContent = "미리보기 · 별지 5 · 6 (한 번에 인쇄)";
+  const tb2 = mb.querySelector(".preview-toolbar"); if(tb2) tb2.style.display = "none";
+  while(ma.firstChild) main.appendChild(ma.firstChild);
+  while(mb.firstChild) main.appendChild(mb.firstChild);
+  [a, b].forEach(v => v.remove());
+})();
 (function mergeB3(){
   const a = document.getElementById("byeolji3aFormView"), b = document.getElementById("byeolji3bFormView");
   const panel = document.getElementById("b3cPanel"), main = document.getElementById("b3cMain");
@@ -4803,8 +5068,8 @@
     "byeolji-3-1": "b3CombinedView",
     "byeolji-3-2": "b3CombinedView",
     "byeolji-4": "refPageView",
-    "byeolji-5": "byeolji5FormView",
-    "byeolji-6": "byeolji6FormView",
+    "byeolji-5": "b56CombinedView",
+    "byeolji-6": "b56CombinedView",
     "byeolji-7": "byeolji7FormView",
     "byeolji-8": "byeolji8FormView",
     "byeolji-9": "byeolji9FormView",
@@ -5622,7 +5887,7 @@
   /* ================= 별지 3-1: 소방안전 교육 및 훈련 결과 보고서 ================= */
   const B3A_STORAGE_KEY = "fireplan_byeolji3a_v1";
   const B3A_TEXT_FIELDS = ["b3a-date","b3a-place","b3a-target-cnt","b3a-done-cnt","b3a-miss-cnt","b3a-target-trade",
-    "b3a-time-start","b3a-time-end","b3a-workers","b3a-main","b3a-lack","b3a-improve","b3a-officer-title","b3a-officer-name","b3a-proxy-name"];
+    "b3a-time-start","b3a-time-end","b3a-workers","b3a-photo-note","b3a-date-note","b3a-check-note","b3a-main","b3a-lack","b3a-improve","b3a-officer-title","b3a-officer-name","b3a-proxy-name"];
   const B3A_CHECK_FIELDS = ["b3a-proxy-on","b3a-chk-edu","b3a-chk-training","b3a-chk-recruit","b3a-chk-fire","b3a-chk-init-edu","b3a-chk-evac","b3a-chk-init-training"];
   const B3A_LOG_KEY = "fireplan_byeolji3a_log_v1";
   const B3A_SIGNATURE_DEFAULT_KEY = "fireplan_b3a_signature_default_v1";
@@ -5655,6 +5920,11 @@
   function lockB3aOfficer(){
     let saved = "";
     try{ saved = (JSON.parse(localStorage.getItem(B3A_SIGNER_DEFAULT_KEY) || "{}").name) || ""; }catch(e){}
+    const __login = (function(){ try{ return (window.WoomiSec && WoomiSec.getProfile && WoomiSec.getProfile().manager || "").trim(); }catch(e){ return ""; } })();
+    if(__login){   // (WOOMI) 로그인한 관리자 기준: 이름은 보안 설정에서 바꿈
+      const el0 = document.getElementById("b3a-officer-name"); el0.readOnly = true; el0.style.background = "#f2f4f7"; el0.title = "로그인한 관리자 이름이에요. 바꾸려면 왼쪽 아래 \"보안 설정\"에서 관리자 이름을 고쳐 주세요.";
+      document.getElementById("b3a-officer-unlock").style.display = "none"; return;
+    }
     const el = document.getElementById("b3a-officer-name");
     el.readOnly = !!saved;
     el.style.background = saved ? "#f2f4f7" : "";
@@ -5664,7 +5934,8 @@
     document.getElementById("b3a-officer-title").value = "소방안전관리자";
     const nameEl = document.getElementById("b3a-officer-name");
     if(!nameEl.value.trim()){
-      try{ nameEl.value = (JSON.parse(localStorage.getItem(B3A_SIGNER_DEFAULT_KEY) || "{}").name) || ""; }catch(e){}
+      nameEl.value = (function(){ try{ return (window.WoomiSec && WoomiSec.getProfile && WoomiSec.getProfile().manager || "").trim(); }catch(e){ return ""; } })();   // (WOOMI) 로그인한 관리자
+      if(!nameEl.value) try{ nameEl.value = (JSON.parse(localStorage.getItem(B3A_SIGNER_DEFAULT_KEY) || "{}").name) || ""; }catch(e){}
     }
     lockB3aOfficer();
     const on = document.getElementById("b3a-proxy-on").checked;
@@ -5708,6 +5979,9 @@
     data["b3a-photo2"] = b3aPhoto2;
     data["b3a-photo-more"] = b3aPhotoMore;
     data["b3a-signature"] = b3aSignature;
+    data["b3a-improve-photos"] = window.b3aImprovePhotos || [];
+    data["b3a-photo-caps"] = window.b3aPhotoCaps || {};
+    data["b3a-attach"] = window.b3aAttachSheets || [];
     try{ data["_roster"] = JSON.parse(JSON.stringify(b3bRows)); }catch(e){ data["_roster"] = []; }   // 별지 3-2 이수자 명단도 함께 기록
     return data;
   }
@@ -5719,6 +5993,9 @@
     b3aPhoto2 = data["b3a-photo2"] || null;
     b3aPhotoMore = Array.isArray(data["b3a-photo-more"]) ? data["b3a-photo-more"] : [];
     b3aSignature = data["b3a-signature"] || null;
+    window.b3aPhotoCaps = (data["b3a-photo-caps"] && typeof data["b3a-photo-caps"] === "object") ? data["b3a-photo-caps"] : {};
+    window.b3aAttachSheets = Array.isArray(data["b3a-attach"]) ? data["b3a-attach"] : [];
+    window.b3aImprovePhotos = Array.isArray(data["b3a-improve-photos"]) ? data["b3a-improve-photos"] : [];
     fixB3aOfficer();
     fixB3aEduDefaults();
     document.getElementById("b3a-photo1-file").value = "";
@@ -5742,7 +6019,7 @@
     const db = await b3IdbOpen();
     return new Promise((res, rej)=>{ const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(val, key); tx.oncomplete = ()=> res(); tx.onerror = tx.onabort = ()=> rej(tx.error); });
   }
-  let b3aLogLoaded = false;
+  let b3aLogLoaded = false; var b3aLogReady = Promise.resolve();   // (WOOMI) 기록 목록을 다 불러왔는지
   function loadB3aLogEntries(){
     // 1) 예전 방식(localStorage)에 있던 기록을 먼저 보여주고, 2) IndexedDB 내용으로 바꿔 끼웁니다.
     try{
@@ -5750,7 +6027,7 @@
       if(!Array.isArray(b3aLogEntries)) b3aLogEntries = [];
     }catch(e){ b3aLogEntries = []; }
     const legacy = b3aLogEntries.slice();
-    b3IdbGet("entries").then(async (v)=>{
+    b3aLogReady = b3IdbGet("entries").then(async (v)=>{
       if(Array.isArray(v) && v.length){
         const ids = new Set(v.map(x => x.id));
         b3aLogEntries = v.concat(b3aLogEntries.filter(x => !ids.has(x.id)));
@@ -5764,20 +6041,22 @@
 
   let b3aSaveChain = Promise.resolve();
   function saveB3aLogEntries(){
-    b3aLastSaveOk = true;
+    b3aLastSaveOk = true; const __silent = b3aSilentSave;   // (WOOMI) 한꺼번에 저장할 때는 부른 쪽이 알림
     const snapshot = JSON.parse(JSON.stringify(b3aLogEntries));
-    b3aSaveChain = b3aSaveChain.then(()=> b3IdbSet("entries", snapshot)).then(()=>{
+    b3aSaveChain = b3aSaveChain.then(()=> b3aLogReady).then(()=> b3IdbSet("entries", b3aLogLoaded ? JSON.parse(JSON.stringify(b3aLogEntries)) : snapshot)).then(()=>{   // (WOOMI) 불러오기 전 일부 목록으로 덮어쓰지 않게
       try{ localStorage.removeItem(B3A_LOG_KEY); }catch(e){}
-    }).catch(()=>{
-      alert("기록 저장에 실패했어요. 컴퓨터(폰)의 저장 공간이 부족할 수 있어요.");
+    }).catch((e)=>{
+      console.error(e); b3aLastSaveOk = false;
+      if(!__silent) alert("기록 저장에 실패했어요. 컴퓨터(폰)의 저장 공간이 부족할 수 있어요.");
     });
+    return b3aSaveChain.then(()=> b3aLastSaveOk);
   }
   let b3aSilentSave = false, b3aLastSaveOk = true;
 
   function b3aLogSnippet(data){
     const date = (data["b3a-date"]||"").replace(/-/g,".");
-    const place = data["b3a-place"] || "";
-    const main = (data["b3a-main"]||"").trim().replace(/\s+/g," ").slice(0, 24);
+    const place = (s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]))(data["b3a-place"] || "");   // (WOOMI) 화면에 넣기 전에 글자로
+    const main = (s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]))((data["b3a-main"]||"").trim().replace(/\s+/g," ").slice(0, 24));
     return { date, place, main };
   }
 
@@ -5789,13 +6068,15 @@
     }else{
       listEl.innerHTML = b3aLogEntries.slice().reverse().map(entry=>{
         const { date, place, main } = b3aLogSnippet(entry.data);
-        const label = [date || "날짜 미입력", place].filter(Boolean).join(" · ");
+        const __cw = String((entry.data && entry.data["b3a-check-note"]) || "").split("\n").filter(Boolean).length;
+        const label = (__cw ? `<span class="b3a-warn-badge" data-wid="${entry.id}" title="눌러서 확인할 곳 보기">⚠️${__cw}</span> ` : "") + [date || ("날짜 미입력" + (entry.data && entry.data["b3a-date-note"] ? " ⚠️ " + String(entry.data["b3a-date-note"]).replace(/[<>&]/g, "") : "")), place].filter(Boolean).join(" · ");
         const isActive = entry.id === b3aEditingId;
         return `<div class="b3a-log-item${isActive ? " active" : ""}" data-id="${entry.id}">
           <input type="checkbox" class="b3a-log-sel" data-id="${entry.id}" ${b3aLogSel.has(entry.id) ? "checked" : ""} title="인쇄·PDF 저장할 기록 선택" style="width:18px;height:18px;flex:none" />
           <div class="b3a-log-item-main" data-action="load" data-id="${entry.id}">
             <div class="b3a-log-item-date">${label}</div>
             <div class="b3a-log-item-snip">${main || "(주요내용 없음)"}</div>
+            ${String((entry.data && entry.data["b3a-check-note"]) || "").split("\n").filter(Boolean).map(w => { const t = String(w).replace(/[<>&"]/g, ""); const short = t.replace(/\s*—.*$/, "").replace(/\s*→.*$/, ""); return `<div class="b3a-log-warn" title="${t}">⚠️ ${short}</div>`; }).join("").replace(/^(.+)$/s, `<div class="b3a-warn-list" data-wlist="${entry.id}" style="display:${(typeof b3aWarnOpen !== "undefined" && b3aWarnOpen && b3aWarnOpen.has(entry.id)) ? "block" : "none"}">$1</div>`)}
           </div>
           <button type="button" class="b3a-log-item-del" data-action="delete" data-id="${entry.id}">삭제</button>
         </div>`;
@@ -5806,6 +6087,7 @@
     [...b3aLogSel].forEach(id => { if(!b3aLogEntries.some(e => e.id === id)) b3aLogSel.delete(id); });
     const selCnt = document.getElementById("b3a-log-selcount");
     if(selCnt) selCnt.textContent = b3aLogSel.size ? `${b3aLogSel.size}건 선택됨` : "";
+    setTimeout(()=>{ try{ b3aShowCheckBox(); }catch(e){} }, 0);   // (WOOMI) 기록을 열거나 저장하면 확인할 곳 상자도 다시
     const editingNote = document.getElementById("b3a-editing-note");
     if(b3aEditingId && b3aLogEntries.some(e=>e.id === b3aEditingId)){
       const entry = b3aLogEntries.find(e=>e.id === b3aEditingId);
@@ -5850,6 +6132,7 @@
   });
 
   document.getElementById("b3aSaveLogBtn").addEventListener("click", ()=>{
+    try{ b3aResolveChecks(); window.__b3aEdited = false; }catch(e){}   // (WOOMI) 고쳤거나 해결된 확인할 곳은 지움
     const data = getB3aFormData();
     if(b3aEditingId && b3aLogEntries.some(e=>e.id === b3aEditingId)){
       const entry = b3aLogEntries.find(e=>e.id === b3aEditingId);
@@ -5859,10 +6142,10 @@
       b3aEditingId = "b3a_" + Date.now() + "_" + Math.random().toString(36).slice(2,7);
       b3aLogEntries.push({ id: b3aEditingId, savedAt: new Date().toISOString(), data });
     }
-    saveB3aLogEntries();
+    const __sv = saveB3aLogEntries();
     renderB3a();
     renderB3aLogList();
-    alert("기록으로 저장했어요. 목록에서 다시 불러올 수 있어요.");
+    __sv.then(ok => { if(ok) alert("기록으로 저장했어요. 목록에서 다시 불러올 수 있어요."); });
   });
 
   document.getElementById("b3aNewLogBtn").addEventListener("click", ()=>{
@@ -5938,14 +6221,26 @@
   function applyB3aPhotoLayout(){
     const all = [b3aPhoto1, b3aPhoto2].concat(b3aPhotoMore || []).filter(Boolean);
     const lastSheet = document.getElementById("b3a-pv-photo-row").closest(".ch1-paper");
+    {
+      const R = window.__b3aOff || (window.__b3aOff = (()=>{
+        const row = document.getElementById("b3a-pv-officer-title").closest("tr"), sheet = row.closest(".ch1-paper");
+        const note = [...sheet.querySelectorAll("p.ch1-body")].find(x => /별지 3-2\./.test(x.textContent)) || null;
+        return { row, home: row.parentNode, note, noteHome: note && note.parentNode };
+      })());
+      if(R.row.closest(".b3a-photo-extra")){ R.home.appendChild(R.row); R.row.cells[1].colSpan = 4; }
+      if(R.note && R.note.closest(".b3a-photo-extra")) R.noteHome.appendChild(R.note);
+    }
     document.querySelectorAll(".b3a-photo-extra").forEach(e => e.remove());
     const chunks = [];
     for(let i = 0; i < all.length; i += 2) chunks.push(all.slice(i, i + 2));
     if(!chunks.length) chunks.push([]);
     const last = chunks.pop();
+    const capOf = (u)=>{ const c = u && (window.b3aPhotoCaps || {})[u.length + ":" + u.slice(-40)]; return c ? esc3a(c) : ""; };
     const box = (url, n)=> url
-      ? `<div class="photo-box has-photo"><img src="${url}" alt="사진 ${n}" /></div>`
-      : `<div class="photo-box"><span class="photo-placeholder">사진 ${n} 첨부란</span></div>`;
+      ? `<div class="photo-box has-photo${capOf(url) ? " has-cap" : ""}"><img src="${url}" alt="사진 ${n}" />${capOf(url) ? `<div class="photo-cap">${capOf(url)}</div>` : ""}</div>`
+      : (n === 1 && !all.length && (document.getElementById("b3a-photo-note") || {}).value
+        ? `<div class="photo-box b3a-nophoto"><span class="photo-placeholder">📷 사진 없음<br><small>${esc3a(document.getElementById("b3a-photo-note").value)}</small></span></div>`
+        : `<div class="photo-box"><span class="photo-placeholder">사진 ${n} 첨부란</span></div>`);
     const headHtml = lastSheet.querySelector(".byeolji-header").outerHTML;
     let n = 0;
     chunks.forEach(ch=>{
@@ -5954,6 +6249,23 @@
       sh.innerHTML = headHtml + `<table class="report-table"><tr><td class="label">사진</td><td colspan="4"><div class="photo-row">${ch.map(u => box(u, ++n)).join("")}</div></td></tr></table>`;
       lastSheet.parentNode.insertBefore(sh, lastSheet);
     });
+    {
+      const imp = window.b3aImprovePhotos || [], R = window.__b3aOff;
+      let lastImp = null;
+      for(let k = 0; k < imp.length; k += 3){
+        const part = imp.slice(k, k + 3), ish = document.createElement("div");
+        ish.className = "ch1-paper b3-sheet-break b3a-photo-extra";
+        ish.innerHTML = headHtml + `<table class="report-table b3a-imp-table"><tr><td class="label" rowspan="${part.length + 1}">사진</td><td class="imp-head">사진</td><td class="imp-head">내용</td></tr>`
+          + part.map(it => { const kn = it.kind === "before" ? "개선 전" : "개선 후"; return `<tr><td class="imp-photo"><div class="imp-img"><img src="${it.url}" alt="${kn} 사진" /></div><div class="imp-cap">${kn}</div></td><td class="imp-text">${esc3a(it.text || "")}</td></tr>`; }).join("") + `</table>`;
+        (lastImp || lastSheet).parentNode.insertBefore(ish, (lastImp || lastSheet).nextSibling);
+        lastImp = ish;
+      }
+      // 교육/훈련 실시자 줄과 "※ 별지 3-2" 안내는 개선 전·후 쪽 맨 끝으로
+      if(lastImp && R){
+        lastImp.querySelector("table").appendChild(R.row); R.row.cells[1].colSpan = 2;
+        if(R.note) lastImp.appendChild(R.note);
+      }
+    }
     const row = document.getElementById("b3a-pv-photo-row");
     row.classList.remove("single");
     // 사진이 1장(홀수)이어도 2장일 때와 같은 칸 크기를 유지하고, 남는 칸은 빈 자리로 둡니다.
@@ -5969,6 +6281,35 @@
     wrap.innerHTML = (b3aPhotoMore || []).map((u, i)=>
       `<div style="position:relative"><img src="${u}" style="width:64px;height:64px;object-fit:cover;border:1px solid #ccc;border-radius:4px" /><button type="button" data-more-del="${i}" title="삭제" style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid #999;background:#fff;cursor:pointer;line-height:1;padding:0">×</button></div>`
     ).join("") + ((b3aPhotoMore || []).length ? `<span class="save-note" style="align-self:center">${(b3aPhotoMore||[]).length}장 추가됨</span>` : "");
+    {
+      // 사진 목록을 한 곳에: 번호 · 사진 · 설명 · 삭제 (예전 작은 사진 목록은 숨김)
+      wrap.innerHTML = ""; wrap.style.display = "none";
+      const row = wrap.closest(".field-row") || wrap.parentNode;
+      let ed = document.getElementById("b3a-photo-caps-edit");
+      if(!ed){ ed = document.createElement("div"); ed.id = "b3a-photo-caps-edit"; row.parentNode.insertBefore(ed, row.nextSibling); }
+      const allP = [b3aPhoto1, b3aPhoto2].concat(b3aPhotoMore || []).filter(Boolean), caps = window.b3aPhotoCaps || (window.b3aPhotoCaps = {});
+      const keyOf = (u)=> u.length + ":" + u.slice(-40);
+      ed.innerHTML = allP.length ? `<p class="b3a-plist-title">사진 ${allP.length}장 · 설명은 보고서의 사진 아래에 들어가요 (비우면 설명 없음)</p>`
+        + allP.map((u, i)=> `<div class="b3a-plist-row"><span class="no">${i + 1}</span><img src="${u}" alt="사진 ${i + 1}"><input type="text" data-pcap="${i}" value="${esc3a(caps[keyOf(u)] || "")}" placeholder="사진 ${i + 1} 설명"><button type="button" data-pdel="${i}" title="이 사진 빼기">✕</button></div>`).join("") : "";
+      ed.querySelectorAll("[data-pcap]").forEach(el => el.addEventListener("change", ()=>{ const k = keyOf(allP[Number(el.dataset.pcap)]); if(el.value.trim()) caps[k] = el.value.trim(); else delete caps[k]; renderB3a(); }));
+      const imp = window.b3aImprovePhotos || [];
+      if(imp.length){
+        const box = document.createElement("div");
+        box.innerHTML = `<p class="b3a-plist-title" style="margin-top:12px">개선 전·후 사진 ${imp.length}장 · 훈련 사진 뒤 "개선 전·후" 쪽에 들어가요</p>`
+          + imp.map((it, i)=> `<div class="b3a-imp-row"><span class="no" style="font-size:12px;font-weight:700;color:#27407f;text-align:center;margin-top:16px">${i + 1}</span><img src="${it.url}" alt=""><select data-ipk="${i}"><option value="before"${it.kind === "before" ? " selected" : ""}>개선 전</option><option value="after"${it.kind === "after" ? " selected" : ""}>개선 후</option></select><textarea data-ipt="${i}">${esc3a(it.text || "")}</textarea><button type="button" data-ipd="${i}" title="빼기">✕</button></div>`).join("");
+        ed.appendChild(box);
+        box.querySelectorAll("[data-ipk]").forEach(el => el.addEventListener("change", ()=>{ imp[+el.dataset.ipk].kind = el.value; renderB3a(); }));
+        box.querySelectorAll("[data-ipt]").forEach(el => el.addEventListener("change", ()=>{ imp[+el.dataset.ipt].text = el.value; renderB3a(); }));
+        box.querySelectorAll("[data-ipd]").forEach(el => el.addEventListener("click", ()=>{ imp.splice(+el.dataset.ipd, 1); renderB3a(); }));
+      }
+      ed.querySelectorAll("[data-pdel]").forEach(el => el.addEventListener("click", ()=>{
+        const u = allP[Number(el.dataset.pdel)];
+        if(u === b3aPhoto1) b3aPhoto1 = null; else if(u === b3aPhoto2) b3aPhoto2 = null; else { const j = (b3aPhotoMore || []).indexOf(u); if(j >= 0) b3aPhotoMore.splice(j, 1); }
+        if(!b3aPhoto1 && b3aPhoto2){ b3aPhoto1 = b3aPhoto2; b3aPhoto2 = null; }
+        if(!b3aPhoto2 && (b3aPhotoMore || []).length) b3aPhoto2 = b3aPhotoMore.shift();
+        renderB3a();
+      }));
+    }
     wrap.querySelectorAll("button[data-more-del]").forEach(btn=> btn.addEventListener("click", ()=>{
       b3aPhotoMore.splice(Number(btn.getAttribute("data-more-del")), 1);
       renderB3a();
@@ -5977,7 +6318,7 @@
   document.getElementById("b3a-photo-more-file").addEventListener("change", async (e)=>{
     const files = [...(e.target.files || [])].filter(f => f.type && f.type.startsWith("image/"));
     for(const f of files){
-      const url = await new Promise(res=>{ const r = new FileReader(); r.onload = ()=> res(r.result); r.readAsDataURL(f); });
+      const url = await window.__wshrink(await new Promise(res=>{ const r = new FileReader(); r.onload = ()=> res(r.result); r.readAsDataURL(f); }));
       b3aPhotoMore.push(url);
     }
     e.target.value = "";
@@ -6249,9 +6590,12 @@
       document.getElementById("b3a-pv-target-trade").innerHTML = lines.length ? lines.join("") : "&nbsp;";
     }
     document.getElementById("b3a-pv-main").textContent = document.getElementById("b3a-main").value || "\u00A0";
+    {
+      const fmtLines = (t)=> String(t || "").replace(/\s*(\[문제점\s*\d+\])\s*/g, "\n$1\n").replace(/([^\n])[ \t]+(?=\d{1,2}\.\s)/g, "$1\n").replace(/\n{2,}/g, "\n").trim();
+      document.getElementById("b3a-pv-lack").textContent = fmtLines(document.getElementById("b3a-lack").value) || "\u00A0";
+      document.getElementById("b3a-pv-improve").textContent = fmtLines(document.getElementById("b3a-improve").value) || "\u00A0";
+    }
     fitB3aMain();
-    document.getElementById("b3a-pv-lack").textContent = document.getElementById("b3a-lack").value || "\u00A0";
-    document.getElementById("b3a-pv-improve").textContent = document.getElementById("b3a-improve").value || "\u00A0";
     document.getElementById("b3a-pv-officer-title").textContent = document.getElementById("b3a-officer-title").value || "\u00A0";
     {
       const proxyOn = document.getElementById("b3a-proxy-on").checked;
@@ -6276,11 +6620,21 @@
       const inner = pageH - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const headBlock = header.offsetHeight + parseFloat(hcs.marginBottom);
       td.style.height = ""; td.style.minHeight = "0"; td.style.fontSize = ""; td.style.lineHeight = "";
+      const lkTd = document.getElementById("b3a-pv-lack"), imTd = document.getElementById("b3a-pv-improve"), lkRow = document.getElementById("b3a-pv-lack-row");
+      const trainMode = lkRow && lkRow.style.display !== "none";
+      lkTd.style.height = ""; imTd.style.height = "";
       const other = table.offsetHeight - tr.offsetHeight;
       const avail = Math.floor(inner - headBlock - other - 8);
       for(let fs = 14; fs >= 9; fs -= 0.5){
         td.style.fontSize = fs + "px"; td.style.lineHeight = "1.5";
         if(tr.offsetHeight <= avail) break;
+      }
+      if(trainMode && avail > tr.offsetHeight){            // 훈련: 남는 공간을 미비점·개선사항에 나눠 줌
+        const spare = avail - tr.offsetHeight, mainExtra = Math.round(spare * 0.12), rest = spare - mainExtra;
+        td.style.height = (td.offsetHeight + mainExtra) + "px";
+        lkTd.style.height = (lkTd.offsetHeight + Math.round(rest * 0.4)) + "px";
+        imTd.style.height = (imTd.offsetHeight + Math.round(rest * 0.6)) + "px";
+        return;
       }
       if(avail > tr.offsetHeight){                          // 남는 만큼 빈칸으로 채움
         td.style.height = avail + "px";
@@ -6387,8 +6741,10 @@
     }
     const reader = new FileReader();
     reader.onload = ()=>{
-      if(num === 1) b3aPhoto1 = reader.result; else b3aPhoto2 = reader.result;
-      renderB3a();
+      window.__wshrink(reader.result).then(u => {   // (WOOMI) 큰 사진은 줄여서 저장
+        if(num === 1) b3aPhoto1 = u; else b3aPhoto2 = u;
+        renderB3a();
+      });
     };
     reader.readAsDataURL(file);
   }
@@ -6585,7 +6941,7 @@
     const { data } = canvas.getContext("2d").getImageData(0, 0, W, H);
     const dark = new Uint8Array(W * H);
     for(let i = 0, p = 0; i < data.length; i += 4, p++){
-      dark[p] = (0.299*data[i] + 0.587*data[i+1] + 0.114*data[i+2]) < 170 ? 1 : 0;
+      dark[p] = (0.299*data[i] + 0.587*data[i+1] + 0.114*data[i+2]) < (canvas.__gridThr || 170) ? 1 : 0;
     }
     const groupLines = (arr)=>{
       const out = [];
@@ -6696,6 +7052,8 @@
       const hist = new Uint32Array(256); let n = 0;
       for(let y = y0; y < y1; y += sy * 2) for(let x = x0; x < x1; x += sx * 2){ hist[Math.round(lumAt(x, y))]++; n++; }
       let bgv = 0, best = -1; for(let v = 0; v < 256; v++) if(hist[v] > best){ best = hist[v]; bgv = v; }
+      { let near = 0; for(let v = Math.max(0, bgv - 3); v <= Math.min(255, bgv + 3); v++) near += hist[v];
+        if(near / Math.max(1, n) < 0.35) return false; }   // 바탕이 고르지 않음 = 사진이 많은 쪽 → 뒤집지 않음
       const k = 255 / Math.max(20, 255 - bgv);
       for(let y = Math.floor(y0); y < y1; y++){
         let i = (y * W + Math.floor(x0)) * 4;
@@ -6744,6 +7102,27 @@
     return out;
   }
 
+  // (WOOMI) 연한 글씨(밝기 215 미만) 비율 — 흐린 서명 찾기용
+  function b3aOcrLightInk(canvas){
+    const d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data; let n = 0;
+    for(let i = 0; i < d.length; i += 4) if(0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2] < 228) n++;
+    return n >= 12 ? n / (d.length / 4) : 0;   // 점 몇 개(잡티)는 서명이 아님
+  }
+  // (WOOMI) 흐린 서명이면 대비를 높여 진하게 (이미 진한 서명은 그대로)
+  function b3aOcrSigEnhance(canvas){
+    const ctx = canvas.getContext("2d"), img = ctx.getImageData(0, 0, canvas.width, canvas.height), d = img.data;
+    let lo = 255; for(let i = 0; i < d.length; i += 4){ const l = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]; if(l < lo) lo = l; }
+    if(lo < 110) return canvas;
+    const out = document.createElement("canvas"); out.width = canvas.width; out.height = canvas.height;
+    const oc = out.getContext("2d"), oi = oc.createImageData(canvas.width, canvas.height), o = oi.data, hi = 235;
+    for(let i = 0; i < d.length; i += 4){
+      const l = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      const v = l >= hi ? 255 : Math.max(0, Math.round((l - lo) / Math.max(1, hi - lo) * 255 * 0.85));
+      o[i] = o[i+1] = o[i+2] = v; o[i+3] = 255;
+    }
+    oc.putImageData(oi, 0, 0);
+    return out;
+  }
   function b3aOcrDarkRatio(canvas){
     const ctx = canvas.getContext("2d");
     const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -7330,6 +7709,7 @@
     });
     wrap.querySelector("#b3a-ocr-sel-all").addEventListener("click", ()=>{ b3aOcrSelected = vis.map(g => g.url); b3aOcrRenderGallery(); });
     wrap.querySelector("#b3a-ocr-sel-none").addEventListener("click", ()=>{ b3aOcrSelected = []; b3aOcrRenderGallery(); });
+    try{ b3aTrRenderCaps(); }catch(e){}
   }
 
   // ---- 이수자 명단(참석확인서) 인식 결과 ----
@@ -7345,12 +7725,18 @@
     }
     emptyMsg.style.display = "none";
     wrap.innerHTML = b3aOcrRosterRows.map((r, idx)=> `
-      <div class="b3a-ocr-roster-row">
+      ${r.nameImg ? `<div class="b3a-ocr-roster-row b3a-rrow">
+        <span class="no">${idx + 1}</span>
+        <span class="b3a-rcell">${r.orgImg ? `<img src="${r.orgImg}" alt="소속" />` : ""}</span>
+        <span class="b3a-rcell"><img src="${r.nameImg}" alt="성명" /></span>
+        <span class="b3a-rcell">${r.sig ? `<img src="${r.sig}" alt="서명" />` : "서명없음"}</span>
+        <button type="button" data-roster-remove="${idx}">삭제</button>
+      </div>` : `<div class="b3a-ocr-roster-row">
         <input type="text" data-roster-field="org" data-roster-idx="${idx}" value="${(r.org||"").replace(/"/g,"&quot;")}" placeholder="소속" style="flex:1.3" />
         <input type="text" data-roster-field="name" data-roster-idx="${idx}" value="${(r.name||"").replace(/"/g,"&quot;")}" placeholder="성명" style="flex:1" />
         ${r.sig ? `<img src="${r.sig}" class="b3a-ocr-roster-sig" alt="서명" />` : `<span class="b3a-ocr-roster-sig-empty">서명없음</span>`}
         <button type="button" data-roster-remove="${idx}">삭제</button>
-      </div>
+      </div>`}
     `).join("");
     wrap.querySelectorAll("[data-roster-field]").forEach(el=>{
       el.addEventListener("input", (e)=>{
@@ -7445,6 +7831,54 @@
     return kinds;
   }
 
+  // (WOOMI) 교육일지 날짜를 못 읽은 묶음: 사진대지("교육일자: …")·참석확인서("2026 년 10 월 31 일") 맨 위에서 날짜 찾기
+  // (WOOMI) 직접 작성 탭 맨 위: PDF에서 읽을 때 확인이 필요했던 곳
+  function b3aShowCheckBox(){
+    const box = document.getElementById("b3a-check-box"), f = document.getElementById("b3a-check-note"); if(!box || !f) return;
+    const ws = String(f.value || "").split("\n").filter(Boolean);
+    if(!ws.length){ box.style.display = "none"; box.innerHTML = ""; return; }
+    box.innerHTML = "<b>⚠️ PDF에서 읽을 때 확인이 필요했던 곳 " + ws.length + "건</b><br>" + ws.map(w => "· " + esc3a(w)).join("<br>")
+      + '<div style="margin-top:8px"><button type="button" class="reset-btn" id="b3a-check-done" style="width:auto;padding:6px 12px">✔ 확인했어요 (표시 지우기)</button></div>';
+    box.style.display = "";
+    document.getElementById("b3a-check-done").onclick = ()=>{ f.value = ""; b3aShowCheckBox(); try{ saveB3a(); }catch(e){} alert('표시를 지웠어요. 저장된 기록에도 반영하려면 "새 기록으로 저장"을 눌러 주세요.'); };
+  }
+  var b3aWarnOpen = b3aWarnOpen || new Set();   // (WOOMI) 문제점을 펼쳐 둔 기록
+  document.addEventListener("click", (e)=>{
+    const bd = e.target && e.target.closest && e.target.closest(".b3a-warn-badge"); if(!bd) return;
+    e.stopPropagation(); e.preventDefault();
+    const id = bd.dataset.wid, el = document.querySelector(`.b3a-warn-list[data-wlist="${id}"]`); if(!el) return;
+    const open = el.style.display === "none"; el.style.display = open ? "block" : "none";
+    if(open) b3aWarnOpen.add(id); else b3aWarnOpen.delete(id);
+  }, true);
+  async function b3aOcrFindSessionDate(pdf, P0, P1, kinds){
+    const label = (k)=> k === "roster" ? "참석확인서" : k === "admin" ? "관리자 첨부 사진대지" : "사진대지";
+    for(let pn = P0; pn <= P1; pn++){
+      const k = kinds && kinds[pn]; if(!/^(photo|admin|roster)$/.test(k || "")) continue;
+      const m = kinds.meta && kinds.meta[pn]; if(m && m.date) return { date: m.date, from: label(k), page: pn };
+    }
+    for(let pn = P0; pn <= P1; pn++){
+      const k = kinds && kinds[pn]; if(!/^(photo|admin|roster)$/.test(k || "")) continue;
+      try{
+        const tc = await (await pdf.getPage(pn)).getTextContent();
+        const d0 = b3aOcrParseDate(tc.items.map(i => i.str).join(" ").slice(0, 400));
+        if(d0) return { date: d0, from: label(k), page: pn };
+      }catch(e){}
+      try{
+        await b3aOcrEnsureWorker();
+        const page = await pdf.getPage(pn), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: Math.min(2.5, 1600 / vp0.width) });
+        const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+        await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; b3aOcrNormalizeDark(c);
+        const x0 = Math.round(c.width * 0.55), y0 = Math.round(c.height * 0.05), w = c.width - x0, h = Math.round(c.height * 0.08);
+        const t = document.createElement("canvas"); t.width = w; t.height = h; t.getContext("2d").drawImage(c, x0, y0, w, h, 0, 0, w, h);
+        await b3aOcrWorker.setParameters({ tessedit_pageseg_mode: "6" });
+        const txt = await b3aOcrRecognizeCanvas(b3aOcrPad(t));
+        await b3aOcrWorker.setParameters({ tessedit_pageseg_mode: "7" });
+        const mm = String(txt || "").replace(/\s+/g, "").match(/(20\d{2})\D{0,2}(\d{1,2})\D{0,2}(\d{1,2})/);
+        if(mm && +mm[2] >= 1 && +mm[2] <= 12 && +mm[3] >= 1 && +mm[3] <= 31) return { date: `${mm[1]}-${mm[2].padStart(2, "0")}-${mm[3].padStart(2, "0")}`, from: label(k), page: pn };
+      }catch(e){ console.warn("묶음 날짜 찾기 실패", pn, e); }
+    }
+    return null;
+  }
   async function b3aOcrProcessSession(pdf, file, fileIdx, total, P0, P1, sIdx, sTotal, kinds){
     const prefix = (total > 1 ? `[${fileIdx+1}/${total}] ` : "") + (sTotal > 1 ? `(${sIdx+1}/${sTotal}) ` : "");
     const st = (t)=> b3aOcrSetStatus(prefix + t);
@@ -7558,7 +7992,7 @@
         const adminPage = {};
         const photoPageInfo = {};   // pageNo -> { first: 그 교육의 첫 사진대지 장인지 }
         let anyTitle = false, prevPhoto = false;
-        for(let pn = P0 + 1; pn <= P1; pn++){
+        for(let pn = (kinds && /^(photo|admin|roster)$/.test(kinds[P0] || "")) ? P0 : P0 + 1; pn <= P1; pn++){   // (WOOMI)
           const kd = kinds && kinds[pn];
           const isPhoto = kd === "admin" || kd === "photo";
           adminPage[pn] = kd === "admin";
@@ -7568,12 +8002,14 @@
         let photoPages = [];
         // "관리자첨부 사진대지" 장이 있으면 그 장의 사진만 가져옵니다. (없으면 모든 사진대지 장)
         const adminList = Object.keys(adminPage).filter(k => adminPage[k]).map(Number);
+        var __woomiAdminPhotos = adminList.length > 0;   // (WOOMI)
         if(adminList.length) adminList.forEach(k => photoPages.push(k));
-        else if(anyTitle) Object.keys(photoPageInfo).forEach(k => photoPages.push(Number(k)));
-        else for(let pn = P0 + 1; pn <= Math.min(P1, P0 + 3); pn++){ photoPages.push(pn); photoPageInfo[pn] = { first: pn === P0 + 1 }; }
+        else if(false && anyTitle) Object.keys(photoPageInfo).forEach(k => photoPages.push(Number(k)));   // (WOOMI) 관리자 첨부 사진이 아니면 가져오지 않음
+        else if(![...Array(Math.max(0, P1 - P0)).keys()].some(i => kinds && kinds[P0 + 1 + i] && kinds[P0 + 1 + i] !== "other"))   // (WOOMI) 예전 스캔본(쪽 종류를 하나도 못 알아봄)일 때만
+          for(let pn = P0 + 1; pn <= Math.min(P1, P0 + 3); pn++){ photoPages.push(pn); photoPageInfo[pn] = { first: pn === P0 + 1 }; }
         {
           // 사진대지 맨 위 줄의 교육일자가 이 일지의 날짜와 다르거나, 교육명이 제외 대상(MSDS·특별·특수·기타)뿐이면 사진을 쓰지 않습니다.
-          const sdate = b3aOcrParseDate(fields.date);
+          const sdate = (kinds && /^(photo|admin|roster)$/.test(kinds[P0] || "")) ? "" : b3aOcrParseDate(fields.date || "");   // (WOOMI)
           photoPages = photoPages.filter(pn => {
             const m = kinds && kinds.meta && kinds.meta[pn];
             if(!m) return true;
@@ -7582,6 +8018,7 @@
             return true;
           });
         }
+        var __woomiNoPhotoPage = photoPages.length === 0;   // (WOOMI) 이 교육에는 사진대지 쪽이 없음
         for(const pageNo of photoPages){
           const page = await pdf.getPage(pageNo);
           const viewport = page.getViewport({ scale: 2.5 });
@@ -7593,7 +8030,9 @@
 
           // 2페이지는 "교육사진" 박스만 인원별로 따로 뽑고, 그 다음 박스(신분증,이수증)부터는
           // 박스 전체를 한 장으로 합쳐서 뽑습니다. 다른 페이지(관리자 첨부 사진 등)는 항상 박스 전체 1장.
-          const blobs = b3aOcrDetectPhotoBlobs(pageCanvas, { firstSectionIndividual: !!photoPageInfo[pageNo].first, allIndividual: true });
+          const blobs = b3aOcrDetectPhotoBlobs(pageCanvas, { firstSectionIndividual: !!photoPageInfo[pageNo].first, allIndividual: true })
+            .filter(b => !(kinds && kinds[pageNo] === "photo" && !b.canvas && b.y0 >= 0.455))   // (WOOMI) 사진대지 아래 "신분증,이수증" 칸은 개인정보라 가져오지 않음
+            .filter(b => b.canvas || !(b.y1 <= 0.115 || ((b.x1 - b.x0) * pageCanvas.width) / Math.max(1, (b.y1 - b.y0) * pageCanvas.height) > 7));   // (WOOMI) 쪽 맨 위 제목 띠·납작한 띠는 사진이 아님
           blobs.forEach(b=>{
             // 여러 칸을 모아 만든 "모음 사진"은 이미 완성된 캔버스로 오고, 낱장 사진은 좌표(ROI)로
             // 와서 여기서 잘라냅니다.
@@ -7654,6 +8093,22 @@
           const rw = rcanvas.width, rh = rcanvas.height;
           let rosterRowsPx = [];
           let rawGrid = b3aOcrDetectGrid(rcanvas);
+          {   // (WOOMI) 연한 회색 표 선: 더 연한 선까지 보며 칸이 가장 많이 잡히는 값을 고르고, 선이 빠져 두 줄이 붙은 행은 나눔
+            const okN = (g)=> g.filter(r => r.cells.length === 8 || r.cells.length === 6).length;
+            if(okN(rawGrid) < 20){
+              for(const thr of [200, 215, 230]){ rcanvas.__gridThr = thr; const g2 = b3aOcrDetectGrid(rcanvas); rcanvas.__gridThr = 0; if(okN(g2) > okN(rawGrid)) rawGrid = g2; if(okN(g2) >= 20) break; }   // 덜 연한 값부터(머리글 회색 바탕이 선으로 잡히지 않게)
+            }
+            const hs = rawGrid.slice(1).filter(r => r.cells.length === 8 || r.cells.length === 6).map(r => r.y1 - r.y0).sort((a, b)=> a - b);
+            const med = hs.length ? hs[Math.floor(hs.length / 2)] : 0;
+            if(med){
+              const out = [];
+              rawGrid.forEach((r, i)=>{
+                const k = r.y1 - r.y0, n = (k / med >= 2.7 && k / med <= 3.3 ? 3 : (k / med >= 1.8 && k / med <= 2.3 ? 2 : 1));
+                for(let j = 0; j < n; j++) out.push({ y0: r.y0 + k * j / n, y1: r.y0 + k * (j + 1) / n, cells: r.cells });
+              });
+              rawGrid = out;
+            }
+          }
           // 서명 그림(검은 상자 등) 때문에 칸이 더 많이 잡힌 행은, 빈 행에서 잡힌 정상 칸 위치로 바꿔 읽습니다.
           const okRows = rawGrid.filter(r => r.cells.length === 8);
           if(okRows.length) rawGrid = rawGrid.map(r => r.cells.length > 8 ? { y0: r.y0, y1: r.y1, cells: okRows[okRows.length - 1].cells } : r);
@@ -7730,7 +8185,7 @@
               if(!nameText) continue;
 
               const sigCrop = b3aOcrCropPx(rcanvas, block.sig.x0, row.y0, block.sig.x1, row.y1, rinset);
-              const sig = b3aOcrDarkRatio(sigCrop) > 0.01 ? b3aOcrCanvasToDataUrl(b3aOcrFixSig(sigCrop)) : "";
+              const sig = (b3aOcrDarkRatio(sigCrop) > 0.01 || b3aOcrLightInk(sigCrop) > 0.0012) ? b3aOcrCanvasToDataUrl(b3aOcrFixSig(b3aOcrSigEnhance(sigCrop))) : "";   // (WOOMI) 연한 서명도
               roster.push({ org: orgText, name: nameText, sig, exact });
             }
           }
@@ -7740,14 +8195,21 @@
       }
 
     }
-    const trade = b3aOcrSanitize(fields.trade);
+    // (WOOMI) 교육일지 첫 장이 없는 묶음이면 일지 칸(장소·인원·공종)은 엉뚱한 쪽을 읽은 것이라 비움
+    const __noLog = !!(kinds && /^(photo|admin|roster)$/.test(kinds[P0] || ""));
+    const trade = __noLog ? "" : b3aOcrSanitize(fields.trade);
+    let __date = __noLog ? "" : b3aOcrParseDate(fields.date || ""), __dateNote = "";
+    if(!__date){
+      __dateNote = __noLog ? `PDF ${P0}~${P1}쪽 묶음에 교육일지 첫 장(안전보건교육일지)이 없어요` : `교육일지(${P0}쪽)의 교육일자 칸을 읽지 못했어요`;
+      try{ const fd = await b3aOcrFindSessionDate(pdf, P0, P1, kinds); if(fd){ __date = fd.date; __dateNote += ` → ${fd.from}(${fd.page}쪽)의 날짜로 넣었어요`; } }catch(e){}
+    }
     return {
-      name: file.name,
-      date: b3aOcrParseDate(fields.date), time: b3aOcrParseTime(fields.time),
-      cnt: b3aOcrParseCount(fields.targetCnt),
-      place: b3aOcrCleanText(b3aOcrSanitize(fields.place)),
+      name: file.name, dateNote: __dateNote,
+      date: __date, time: b3aOcrParseTime(fields.time || ""),
+      cnt: __noLog ? "" : b3aOcrParseCount(fields.targetCnt),
+      place: __noLog ? "" : b3aOcrCleanText(b3aOcrSanitize(fields.place)),
       tradeRaw: trade, companies: b3aOcrTradeCompanies(trade),
-      gubun: detectedGubun, photos, roster,
+      gubun: detectedGubun, photos, roster, noPhotoPage: typeof __woomiNoPhotoPage !== "undefined" ? __woomiNoPhotoPage : false, adminPhotos: typeof __woomiAdminPhotos !== "undefined" ? __woomiAdminPhotos : false,
     };
   }
 
@@ -7760,7 +8222,7 @@
     const starts = [];
     for(let pn = 1; pn <= pdf.numPages; pn++) if(kinds[pn] === "log") starts.push(pn);
     if(!starts.length) starts.push(1);
-    starts[0] = 1;
+    if(starts[0] !== 1) starts.unshift(1);   // (WOOMI) 첫 교육일지를 덮어쓰지 않음
     const out = [];
     for(let i = 0; i < starts.length; i++){
       const end = (starts[i+1] || pdf.numPages + 1) - 1;
@@ -7773,9 +8235,14 @@
   function b3aOcrTradeCompanies(rawTradeText){
     const raw = b3aOcrCleanText(rawTradeText).replace(/\n/g, " ");
     const out = [];
-    raw.split(/[,，]/).map(x=>x.trim()).filter(Boolean).forEach(part=>{
+    const parts = raw.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+    const slashForm = parts.some(p => p.includes("/"));
+    parts.forEach(part=>{
+      if(slashForm && !part.includes("/")) return;   // (WOOMI) 줄바꿈으로 잘린 공종명 조각("철거작" 등)은 업체가 아님
       const seg = part.includes("/") ? part.split("/").pop() : part;
       const name = seg.replace(/[\(（]\s*(합자|주|유|합명|합동|사)\s*[\)）]/g, " ").replace(/[()（）]/g, " ").replace(/\s+/g, " ").trim();
+      const hk = name.replace(/[^가-힣]/g, "");
+      if(/\d/.test(name) || hk.length < 2 || hk.length > 14) return;   // (WOOMI) 글자가 깨진 이름은 버림
       if(name && !out.includes(name)) out.push(name);
     });
     return out;
@@ -7839,7 +8306,10 @@
   async function b3aOcrBuildDay(date, results){
     const companies = [];   // 파일에 나온 순서대로
     const normC = (n)=> (n||"").replace(/[\(（][^)）]*[\)）]/g, "").replace(/\s+/g, "");
-    const findCo = (nk)=> nk ? companies.find(c => c.nk === nk || (nk.length >= 2 && c.nk.length >= 2 && (c.nk.includes(nk) || nk.includes(c.nk)))) : null;
+    // (WOOMI) 겹치는 한글이 4자 이상(짧은 이름은 이름 길이-1)이면 같은 업체로 봄: "아아라이테크알파" ≈ "하이테크알파"
+    const commonLen = (a, b)=>{ let best = 0; for(let i = 0; i < a.length; i++) for(let j = 0; j < b.length; j++){ let k = 0; while(a[i+k] && a[i+k] === b[j+k]) k++; if(k > best) best = k; } return best; };
+    const similar = (a, b)=> a.length >= 2 && b.length >= 2 && (a.includes(b) || b.includes(a) || commonLen(a, b) >= Math.min(4, Math.min(a.length, b.length) - 1));
+    const findCo = (nk)=> nk ? (companies.find(c => c.nk === nk) || companies.find(c => similar(c.nk, nk))) : null;
     const getCo = (name)=>{
       const nk = normC(name);
       let c = findCo(nk);
@@ -7847,7 +8317,8 @@
       return c;
     };
     results.forEach(r=>{
-      if(!(r.roster.length && r.roster.every(q => q.exact))) r.companies.forEach(n => getCo(n));   // 글자로 읽은 명단이 있으면 공종칸(문자인식)은 쓰지 않음
+      const rosterN = r.roster.filter(q => (q.name || "").trim()).length;
+      if(!(r.roster.length && r.roster.every(q => q.exact)) && !(rosterN && rosterN >= (Number(r.cnt) || 0))) r.companies.forEach(n => getCo(n));   // 명단을 다 읽었으면 공종칸(문자인식)은 쓰지 않음
       r.roster.forEach(p=>{
         let co = findCo(normC(p.org));
         if(!co && !p.exact && r.companies.length === 1) co = getCo(r.companies[0]);
@@ -7869,10 +8340,23 @@
     const photos = await b3aOcrDedupePhotos(results.flatMap(r => r.photos));
     for(const ph of photos) ph.url = await b3aOcrShrink(ph.url, 1000, 0.8);   // 저장 공간 절약
     const gubun = [...new Set(results.flatMap(r => r.gubun))];
+    // (WOOMI) 확인이 필요한 곳
+    const warns = [];
+    results.forEach(r => { if(r.dateNote) warns.push("날짜: " + r.dateNote + (r.date ? "" : " — 날짜를 직접 입력해 주세요.")); });
+    results.forEach(r => { if(!(r.roster || []).some(q => (q.name || "").trim())) warns.push(`명단: 교육일지${r.cnt ? "(근로자수 " + r.cnt + "명)" : ""}${r.time ? " " + r.time : ""}에 맞는 참석확인서 명단을 찾지 못했어요 — 별지 3-2 명단을 직접 확인해 주세요.`); });
+    const logCnt = results.reduce((a, r)=> a + (Number(r.cnt) || 0), 0);
+    if(logCnt && rosterRows.length && logCnt !== rosterRows.length) warns.push(`인원: 교육일지 근로자수 합계 ${logCnt}명인데 참석확인서 명단은 ${rosterRows.length}명이에요.`);
+    const odd = rosterRows.filter(p => { const n = String(p.name || "").trim(), k = n.replace(/\s/g, ""); return /[0-9~!@#$%^&*_=+\[\]{}|\\;:"<>?\/]/.test(n) || k.length < 2 || (/^[가-힣]+$/.test(k) && k.length > 5); });
+    if(odd.length) warns.push("이름: " + odd.map(p => `"${p.name}"`).join(", ") + " — 글자가 이상하게 읽혔을 수 있어요.");
+    const noSig = rosterRows.filter(p => !p.sig);
+    if(noSig.length) warns.push("서명: " + noSig.map(p => p.name).join(", ") + " — 서명을 찾지 못했어요.");
+    if(photos.length && !results.some(r => r.adminPhotos)) warns.push("사진: 관리자 첨부 사진(교육 전경)이 없어 사진대지의 개인 교육사진을 넣었어요 — 맞는지 확인해 주세요.");
+    if(!photos.length && results.every(r => r.noPhotoPage)) warns.push("사진: PDF에 관리자 첨부 사진대지가 없어 사진을 넣지 않았어요 — 필요하면 직접 넣어 주세요.");
+    if(/확인필요/.test(tradeText)) warns.push("업체: 대상공종에 \"(확인필요)\"로 표시된 업체가 있어요 — 인원을 확인해 주세요.");
     return {
       date, time: "", cnt: totalCnt || "", place: firstOf("place"), trade: tradeText,
       rosterRows, photos, selected: null, companyCount: companies.length,
-      names: [...new Set(results.map(r => r.name))], gubun,
+      names: [...new Set(results.map(r => r.name))], gubun, warns, dateNote: [...new Set(results.map(r => r.dateNote).filter(Boolean))].join(" / "), noPhoto: !photos.length && results.every(r => r.noPhotoPage),
     };
   }
 
@@ -7882,30 +8366,39 @@
     d.cnt = document.getElementById("b3a-ocr-r-cnt").value.trim();
     d.place = document.getElementById("b3a-ocr-r-place").value.trim();
     d.trade = document.getElementById("b3a-ocr-r-trade").value.trim();
+    if(d.kind === "training"){ d.done = document.getElementById("b3a-ocr-r-done").value.trim(); d.lack = document.getElementById("b3a-ocr-r-lack").value.trim(); d.improve = document.getElementById("b3a-ocr-r-improve").value.trim(); }
     d.selected = b3aOcrSelected.slice();
   }
 
   function b3aOcrFillDaySelect(){
     const sel = document.getElementById("b3a-ocr-day-sel"), wrap = document.getElementById("b3a-ocr-day-wrap");
-    sel.innerHTML = b3aOcrDays.map((d, i)=> `<option value="${i}">${esc3a(d.date || "날짜 미확인")} · 이수자 ${d.rosterRows.length}명 · 사진 ${d.photos.length}장</option>`).join("");
+    sel.innerHTML = b3aOcrDays.map((d, i)=> `<option value="${i}">${esc3a(d.date || "날짜 미확인")}${(d.warns || []).length ? " ⚠️" + d.warns.length : ""} · 이수자 ${d.rosterRows.length}명 · ${d.noPhoto ? "사진 없음(관리자 첨부 사진 없음)" : "사진 " + d.photos.length + "장"}</option>`).join("");
     sel.value = "0";
     const multi = b3aOcrDays.length > 1;
     wrap.style.display = multi ? "block" : "none";
     document.getElementById("b3a-ocr-batch-btn").style.display = multi ? "" : "none";
-    document.getElementById("b3a-ocr-batch-btn").textContent = "선택한 날짜 1일치만 폼에 적용";
-    document.getElementById("b3a-ocr-apply-btn").textContent = multi ? "📚 " + b3aOcrDays.length + "일치 날짜별로 각각 저장" : "✅ 이 값으로 폼에 적용";
+    document.getElementById("b3a-ocr-batch-btn").textContent = "선택한 날짜 1일치만 기록으로 저장";
+    document.getElementById("b3a-ocr-apply-btn").textContent = multi ? "📚 " + b3aOcrDays.length + "일치 날짜별로 각각 저장" : "✅ 이 값으로 기록 저장";
     document.getElementById("b3a-ocr-day-count").textContent = String(b3aOcrDays.length);
   }
 
   function b3aOcrLoadDay(i){
     const d = b3aOcrDays[i]; if(!d) return;
     b3aOcrDayIdx = i;
+    {   // (WOOMI) 날짜를 못 읽었거나 다른 쪽에서 가져왔으면 이유 표시
+      const sel = document.getElementById("b3a-ocr-day-sel"); let nt = document.getElementById("b3a-ocr-date-note");
+      if(!nt && sel){ nt = document.createElement("p"); nt.id = "b3a-ocr-date-note"; nt.className = "save-note"; nt.style.cssText = "margin:6px 0 0;border-color:#f0c36d;background:#fff8e6;color:#7a5200"; sel.parentNode.insertBefore(nt, sel.nextSibling); }
+      const ws = (d.warns || []).slice();
+      if(nt){ const wn = (d.warns || []).length; nt.innerHTML = ws.length ? "<details><summary style=cursor:pointer;font-weight:700>" + (wn ? "⚠️ 확인할 곳 " + wn + "건" : "✅ 확인할 곳 없음") + " <span style=font-weight:400>(저장하면 기록 목록에 표시돼요 · 눌러서 보기)</span></summary>" + ws.map(w => "· " + esc3a(w)).join("<br>") + "</details>" : "<b>✅ 확인할 곳 없음</b>"; nt.style.display = ""; nt.style.background = wn ? "#fff8e6" : "#eefaf1"; nt.style.color = wn ? "#7a5200" : "#1f6b3a"; }
+    }
     document.getElementById("b3a-ocr-day-sel").value = String(i);
     document.getElementById("b3a-ocr-r-date").value = d.date || "";
     document.getElementById("b3a-ocr-r-time").value = "";
     document.getElementById("b3a-ocr-r-cnt").value = d.cnt || "";
     document.getElementById("b3a-ocr-r-place").value = d.place || "";
     document.getElementById("b3a-ocr-r-trade").value = d.trade || "";
+    { const tr = d.kind === "training", ex = document.getElementById("b3a-tr-extra"); ex.style.display = tr ? "" : "none";
+      document.getElementById("b3a-ocr-r-done").value = tr ? (d.done || "") : ""; document.getElementById("b3a-ocr-r-lack").value = tr ? (d.lack || "") : ""; document.getElementById("b3a-ocr-r-improve").value = tr ? (d.improve || "") : ""; if(tr) b3aTrRenderGroups(d); else document.getElementById("b3a-tr-groups").innerHTML = ""; b3aTrRenderImp(d); }
     b3aOcrRosterRows = d.rosterRows;
     b3aOcrGalleryPhotos = d.photos;
     b3aOcrSelected = d.selected ? d.selected.slice() : b3aOcrVisiblePhotos().map(g => g.url);   // 처음엔 찾은 사진 전부 포함
@@ -7921,6 +8414,517 @@
   });
 
   document.getElementById("b3a-ocr-clear-btn").addEventListener("click", ()=> b3aOcrSetSelectedFiles([], false));
+
+
+  /* ================= WOOMI: 비상대비훈련 보고서(스캔본) 불러오기 ================= */
+  async function b3aTrOcr(canvas, psm, withBlocks){
+    await b3aOcrWorker.setParameters({ tessedit_pageseg_mode: String(psm || 6) });
+    try{
+      const r = withBlocks ? await b3aOcrWorker.recognize(canvas, {}, { text: true, blocks: true }) : await b3aOcrWorker.recognize(canvas);
+      return r.data || {};
+    }finally{ await b3aOcrWorker.setParameters({ tessedit_pageseg_mode: "7" }); }
+  }
+  async function b3aTrRender(pdf, n, scale){
+    const pg = await pdf.getPage(n), vp = pg.getViewport({ scale });
+    const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: x, viewport: vp }).promise;
+    return c;
+  }
+  function b3aTrSub(c, x0, y0, x1, y1){
+    x0 = Math.max(0, Math.round(x0)); y0 = Math.max(0, Math.round(y0)); x1 = Math.min(c.width, Math.round(x1)); y1 = Math.min(c.height, Math.round(y1));
+    const o = document.createElement("canvas"); o.width = Math.max(1, x1 - x0); o.height = Math.max(1, y1 - y0);
+    o.getContext("2d").drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    return o;
+  }
+  // 형광펜·색 배경은 지우고 글씨만 남긴 회색 그림 (R·G·B 중 가장 밝은 값 기준)
+  function b3aTrClean(c){
+    const o = document.createElement("canvas"); o.width = c.width; o.height = c.height;
+    const x = o.getContext("2d"); x.drawImage(c, 0, 0);
+    const id = x.getImageData(0, 0, o.width, o.height), d = id.data;
+    for(let i = 0; i < d.length; i += 4){ const v = Math.max(d[i], d[i+1], d[i+2]); d[i] = d[i+1] = d[i+2] = v; }
+    x.putImageData(id, 0, 0); return o;
+  }
+  function b3aTrDark(c, th){
+    const W = c.width, H = c.height, d = c.getContext("2d").getImageData(0, 0, W, H).data, m = new Uint8Array(W * H);
+    for(let i = 0; i < W * H; i++) m[i] = Math.max(d[i*4], d[i*4+1], d[i*4+2]) < th ? 1 : 0;
+    return { W, H, m };
+  }
+  function b3aTrGroup(arr, gap){
+    const g = []; arr.forEach(v => { const L = g[g.length - 1]; if(L && v - L[L.length - 1] <= gap) L.push(v); else g.push([v]); });
+    return g.map(a => Math.round(a.reduce((s, v)=> s + v, 0) / a.length));
+  }
+  function b3aTrNoSpace(t){ return String(t || "").replace(/\s+/g, ""); }
+
+  // 손글씨 칸 → 배경이 투명한 글씨 그림 (형광펜 색은 지움)
+  function b3aTrInk(cell, soft){
+    const W = cell.width, H = cell.height, x = cell.getContext("2d"), d = x.getImageData(0, 0, W, H).data, N = W * H;
+    const lum = new Float32Array(N); for(let i = 0; i < N; i++) lum[i] = Math.max(d[i*4], d[i*4+1], d[i*4+2]);
+    const s = Float32Array.from(lum).sort(), bg = s[Math.floor(N * 0.9)], ink = s[Math.floor(N * 0.01)];
+    if(bg - ink < (soft ? 35 : 60)) return null;
+    const lo = ink + (bg - ink) * 0.45, hi = bg - (bg - ink) * 0.18, a = new Uint8ClampedArray(N);
+    let x0 = W, y0 = H, x1 = -1, y1 = -1, cnt = 0;
+    for(let i = 0; i < N; i++){
+      a[i] = Math.round(Math.pow(Math.max(0, Math.min(1, (hi - lum[i]) / (hi - lo))), 0.6) * 255);
+      if(a[i] > 110){ cnt++; const yy = (i / W) | 0, xx = i - yy * W; if(xx < x0) x0 = xx; if(xx > x1) x1 = xx; if(yy < y0) y0 = yy; if(yy > y1) y1 = yy; }
+    }
+    if(cnt < N * (soft ? 0.0012 : 0.003) || x1 < 0) return null;
+    x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(W - 1, x1 + 2); y1 = Math.min(H - 1, y1 + 2);
+    const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+    const ox = o.getContext("2d"), oi = ox.createImageData(o.width, o.height);
+    for(let yy = y0; yy <= y1; yy++) for(let xx = x0; xx <= x1; xx++){
+      const si = yy * W + xx, t = ((yy - y0) * o.width + (xx - x0)) * 4;
+      const k = Math.min(1, lum[si] / 255);   // 글씨 색은 살리되 조금 더 진하게
+      oi.data[t] = d[si*4] * k; oi.data[t+1] = d[si*4+1] * k; oi.data[t+2] = d[si*4+2] * k; oi.data[t+3] = a[si];
+    }
+    ox.putImageData(oi, 0, 0);
+    return { url: o.toDataURL("image/png"), w: x1 - x0 + 1, cellW: W, canvas: cell };
+  }
+
+
+  // 스캔한 사진대지에서 사진만 찾기 (표 선·회색 머리글·글자는 제외)
+  //  - 반 해상도에서: 밝지 않은 픽셀 중 "색 없고 평평한 회색 면"을 빼고 → 얇은 선·글자는 열기(opening)로 지움
+  //  - 덩어리마다 상자 → 겹치는 상자 합치기 → 가운데를 가로·세로로 꿰뚫는 직선이 있으면 두 장으로 나눔
+  function b3aTrFindPhotos(c, opt){
+    opt = opt || {};
+    const S = 2, W = Math.floor(c.width / S), H = Math.floor(c.height / S);
+    const sm = document.createElement("canvas"); sm.width = W; sm.height = H; sm.getContext("2d").drawImage(c, 0, 0, W, H);
+    const d = sm.getContext("2d").getImageData(0, 0, W, H).data, N = W * H;
+    const lum = new Float32Array(N), sat = new Float32Array(N);
+    for(let i = 0; i < N; i++){ const r = d[i*4], g = d[i*4+1], b = d[i*4+2]; lum[i] = (r + g + b) / 3; sat[i] = Math.max(r, g, b) - Math.min(r, g, b); }
+    const integ = (f)=>{ const I = new Float64Array((W + 1) * (H + 1)); for(let y = 0; y < H; y++){ let run = 0; for(let x = 0; x < W; x++){ run += f(y * W + x); I[(y + 1) * (W + 1) + x + 1] = I[y * (W + 1) + x + 1] + run; } } return I; };
+    const boxSum = (I, x, y, r)=>{ const x0 = Math.max(0, x - r), y0 = Math.max(0, y - r), x1 = Math.min(W, x + r + 1), y1 = Math.min(H, y + r + 1);
+      return [I[y1 * (W + 1) + x1] - I[y0 * (W + 1) + x1] - I[y1 * (W + 1) + x0] + I[y0 * (W + 1) + x0], (x1 - x0) * (y1 - y0)]; };
+    const IL = integ(i => lum[i]), IL2 = integ(i => lum[i] * lum[i]), IS = integ(i => sat[i]);
+    let flat = new Uint8Array(N);
+    for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+      const [s1, n] = boxSum(IL, x, y, 2), [s2] = boxSum(IL2, x, y, 2), [ss] = boxSum(IS, x, y, 2);
+      const mean = s1 / n, sd = Math.sqrt(Math.max(0, s2 / n - mean * mean)), i = y * W + x;
+      flat[i] = (ss / n < 7 && sd < 7 && lum[i] > 90) ? 1 : 0;
+    }
+    const morph = (m, r, erode)=>{   // 정사각형 침식/팽창
+      const I = integ(i => m[i]), o = new Uint8Array(N);
+      for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const [sum, n] = boxSum(I, x, y, r); o[y * W + x] = erode ? (sum === n && n === (2 * r + 1) * (2 * r + 1) ? 1 : 0) : (sum > 0 ? 1 : 0); }
+      return o;
+    };
+    flat = morph(morph(flat, 2, true), 2, false);
+    let m = new Uint8Array(N);
+    for(let i = 0; i < N; i++) m[i] = (lum[i] < 238 && !flat[i]) ? 1 : 0;
+    m = morph(morph(m, 3, true), 3, false);   // 열기: 얇은 선·글자 지우기
+    m = morph(morph(m, 1, false), 1, true);   // 닫기: 작은 틈 메우기
+    // 덩어리 상자
+    const lab = new Int32Array(N), boxes = [], st = [];
+    for(let i = 0; i < N; i++){
+      if(!m[i] || lab[i]) continue;
+      const id = boxes.length + 1; let x0 = W, y0 = H, x1 = 0, y1 = 0; lab[i] = id; st.push(i);
+      while(st.length){ const p = st.pop(), py = (p / W) | 0, px = p - py * W;
+        if(px < x0) x0 = px; if(px > x1) x1 = px; if(py < y0) y0 = py; if(py > y1) y1 = py;
+        for(const q of [p - 1, p + 1, p - W, p + W]){ if(q < 0 || q >= N) continue; if((q === p - 1 && px === 0) || (q === p + 1 && px === W - 1)) continue; if(m[q] && !lab[q]){ lab[q] = id; st.push(q); } } }
+      boxes.push([x0, y0, x1 + 1, y1 + 1]);
+    }
+    let bx = boxes.filter(b => (b[2] - b[0]) * (b[3] - b[1]) > N * 0.002);
+    for(let changed = true; changed;){
+      changed = false;
+      outer: for(let i = 0; i < bx.length; i++) for(let j = i + 1; j < bx.length; j++){
+        const a = bx[i], b = bx[j];
+        if(a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3]){ bx[i] = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]; bx.splice(j, 1); changed = true; break outer; }
+      }
+    }
+    bx = bx.filter(b => b[2] - b[0] > W * (opt.noSplit ? 0.07 : 0.12) && b[3] - b[1] > H * 0.06);   // 휴대폰 캡처처럼 좁은 사진도
+    // 가운데를 꿰뚫는 직선(표 선)으로 나누기
+    const darkLine = (b, horiz)=>{
+      const [x0, y0, x1, y1] = b, L = horiz ? (y1 - y0) : (x1 - x0), a0 = Math.round(L * 0.3), a1 = Math.round(L * 0.7);
+      let best = -1, bf = 0;
+      for(let k = a0; k < a1; k++){
+        let n = 0, tot = 0;
+        // 표 선(어두운 직선)이나 흰 틈이 한 줄을 거의 다 차지하면 경계 후보 (가운데에 가까울수록 우선)
+        if(horiz){ const y = y0 + k; for(let x = x0; x < x1; x++){ tot++; const v = lum[y * W + x]; if(v < 170 || v > 236) n++; } }
+        else { const x = x0 + k; for(let y = y0; y < y1; y++){ tot++; const v = lum[y * W + x]; if(v < 170 || v > 236) n++; } }
+        const f = n / tot - Math.abs(k - L / 2) / L * 0.05;
+        if(f > bf){ bf = f; best = k; }
+      }
+      return bf > 0.9 ? best : -1;
+    };
+    // 위·아래 끝의 색 없는 회색 띠(표 머리글 칸 등) 잘라내기
+    const rowSat = (y, x0, x1)=>{ let t = 0; for(let x = x0; x < x1; x++) t += sat[y * W + x]; return t / Math.max(1, x1 - x0); };
+    bx = bx.map(b => {
+      let [x0, y0, x1, y1] = b; const lim = Math.round((y1 - y0) * 0.35);
+      const lineAt = (y)=>{ for(let yy = Math.max(0, y - 4); yy <= Math.min(H - 1, y + 4); yy++){ let n = 0; for(let x = x0; x < x1; x++) if(lum[yy * W + x] < 170) n++; if(n / Math.max(1, x1 - x0) > 0.8) return true; } return false; };
+      if(opt.noSplit) return [x0, y0, x1, y1];   // 칸마다 사진 한 장인 양식: 자르지 않음
+      let k = 0; while(k < lim && rowSat(y1 - 1 - k, x0, x1) < 9) k++; if(k > 6 && lineAt(y1 - k)) y1 -= k;      // 표 선에서 끝나는 회색 띠만
+      k = 0; while(k < lim && rowSat(y0 + k, x0, x1) < 9) k++; if(k > 6 && lineAt(y0 + k)) y0 += k;
+      return [x0, y0, x1, y1];
+    });
+    const out = [];
+    bx.forEach(b => {
+      const w = b[2] - b[0], h = b[3] - b[1];
+      if(opt.noSplit){ out.push(b); return; }
+      if(h > w * 0.9){ const k = darkLine(b, true); if(k > 0){ out.push([b[0], b[1], b[2], b[1] + k - 2], [b[0], b[1] + k + 3, b[2], b[3]]); return; } }
+      if(w > h * 1.6){ const k = darkLine(b, false); if(k > 0){ out.push([b[0], b[1], b[0] + k - 2, b[3]], [b[0] + k + 3, b[1], b[2], b[3]]); return; } }
+      out.push(b);
+    });
+    out.sort((a, b)=> (Math.abs(a[1] - b[1]) < H * 0.05 ? a[0] - b[0] : a[1] - b[1]));
+    return out.map(b => ({ canvas: b3aTrSub(c, b[0] * S + 2, b[1] * S + 2, b[2] * S - 2, b[3] * S - 2), box: [b[0] * S, b[1] * S, b[2] * S, b[3] * S] }));
+  }
+  // 쪽 맨 위 제목으로 쪽 종류 구분
+  async function b3aTrClassify(c){
+    const band = b3aTrClean(b3aTrSub(c, 0, 0, c.width, c.height * 0.24));
+    const t = (await b3aTrOcr(band, 6)).text || "", k = b3aTrNoSpace(t);
+    let kind = "other";
+    if(/안전보건교육/.test(k)) kind = "edu";
+    else if(/참석확인서|참석자명단|서명부/.test(k)) kind = "attend";
+    else if(/보고서/.test(k) && /훈련/.test(k)) kind = "report";
+    else if(/사진대지|훈련실시|개선대책|훈련사진/.test(k) && !/관리자첨부/.test(k)) kind = "photo";
+    return { kind, text: t };
+  }
+
+  function b3aTrFindDate(t){
+    const s = String(t || "");
+    let m = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/.exec(s);
+    if(!m) return "";
+    const p2 = (n)=> String(n).padStart(2, "0");
+    return `${m[1]}-${p2(m[2])}-${p2(m[3])}`;
+  }
+  // 스캔본 글자 다듬기: 줄 합치기, "20KG"가 "20<6"·"206"·"20(<6"로 읽힌 것 바로잡기(소화기 앞 숫자만, 원본 표기 KG)
+  function b3aTrJoin(t){
+    let s = String(t || "").replace(/[|｜_]/g, " ").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim();
+    s = s.replace(/(\d{1,2}(?:\.\d)?)\s*[(1lI|]?\s*<\s*(?:[kK][gG]?|[6Gg9])(\s*)(?=소화기)/g, "$1KG$2");   // "201<6" 등
+    return s.replace(/(\d{1,2}(?:\.\d)?)\s*\(?\s*<?\s*(?:[kK][gG]|[6Gg9])(\s*)(?=소화기)/g, "$1KG$2");
+  }
+  // "1. … 2. …"를 줄마다 나눔 (renumber가 아니면 원본 번호 그대로)
+  function b3aTrItems(t, renumber){
+    const s = b3aTrJoin(t);
+    const parts = s.split(/(?:^|\s)(?=\d\s*[.,]\s*\S)/).map(x => x.trim()).filter(x => x.replace(/^\d\s*[.,]\s*/, "").length >= 2);
+    if(parts.length <= 1) return s.replace(/^(\d)\s*[.,]\s*/, "$1. ");
+    return parts.map((x, i)=> renumber ? (i + 1) + ". " + x.replace(/^\d\s*[.,]\s*/, "") : x.replace(/^(\d)\s*[.,]\s*/, "$1. ")).join("\n");
+  }
+
+  // 보고서 쪽: 일자, 실참석·출역인원, 문제점·개선사항
+  async function b3aTrReport(c){
+    const out = { date: "", done: "", target: "", lack: "", improve: "" };
+    const clean = b3aTrClean(c);
+    const data = await b3aTrOcr(clean, 4, true), text = data.text || "";
+    const lines = [];
+    (data.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => lines.push(l))));
+    const dl = lines.find(l => /현장명|일시/.test(b3aTrNoSpace(l.text)) && b3aTrFindDate(l.text));
+    out.date = b3aTrFindDate(dl ? dl.text : text);
+    const nt = b3aTrNoSpace(text);
+    let m = /실참석[^\d]{0,3}(\d{1,4})/.exec(nt); if(m) out.done = m[1];
+    m = /출역인원[^\d]{0,3}(\d{1,4})/.exec(nt); if(m) out.target = m[1];
+    // 문제점·개선사항 표: 머리글 줄 위치 + 세로 선으로 칸을 찾아 칸별로 읽기
+    const head = lines.find(l => { const k = b3aTrNoSpace(l.text); return /문제점/.test(k) && /개선/.test(k); });
+    if(head){
+      const words = head.words || [];
+      // 글자가 "개 선 사 항"처럼 낱자로 나뉘어 읽혀도 위치를 찾도록, 이어지는 단어를 붙여서 찾음
+      const span = (re)=>{
+        for(let i = 0; i < words.length; i++){
+          let t = "", j = i;
+          for(; j < Math.min(words.length, i + 4); j++){ t += b3aTrNoSpace(words[j].text); if(re.test(t)) return { x0: words[i].bbox.x0, x1: words[j].bbox.x1 }; }
+        }
+        return null;
+      };
+      const wP = span(/^문제/), wI = span(/^개선/);
+      if(wP && wI){
+        const xP = (wP.x0 + wP.x1) / 2, xI = (wI.x0 + wI.x1) / 2, yH = head.bbox.y1;
+        const dm = b3aTrDark(c, 200), W = dm.W, H = dm.H;
+        const ya = Math.min(H - 1, yH + 6), yb = Math.min(H, yH + Math.round(H * 0.12));
+        const vs = [];
+        for(let x = 0; x < W; x++){ let n = 0; for(let y = ya; y < yb; y++) n += dm.m[y * W + x]; if(n / Math.max(1, yb - ya) > 0.8) vs.push(x); }
+        const V = b3aTrGroup(vs, 4);
+        const L1 = Math.max(...V.filter(v => v < xP), 0), L2 = Math.min(...V.filter(v => v > xP && v < xI), xI - 10), L3 = Math.min(...V.filter(v => v > xI), W);
+        let yEnd = yH + 6, gap = 0;
+        for(let y = yH + 6; y < H; y++){
+          let on = 0; for(let x = Math.max(0, L2 - 3); x <= Math.min(W - 1, L2 + 3); x++) on |= dm.m[y * W + x];
+          if(on){ yEnd = y; gap = 0; } else if(++gap > 14) break;
+        }
+        if(yEnd - yH > 40 && L2 - L1 > 60 && L3 - L2 > 60){
+          // 문제점 칸의 가로선으로 문제점 행을 나누고, 같은 높이의 개선사항 칸을 함께 읽음
+          const hs = [];
+          for(let y = yH + 4; y < yEnd; y++){ let n = 0; for(let x = L1 + 6; x < L2 - 6; x++) n += dm.m[y * W + x]; if(n / Math.max(1, L2 - L1 - 12) > 0.8) hs.push(y); }
+          const cuts = [yH, ...b3aTrGroup(hs, 4), yEnd], probs = [], imps = [];
+          for(let i = 0; i + 1 < cuts.length; i++){
+            const ya = cuts[i] + 5, yb = cuts[i + 1] - 4;
+            if(yb - ya < 25) continue;
+            const pT = b3aTrJoin((await b3aTrOcr(b3aTrSub(clean, L1 + 8, ya, L2 - 8, yb), 6)).text);
+            if(b3aTrNoSpace(pT).replace(/[-–—_.,·]/g, "").length < 2) continue;   // 빈 행
+            const num = (/^(\d)\s*[.,]/.exec(pT) || [])[1] || String(probs.length + 1);
+            probs.push(/^\d\s*[.,]/.test(pT) ? pT.replace(/^(\d)\s*[.,]\s*/, "$1. ") : num + ". " + pT);
+            const items = b3aTrItems((await b3aTrOcr(b3aTrSub(clean, L2 + 8, ya, L3 - 8, yb), 6)).text, false);
+            if(items) imps.push(`[문제점 ${num}]\n` + items);
+          }
+          if(probs.length > 1){ out.lack = probs.join("\n"); out.improve = imps.join("\n"); }
+          else {   // 행을 못 나눴으면: 개선사항 번호가 1로 다시 시작하는 곳에서 문제점별로 묶음
+            out.lack = b3aTrItems((await b3aTrOcr(b3aTrSub(clean, L1 + 8, yH + 6, L2 - 8, yEnd - 4), 6)).text, false);
+            const its = b3aTrItems((await b3aTrOcr(b3aTrSub(clean, L2 + 8, yH + 6, L3 - 8, yEnd - 4), 6)).text, false).split("\n").filter(Boolean);
+            const pn = out.lack.split("\n").map(x => (/^(\d)\./.exec(x) || [])[1]).filter(Boolean);
+            const grp = []; let prev = 99;
+            its.forEach(x => { const n = +((/^(\d)\./.exec(x) || [])[1] || 0); if(!grp.length || (n && n <= prev)) grp.push([]); grp[grp.length - 1].push(x); if(n) prev = n; });
+            out.improve = grp.length > 1 ? grp.map((g, i)=> `[문제점 ${pn[i] || i + 1}]\n` + g.join("\n")).join("\n") : its.join("\n");
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  // 참석확인서 쪽: 소속·성명·서명을 칸 단위로 오려서 그림으로
+  async function b3aTrAttendance(c){
+    const dm = b3aTrDark(c, 215), W = dm.W, H = dm.H;
+    const ya = Math.round(H * 0.15), yb = Math.round(H * 0.8), vs = [];
+    for(let x = 0; x < W; x++){ let n = 0; for(let y = ya; y < yb; y++) n += dm.m[y * W + x]; if(n / (yb - ya) > 0.55) vs.push(x); }
+    let V = b3aTrGroup(vs, 4);
+    if(V.length < 9) return null;
+    if(V.length > 9){   // 표 바깥 선이 섞이면, 가장 넓게 퍼진 9개 연속 선을 표로 봄
+      let best = 0, bi = 0; for(let i = 0; i + 8 < V.length; i++){ const sp = V[i + 8] - V[i]; if(sp > best){ best = sp; bi = i; } }
+      V = V.slice(bi, bi + 9);
+    }
+    const x0 = V[0], x8 = V[8], dh = b3aTrDark(c, 200), hs = [];
+    for(let y = 0; y < H; y++){ let n = 0; for(let x = x0; x < x8; x++) n += dh.m[y * W + x]; if(n / (x8 - x0) > 0.55) hs.push(y); }
+    const HL = b3aTrGroup(hs, 4);
+    if(HL.length < 2) return null;
+    const top = HL[0], bottom = HL[HL.length - 1];
+    let hb = HL.length >= 3 && (HL[1] - top) < (bottom - top) * 0.08 ? HL[1] : top + (bottom - top) / 26;
+    // 행 개수: 번호 칸 가장자리에서 흐린 가로줄 간격을 보고 추정 (못 찾으면 25줄)
+    const fl = [];
+    for(let y = Math.round(hb) + 4; y < bottom - 4; y++){
+      let n = 0, tot = 0;
+      [[V[0] + 4, V[0] + Math.round((V[1] - V[0]) * 0.25)], [V[4] + 4, V[4] + Math.round((V[5] - V[4]) * 0.25)]].forEach(([a, b]) => { for(let x = a; x < b; x++){ n += dm.m[y * W + x]; tot++; } });
+      if(n / Math.max(1, tot) > 0.6) fl.push(y);
+    }
+    const FL = b3aTrGroup(fl, 3), diffs = [];
+    for(let i = 1; i < FL.length; i++) diffs.push(FL[i] - FL[i - 1]);
+    const span = bottom - hb;
+    let rows = 25;
+    const small = diffs.filter(d => d > span / 60).sort((a, b)=> a - b)[0];
+    if(small){ const est = Math.round(span / small); if(est >= 10 && est <= 40) rows = est; }
+    const rh = span / rows, out = [];
+    for(let side = 0; side < 2; side++){
+      const cOrg = [V[1 + side * 4], V[2 + side * 4]], cName = [V[2 + side * 4], V[3 + side * 4]], cSig = [V[3 + side * 4], V[4 + side * 4]];
+      for(let r = 0; r < rows; r++){
+        const y0 = hb + r * rh, y1 = y0 + rh, py = Math.max(3, rh * 0.1);
+        const cut = (cc)=>{ const px = Math.max(4, (cc[1] - cc[0]) * 0.05); return b3aTrSub(c, cc[0] + px, y0 + py, cc[1] - px, y1 - py); };
+        const nm = b3aTrInk(cut(cName));
+        if(!nm) continue;   // 성명이 비어 있으면 빈 줄
+        const og = b3aTrInk(cut(cOrg), true), sg = b3aTrInk(cut(cSig));
+        const orgKind = !og ? "empty" : (og.w < og.cellW * 0.35 ? "ditto" : "name");
+        out.push({ org: "", name: "", sig: sg ? sg.url : "", orgImg: og ? og.url : "", nameImg: nm.url, slot: side * rows + r, slotRows: rows, _orgKind: orgKind, _orgCanvas: og && orgKind === "name" ? og.canvas : null });
+      }
+    }
+    return out;
+  }
+
+  // 현장 협력업체 목록 (한 번 입력하면 기억, 저장 자료와 함께 암호화됨)
+  function b3aTrCoList(){ try{ const a = JSON.parse(localStorage.getItem("fireplan_companies_v1") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function b3aTrCoSave(names){
+    const set = new Set(b3aTrCoList());
+    (names || []).forEach(n => { n = String(n || "").trim(); if(n && !/확인필요/.test(n)) set.add(n); });
+    try{ localStorage.setItem("fireplan_companies_v1", JSON.stringify([...set].slice(0, 80))); }catch(e){}
+  }
+  // 참석확인서 소속 칸으로 업체 묶음 만들기 ("〃"·빈칸은 윗줄 업체와 같음)
+  async function b3aTrGroups(rows){
+    const groups = [], saved = b3aTrCoList();
+    for(const r of rows){
+      if(r._orgKind === "name" || !groups.length){
+        let nm = "";
+        if(r._orgCanvas){
+          try{
+            const od = await b3aTrOcr(b3aTrClean(r._orgCanvas), 7), t = (od.text || "").replace(/[^가-힣A-Za-z0-9()（）]/g, "");
+            const hit = t && saved.find(x => x.replace(/\s/g, "") === t);   // 등록된 업체명과 똑같이 읽힌 경우
+            if(hit) nm = hit; else if((od.confidence || 0) >= 80 && t.length >= 2) nm = t;
+          }catch(e){}
+        }
+        groups.push({ name: nm, count: 0, orgImg: r.orgImg || "" });
+      }
+      groups[groups.length - 1].count++;
+      r.g = groups.length - 1;
+    }
+    return groups;
+  }
+  // 대상 공종 글: "대창강업 7, 강구토건 10, …" (같은 업체는 합침)
+  function b3aTrTradeText(groups){
+    const m = [];
+    (groups || []).forEach(g => { const k = String(g.name || "").trim() || "업체확인필요"; const ex = m.find(x => x.k === k); if(ex) ex.n += g.count; else m.push({ k, n: g.count }); });
+    m.sort((a, b)=> (/우미/.test(a.k) ? 1 : 0) - (/우미/.test(b.k) ? 1 : 0));   // 원청(우미건설)은 맨 뒤, 나머지는 참석확인서 순서
+    return m.map(x => `${x.k} ${x.n}`).join(", ");
+  }
+  function b3aTrRenderGroups(d){
+    const wrap = document.getElementById("b3a-tr-groups"), dl = document.getElementById("b3a-tr-co-list");
+    if(!wrap) return;
+    dl.innerHTML = b3aTrCoList().map(n => `<option value="${esc3a(n)}"></option>`).join("");
+    const gs = (d && d.groups) || [];
+    wrap.innerHTML = gs.length ? gs.map((g, i)=> `<div class="b3a-tr-grow"><span class="b3a-tr-gimg">${g.orgImg ? `<img src="${g.orgImg}" alt="손글씨 업체명">` : "(업체명 칸 비어 있음)"}</span><input type="text" list="b3a-tr-co-list" data-trg="${i}" value="${esc3a(g.name || "")}" placeholder="업체명 입력·선택"><b>${g.count}명</b></div>`).join("")
+      : '<p class="save-note">참석확인서를 찾지 못했어요.</p>';
+    wrap.querySelectorAll("[data-trg]").forEach(el => el.addEventListener("input", ()=>{
+      gs[Number(el.dataset.trg)].name = el.value;
+      d.trade = b3aTrTradeText(gs); document.getElementById("b3a-ocr-r-trade").value = d.trade;
+    }));
+  }
+  function b3aTrRenderImp(d){
+    const wrap = document.getElementById("b3a-tr-imp"); if(!wrap) return;
+    const ps = (d && d.kind === "training" && d.improvePairs) || [];
+    wrap.innerHTML = ps.length ? ps.map((p, i)=> `<div class="b3a-imp-row"><input type="checkbox" data-tri-on="${i}" ${p.on ? "checked" : ""} title="보고서에 넣기"><img src="${p.url}" alt=""><select data-tri-kind="${i}"><option value="before"${p.kind === "before" ? " selected" : ""}>개선 전</option><option value="after"${p.kind === "after" ? " selected" : ""}>개선 후</option></select><textarea data-tri-text="${i}" placeholder="미흡내용 / 개선내용">${esc3a(p.text || "")}</textarea><span></span></div>`).join("")
+      : '<p class="save-note">개선 전·후 사진을 찾지 못했어요.</p>';
+    wrap.querySelectorAll("[data-tri-on]").forEach(el => el.addEventListener("change", ()=>{ ps[+el.dataset.triOn].on = el.checked; }));
+    wrap.querySelectorAll("[data-tri-kind]").forEach(el => el.addEventListener("change", ()=>{ ps[+el.dataset.triKind].kind = el.value; }));
+    wrap.querySelectorAll("[data-tri-text]").forEach(el => el.addEventListener("input", ()=>{ ps[+el.dataset.triText].text = el.value; }));
+  }
+  function b3aTrRenderCaps(){
+    const wrap = document.getElementById("b3a-tr-caps"), d = b3aOcrDays[b3aOcrDayIdx];
+    if(!wrap) return;
+    if(!d || d.kind !== "training"){ wrap.innerHTML = ""; return; }
+    const sel = b3aOcrSelected.map(u => d.photos.find(p => p.url === u)).filter(Boolean);
+    wrap.innerHTML = sel.length ? sel.map((p, i)=> `<div class="b3a-tr-crow"><span>${i + 1}</span><img src="${p.url}" alt=""><input type="text" data-trc="${d.photos.indexOf(p)}" value="${esc3a(p.caption || "")}" placeholder="사진 설명 (예: 상황발생)"></div>`).join("")
+      : '<p class="save-note">선택한 사진이 없어요.</p>';
+    wrap.querySelectorAll("[data-trc]").forEach(el => el.addEventListener("input", ()=>{ d.photos[Number(el.dataset.trc)].caption = el.value; }));
+  }
+
+  async function b3aTrReadFile(file, fi, total){
+    const tag = total > 1 ? `${fi + 1}/${total}번째 파일 ` : "";
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const day = { kind: "training", date: "", time: "", cnt: "", done: "", place: "현장 일원", trade: "", lack: "", improve: "",
+                  rosterRows: [], photos: [], selected: null, companyCount: 0, names: [file.name], gubun: ["비상대비훈련(화재·폭발)"] };
+    const photoPages = [];
+    let eduStarted = false, anyDate = "";
+    for(let n = 1; n <= pdf.numPages; n++){
+      b3aOcrSetStatus(`⏳ ${tag}${n}/${pdf.numPages}쪽 확인 중...`);
+      const c = await b3aTrRender(pdf, n, 2.5);
+      const cls = await b3aTrClassify(c);
+      if(!anyDate) anyDate = b3aTrFindDate(cls.text);
+      if(cls.kind === "edu") eduStarted = true;
+      if(eduStarted) continue;                       // 같은 파일 뒤쪽의 안전보건교육일지는 훈련 결과에 넣지 않음
+      if(cls.kind === "report"){
+        b3aOcrSetStatus(`⏳ ${tag}훈련 보고서 내용을 읽는 중...`);
+        const r = await b3aTrReport(c);
+        day.date = day.date || r.date; day.cnt = day.cnt || r.target; day.done = day.done || r.done;
+        day.lack = day.lack || r.lack; day.improve = day.improve || r.improve;
+        photoPages.push({ n, c, first: false });
+      }else if(cls.kind === "attend" && !day.rosterRows.length){
+        b3aOcrSetStatus(`⏳ ${tag}참석확인서에서 소속·이름·서명을 오려 내는 중...`);
+        const rows = await b3aTrAttendance(c);
+        if(rows && rows.length){
+          day.groups = await b3aTrGroups(rows);
+          day.trade = b3aTrTradeText(day.groups);
+          // 소속 칸은 원본 그대로("〃"·빈칸 포함). 별지 3-2도 참석확인서와 같은 자리(25줄×2열)에 넣으므로 뜻이 통함
+          day.rosterRows = rows;
+        }
+      }else if(cls.kind === "photo"){
+        const ck = b3aTrNoSpace(cls.text);
+        photoPages.push({ n, c, first: /훈련실시/.test(ck), cap: true, improve: /개선대책|반영여부|개선전|개선후/.test(ck) });
+      }
+    }
+    day.date = day.date || anyDate;
+    if(!day.done && day.rosterRows.length) day.done = String(day.rosterRows.length);
+    if(day.done) day.cnt = day.done;   // 대상 근로자수 = 실시 근로자수(실참석)
+    if(!day.cnt) day.cnt = day.done;
+    // 사진: "훈련실시" 쪽을 먼저, 그다음 보고서·다른 사진대지 쪽
+    photoPages.sort((a, b)=> (b.first - a.first) || (a.n - b.n));
+    const photos = [];
+    day.improvePairs = [];
+    for(const pp of photoPages){
+      if(pp.improve){   // 개선대책 쪽: (개선 전)/(개선 후) 사진 + 오른쪽 칸의 미흡내용·개선내용
+        b3aOcrSetStatus(`⏳ ${tag}${pp.n}쪽 개선 전·후 사진을 읽는 중...`);
+        try{
+          const cl = b3aTrClean(pp.c), Wc = pp.c.width, Hc = pp.c.height;
+          const found = b3aTrFindPhotos(pp.c);
+          for(let i = 0; i < found.length; i++){
+            const bx = found[i].box, oc = found[i].canvas;
+            if(oc.width < 120 || oc.height < 90) continue;
+            const head = b3aTrNoSpace((await b3aTrOcr(b3aTrSub(cl, bx[0], bx[1] - Hc * 0.045, bx[2], bx[1]), 7)).text || "");
+            const kind = /개선전|선전\)/.test(head) ? "before" : (/개선후|선후\)/.test(head) ? "after" : (i === 0 ? "before" : "after"));
+            let txt = b3aTrJoin((await b3aTrOcr(b3aTrSub(cl, bx[2] + 10, bx[1], Wc * 0.935, bx[3]), 6)).text || "");
+            txt = txt.split(/\s*[@●•◎○◉]\s*/).map(x => x.trim()).filter(x => x.length >= 2).join("\n");
+            day.improvePairs.push({ kind, url: await b3aOcrShrink(b3aOcrCanvasToDataUrl(oc), 1000, 0.8), text: txt, on: true });
+          }
+        }catch(e){ console.warn("개선 전·후 사진 읽기 실패", e); }
+        continue;
+      }
+      b3aOcrSetStatus(`⏳ ${tag}${pp.n}쪽 사진을 찾는 중...`);
+      try{
+        const found = b3aTrFindPhotos(pp.c), cleanPage = pp.cap ? b3aTrClean(pp.c) : null;
+        for(const ph of found){
+          const oc = ph.canvas;
+          if(oc.width < 120 || oc.height < 90) continue;
+          let caption = "";
+          if(cleanPage){   // 사진 바로 아래 "내 용 | - 상황발생" 칸
+            try{
+              const b = ph.box, Hc = pp.c.height, dmc = pp.dm || (pp.dm = b3aTrDark(pp.c, 200)), lines = [];
+              for(let y = b[3]; y < Math.min(Hc, b[3] + Math.round(Hc * 0.1)); y++){ let n = 0; for(let x = b[0]; x < b[2]; x++) n += dmc.m[y * dmc.W + x]; if(n / Math.max(1, b[2] - b[0]) > 0.6) lines.push(y); }
+              const LN = b3aTrGroup(lines, 4);
+              // 후보 띠 여러 개(표 선 사이 칸 / 사진 바로 아래 / 조금 더 아래)를 읽고 한글이 가장 많이 나온 것을 씀
+              const bands = [];
+              for(let i = 0; i + 1 < LN.length; i++){ if(LN[i + 1] - LN[i] > Hc * 0.012){ bands.push([LN[i] + 4, LN[i + 1] - 3]); break; } }
+              bands.push([b[3] + 4, b[3] + Math.round(Hc * 0.055)], [b[3] + Math.round(Hc * 0.015), b[3] + Math.round(Hc * 0.075)]);
+              const tidy = (t)=>{
+                let ct = b3aTrJoin(t); const dash = ct.search(/[-–—]\s*[가-힣A-Za-z0-9]/); if(dash >= 0) ct = ct.slice(dash); else ct = ct.replace(/^.*?내\s*용/, "");
+                return ct.replace(/^[\s\-–—:·|】\]]+/, "").replace(/[^가-힣A-Za-z0-9()·,.\s].*$/, "").replace(/\s{2,}/g, " ").trim().slice(0, 40);
+              };
+              let best = "", bestK = 0;
+              for(const [ya, yb] of bands){
+                if(yb - ya < 12 || yb > Hc) continue;
+                const od = await b3aTrOcr(b3aTrSub(cleanPage, b[0], ya, b[2], yb), 6, true);
+                let ws = [];
+                (od.blocks || []).forEach(bl => (bl.paragraphs || []).forEach(pg => (pg.lines || []).forEach(ln => (ln.words || []).forEach(w => ws.push(w)))));
+                // 앞·뒤 끝의 확신 낮은 글자(사진 가장자리 잡글)만 버리고, 가운데는 그대로
+                while(ws.length && (ws[ws.length - 1].confidence || 0) < 60) ws.pop();
+                while(ws.length && (ws[0].confidence || 0) < 60 && !/[-–—]/.test(ws[0].text)) ws.shift();
+                // 글자 사이 간격으로 띄어쓰기 복원 (낱자로 잘려 읽혀도)
+                let txt = "";
+                ws.forEach((w, i)=>{ if(i){ const pv = ws[i - 1], gap = w.bbox.x0 - pv.bbox.x1, h = Math.max(8, pv.bbox.y1 - pv.bbox.y0); txt += (gap > h * 0.45 || Math.abs(w.bbox.y0 - pv.bbox.y0) > h) ? " " : ""; } txt += w.text; });
+                const cand = tidy(txt);
+                const k = (cand.match(/[가-힣]/g) || []).length;
+                if(k > bestK){ best = cand; bestK = k; }
+                if(k >= 4) break;
+              }
+              caption = bestK >= 2 ? best : "";
+            }catch(e){}
+          }
+          photos.push({ url: b3aOcrCanvasToDataUrl(oc), pageLabel: `${pp.n}p`, main: !!pp.first, caption });
+        }
+      }catch(e){ console.warn("훈련 사진 추출 실패", e); }
+    }
+    day.photos = await b3aOcrDedupePhotos(photos);
+    for(const ph of day.photos) ph.url = await b3aOcrShrink(ph.url, 1000, 0.8);   // 설명(caption)은 같은 객체에 있으므로 그대로 따라감
+    { const mains = day.photos.filter(ph => ph.main).map(ph => ph.url); if(mains.length) day.selected = mains; }   // "훈련실시" 쪽 사진만 기본 선택
+    day.rosterRows.forEach(r => { delete r._orgCanvas; });
+    return day;
+  }
+
+  // 검토 화면: 훈련이면 실시 근로자수를 고칠 때 대상 근로자수도 같이
+  document.getElementById("b3a-ocr-r-done").addEventListener("input", (e)=>{ const dd = b3aOcrDays[b3aOcrDayIdx]; if(dd && dd.kind === "training"){ dd.cnt = e.target.value; document.getElementById("b3a-ocr-r-cnt").value = e.target.value; } });
+
+  document.getElementById("b3bRowsContainer").addEventListener("click", (e)=>{
+    const b = e.target.closest && e.target.closest("[data-b3b-clrimg]"); if(!b) return;
+    const row = b3bRows[Number(b.getAttribute("data-b3b-idx"))]; if(!row) return;
+    row[b.getAttribute("data-b3b-clrimg")] = "";
+    saveB3bRows(); renderB3bForm(); renderB3bPreview();
+  });
+
+  document.getElementById("b3a-tr-start-btn").addEventListener("click", async ()=>{
+    const files = b3aOcrSelectedFiles.slice();
+    if(!files.length){ alert("먼저 위 칸에 훈련 보고서 PDF를 끌어다 놓거나 선택해주세요."); return; }
+    const btn = document.getElementById("b3a-tr-start-btn"), btn2 = document.getElementById("b3a-ocr-start-btn");
+    btn.disabled = true; btn2.disabled = true;
+    document.getElementById("b3a-ocr-review").style.display = "none";
+    try{
+      b3aOcrSetStatus("⏳ 인식 엔진을 불러오는 중이에요... (인터넷 필요, 처음엔 다소 걸려요)");
+      await b3aOcrEnsureScriptsLoaded(); await b3aOcrEnsureWorker();
+      const days = [], failed = [];
+      for(let i = 0; i < files.length; i++){
+        try{ days.push(await b3aTrReadFile(files[i], i, files.length)); }
+        catch(err){ console.error(err); failed.push(files[i].name); }
+      }
+      if(!days.length) throw new Error("읽을 수 있는 PDF가 없어요");
+      days.sort((a, b)=> String(a.date).localeCompare(String(b.date)));
+      b3aOcrDays = days; b3aOcrFillDaySelect(); b3aOcrDayIdx = 0; b3aOcrLoadDay(0);
+      const d0 = days[0];
+      b3aOcrSetStatus(`✅ 훈련 보고서 ${days.length}건 → ${d0.date || "날짜 미확인"} · 대상·실시 근로자수 ${d0.done || "?"}명(실참석) · 참석확인서 ${d0.rosterRows.length}명 · 사진 ${d0.photos.length}장을 찾았어요. 검토 후 저장해주세요.`
+        + (failed.length ? ` (읽지 못한 파일: ${failed.join(", ")})` : ""));
+      document.getElementById("b3a-ocr-review").style.display = "block";
+    }catch(err){
+      console.error(err);
+      b3aOcrSetStatus("❌ 훈련 보고서를 읽는 중 문제가 발생했어요: " + (err && err.message ? err.message : err));
+    }finally{ btn.disabled = false; btn2.disabled = false; }
+  });
 
   document.getElementById("b3a-ocr-start-btn").addEventListener("click", async ()=>{
     const files = b3aOcrSelectedFiles.slice();
@@ -7993,6 +8997,7 @@
     if(tradeVal) document.getElementById("b3a-target-trade").value = tradeVal;
     {
       // 선택한 순서대로 배치(아무것도 선택하지 않았으면 찾은 사진 전체를 PDF 순서대로)
+      { const dd = b3aOcrDays && b3aOcrDays[b3aOcrDayIdx]; const pn = document.getElementById("b3a-photo-note"); const cn = document.getElementById("b3a-check-note"); if(cn) cn.value = (dd && dd.warns && dd.warns.length) ? dd.warns.join("\n") : ""; setTimeout(()=>{ try{ b3aShowCheckBox(); }catch(e){} }, 0); const dn = document.getElementById("b3a-date-note"); if(dn) dn.value = (dd && !dd.date && dd.dateNote) ? dd.dateNote : ""; if(pn) pn.value = (dd && dd.noPhoto) ? "PDF에 관리자 첨부 사진대지가 없어 첨부할 사진이 없어요" : ""; }   // (WOOMI)
       const all = b3aOcrSelected.slice();
       if(all.length){ b3aPhoto1 = all[0] || null; b3aPhoto2 = all[1] || null; b3aPhotoMore = all.slice(2); }
     }
@@ -8016,19 +9021,44 @@
       const seenKeys = new Set();
       const replaced = [];
       b3aOcrRosterRows
-        .filter(r => (r.name||"").trim())
+        .filter(r => (r.name||"").trim() || r.nameImg)
         .forEach(r=>{
-          const key = b3bRosterKey(r.org, r.name);
+          const key = (!(r.name||"").trim() && r.nameImg) ? "img:" + seenKeys.size : b3bRosterKey(r.org, r.name);
           if(seenKeys.has(key)) return;   // 같은 PDF 안에서 중복된 사람은 한 번만
           seenKeys.add(key);
           const old = oldByKey.get(key);
-          replaced.push({ org: r.org||"", name: r.name||"", sig: r.sig || (old && old.sig) || "" });
+          replaced.push({ org: r.org||"", name: r.name||"", sig: r.sig || (old && old.sig) || "", orgImg: r.orgImg || "", nameImg: r.nameImg || "", slot: r.slot, slotRows: r.slotRows });
         });
       if(replaced.length){
         b3bRows = replaced;
         rosterAppliedCount = replaced.length;
         saveB3bRows();
         renderB3bForm();
+      }
+    }
+
+    // (WOOMI) 훈련 보고서로 읽은 경우: 구분·인원·미비점·개선사항을 훈련용으로
+    {
+      const td = b3aOcrDays[b3aOcrDayIdx];
+      if(td && td.kind === "training"){
+        const setC = (id, v)=>{ const el = document.getElementById(id); if(el) el.checked = v; };
+        ["b3a-chk-edu","b3a-chk-recruit","b3a-chk-fire","b3a-chk-init-edu"].forEach(id => setC(id, false));
+        ["b3a-chk-training","b3a-chk-evac","b3a-chk-init-training"].forEach(id => setC(id, true));
+        const dn = String(td.done || "").trim() || String(td.cnt || "").trim();   // 대상 근로자수 = 실시 근로자수
+        if(dn){ document.getElementById("b3a-target-cnt").value = dn; document.getElementById("b3a-done-cnt").value = dn; }
+        const miss = document.getElementById("b3a-miss-cnt");
+        if(miss) miss.value = "";
+        updateB3aMainFromChecks();
+        try{ updateB3aLackImproveVisibility(); }catch(e){}
+        document.getElementById("b3a-lack").value = td.lack || "";
+        document.getElementById("b3a-improve").value = td.improve || "";
+        const caps = {};
+        (td.photos || []).forEach(p => { if(p.caption && b3aOcrSelected.includes(p.url)) caps[p.url.length + ":" + p.url.slice(-40)] = p.caption; });
+        window.b3aPhotoCaps = caps;
+        window.b3aAttachSheets = [];
+        window.b3aImprovePhotos = (td.improvePairs || []).filter(p => p.on).map(p => ({ kind: p.kind, url: p.url, text: p.text || "" }));
+        b3aTrCoSave((td.groups || []).map(g => g.name));
+        renderB3a(); renderB3bPreview();
       }
     }
 
@@ -8040,10 +9070,23 @@
     b3aOcrApplySingle();
   });
   document.getElementById("b3a-ocr-batch-btn").addEventListener("click", ()=>{ b3aOcrApplySingle(); });
-  function b3aOcrApplySingle(){
+  async function b3aOcrApplySingle(){
     b3aOcrSaveDayEdits();
+    if(b3aEditingId){ applyB3aFormData(getB3aBlankTemplate()); b3aApplyRoster([]); }   // 다른 기록을 고치던 중이면 빈 양식에서 시작
+    b3aEditingId = null;                                                              // PDF로 읽은 내용은 항상 새 기록
     const rosterAppliedCount = b3aOcrApplyToForm();
     document.getElementById("b3a-ocr-review").style.display = "none";
+    const before = b3aLogEntries.length;
+    b3aSilentSave = true; b3aLastSaveOk = true;
+    const archived = b3aArchiveCurrent();
+    b3aSilentSave = false; if(archived) await b3aSaveChain;   // (WOOMI) 저장이 끝난 뒤 결과 확인
+    if(archived && !b3aLastSaveOk){ b3aLogEntries.length = before; b3aEditingId = null; }
+    renderB3a(); renderB3aLogList();
+    if(archived && b3aLastSaveOk){
+      alert(`기록으로 저장했어요.${rosterAppliedCount ? ` (별지 3-2 이수자 ${rosterAppliedCount}명 포함)` : ""}\n\n인원수·날짜·사진 등 틀린 곳이 있으면 "직접 작성" 탭에서 고친 뒤 "💾 새 기록으로 저장"을 누르세요. 방금 저장한 이 기록이 고친 내용으로 갱신돼요.`);
+      return;
+    }
+    if(archived){ alert('저장 공간이 부족해서 기록으로 저장하지 못했어요. 내용은 "직접 작성" 탭에 채워 두었어요.'); return; }
     alert(`적용했어요.${rosterAppliedCount ? ` 별지 3-2 이수자 명단을 새 PDF의 ${rosterAppliedCount}명으로 교체했어요.` : ""} 내용을 한 번 더 확인해주세요 (특히 인원수·날짜·업체별 인원수, 이수자 명단).`);
   }
 
@@ -8066,7 +9109,7 @@
       b3aSilentSave = true; b3aLastSaveOk = true;
       b3aEditingId = null;
       const ok = b3aArchiveCurrent();
-      b3aSilentSave = false;
+      b3aSilentSave = false; if(ok) await b3aSaveChain;
       if(ok && !b3aLastSaveOk){ b3aLogEntries.length = before; failed = true; break; }
       if(ok) saved++;
     }
@@ -8146,8 +9189,8 @@
     container.innerHTML = b3bRows.map((row, idx) => `
       <div class="b3b-row">
         <span class="b3b-row-no">${idx + 1}</span>
-        <input type="text" placeholder="소속" data-b3b-field="org" data-b3b-idx="${idx}" value="${(row.org||"").replace(/"/g,"&quot;")}" />
-        <input type="text" placeholder="성명" data-b3b-field="name" data-b3b-idx="${idx}" value="${(row.name||"").replace(/"/g,"&quot;")}" />
+        ${row.orgImg && !(row.org||"").trim() ? `<div class="b3b-img-cell" title="원본 손글씨 소속 (✕를 누르면 글자로 입력)"><img src="${row.orgImg}" alt="소속" /><button type="button" data-b3b-clrimg="orgImg" data-b3b-idx="${idx}" title="그림 지우고 글자로 입력">✕</button></div>` : `<input type="text" placeholder="소속" data-b3b-field="org" data-b3b-idx="${idx}" value="${(row.org||"").replace(/"/g,"&quot;")}" />`}
+        ${row.nameImg && !(row.name||"").trim() ? `<div class="b3b-img-cell" title="원본 손글씨 성명 (✕를 누르면 글자로 입력)"><img src="${row.nameImg}" alt="성명" /><button type="button" data-b3b-clrimg="nameImg" data-b3b-idx="${idx}" title="그림 지우고 글자로 입력">✕</button></div>` : `<input type="text" placeholder="성명" data-b3b-field="name" data-b3b-idx="${idx}" value="${(row.name||"").replace(/"/g,"&quot;")}" />`}
         <button type="button" class="b3b-sig-btn" data-b3b-sig-open="${idx}" title="${row.sig ? "다시 서명" : "서명 입력"}">${row.sig ? `<img src="${row.sig}" class="b3b-sig-thumb" alt="서명" />` : "✍️"}</button>
         ${b3bRows.length > 1 ? `<button type="button" class="b3b-del" data-b3b-remove="${idx}" title="이 행 삭제">✕</button>` : `<span></span>`}
       </div>
@@ -8263,18 +9306,25 @@
   function renderB3bPreview(){
     const wrap = document.getElementById("b3bPages");
     const sigCell = (r) => (r && r.sig) ? `<img src="${getTrimmedSig(r.sig, renderB3bPreview)}" class="pv-sig-img-small" alt="서명" />` : "";
-    const people = b3bRows.filter(r => (r.org||"").trim() || (r.name||"").trim() || r.sig);
+    const people = b3bRows.filter(r => (r.org||"").trim() || (r.name||"").trim() || r.sig || r.nameImg || r.orgImg);
+    const colwise = people.some(r => r.nameImg);   // 손글씨 명단(훈련): 참석확인서와 같은 줄 수(보통 25줄×2열), 같은 자리에 배치
+    const SR = colwise ? (people.find(r => r.slotRows) || {}).slotRows || 25 : B3B_ROWS_PER_PAGE;
+    const bySlot = colwise && people.every(r => Number.isInteger(r.slot));
+    const slotOf = (r, i)=> bySlot ? r.slot : i;
+    const slotMap = new Map(); people.forEach((r, i)=> slotMap.set(slotOf(r, i), r));
+    const maxSlot = people.reduce((m, r, i)=> Math.max(m, slotOf(r, i)), -1);
+    const txtOrImg = (r, t, im)=> (r[t]||"").trim() ? esc3a(r[t]) : (r[im] ? `<img src="${r[im]}" class="pv-name-img" alt="" />` : "");
     const rowCount = Math.max(1, Math.ceil(people.length / 2));
-    const pageCount = Math.ceil(rowCount / B3B_ROWS_PER_PAGE);
+    const pageCount = colwise ? Math.max(1, Math.floor(maxSlot / (SR * 2)) + 1) : Math.ceil(rowCount / B3B_ROWS_PER_PAGE);
     let html = "";
     for(let pg = 0; pg < pageCount; pg++){
       let rows = "";
-      for(let k = 0; k < B3B_ROWS_PER_PAGE; k++){
-        const i = (pg * B3B_ROWS_PER_PAGE + k) * 2;
-        const left = people[i], right = people[i+1];
+      for(let k = 0; k < (colwise ? SR : B3B_ROWS_PER_PAGE); k++){
+        const i = colwise ? pg * SR * 2 + k : (pg * B3B_ROWS_PER_PAGE + k) * 2;
+        const left = colwise ? slotMap.get(i) : people[i], right = colwise ? slotMap.get(i + SR) : people[i+1];
         rows += `<tr>
-          <td>${left ? esc3a(left.org || "") : ""}</td><td>${left ? esc3a(left.name || "") : ""}</td><td class="sig-td">${sigCell(left)}</td>
-          <td>${right ? esc3a(right.org || "") : ""}</td><td>${right ? esc3a(right.name || "") : ""}</td><td class="sig-td">${sigCell(right)}</td>
+          <td>${left ? txtOrImg(left, "org", "orgImg") : ""}</td><td>${left ? txtOrImg(left, "name", "nameImg") : ""}</td><td class="sig-td">${sigCell(left)}</td>
+          <td>${right ? txtOrImg(right, "org", "orgImg") : ""}</td><td>${right ? txtOrImg(right, "name", "nameImg") : ""}</td><td class="sig-td">${sigCell(right)}</td>
         </tr>`;
       }
       html += `<div class="ch1-paper b3b-page">
@@ -8282,7 +9332,7 @@
           <div class="byeolji-badge">별지 3-2</div>
           <div class="byeolji-title-box">소방안전 교육 및 훈련 이수자 명단</div>
         </div>
-        <table class="ch1-table b3b-table">
+        <table class="ch1-table b3b-table${colwise ? " b3b-hand" : ""}"${colwise ? ` style="--rh:${(224 / SR).toFixed(2)}mm"` : ""}>
           <colgroup><col style="width:19%"><col style="width:11%"><col style="width:20%"><col style="width:19%"><col style="width:11%"><col style="width:20%"></colgroup>
           <tr><th>소속</th><th>성명</th><th>서명</th><th>소속</th><th>성명</th><th>서명</th></tr>
           ${rows}
@@ -8312,19 +9362,34 @@
 
   /* ---- 화면을 끄면 자동으로 "새 기록"으로 저장, 새로 열면 항상 빈 화면 ---- */
   function b3aApplyRoster(arr){
-    const rows = (Array.isArray(arr) ? arr : []).map(r => ({ org: r.org||"", name: r.name||"", sig: r.sig||"" }));
+    const rows = (Array.isArray(arr) ? arr : []).map(r => ({ org: r.org||"", name: r.name||"", sig: r.sig||"", orgImg: r.orgImg||"", nameImg: r.nameImg||"", slot: r.slot, slotRows: r.slotRows }));
     b3bRows = rows.length ? rows : [{ org:"", name:"", sig:"" }];
     saveB3bRows(); renderB3bForm(); renderB3bPreview();
   }
   function b3aHasContent(d, roster){
     const t = (k)=> String(d[k] || "").trim();
     return !!(t("b3a-date") || t("b3a-place") || t("b3a-target-cnt") || t("b3a-target-trade") || d["b3a-photo1"] || d["b3a-photo2"]
-      || roster.some(r => (r.name||"").trim() || (r.org||"").trim()));
+      || roster.some(r => (r.name||"").trim() || (r.org||"").trim() || r.nameImg));
+  }
+  window.__b3aEdited = false;
+  document.addEventListener("input", (e)=>{ if(e.isTrusted && e.target && e.target.closest && e.target.closest("#b3aPane2")) window.__b3aEdited = true; }, true);
+  document.addEventListener("change", (e)=>{ if(e.isTrusted && e.target && e.target.closest && e.target.closest("#b3aPane2")) window.__b3aEdited = true; }, true);
+  document.addEventListener("click", (e)=>{ if(e.target && e.target.closest && e.target.closest(".b3a-log-item-main")) window.__b3aEdited = false; }, true);   // 다른 기록을 열면 처음부터
+  function b3aResolveChecks(){
+    const cn = document.getElementById("b3a-check-note"); if(!cn || !cn.value) return;
+    if(window.__b3aEdited){ cn.value = ""; return; }
+    const hasDate = !!(document.getElementById("b3a-date") || {}).value;
+    const hasPhoto = !![b3aPhoto1, b3aPhoto2].concat(b3aPhotoMore || []).filter(Boolean).length;
+    const named = (b3bRows || []).filter(r => (r.name || "").trim());
+    cn.value = cn.value.split("\n").filter(w => w && !(
+      (hasDate && /^날짜:/.test(w)) || (hasPhoto && /^사진:/.test(w)) || (named.length && /^명단:/.test(w)) || (named.length && named.every(r => r.sig) && /^서명:/.test(w))
+    )).join("\n");
   }
   function b3aArchiveCurrent(){
+    try{ if(!b3aSilentSave) b3aResolveChecks(); }catch(e){}   // (WOOMI) 직접 저장할 때만 (PDF 날짜별 일괄 저장은 그대로)
     try{
       const data = getB3aFormData();
-      const roster = (data._roster || []).filter(r => r.name || r.org || r.sig);
+      const roster = (data._roster || []).filter(r => r.name || r.org || r.sig || r.nameImg || r.orgImg);
       if(!b3aHasContent(data, roster)) return false;
       data._roster = roster;
       const ex = b3aEditingId && b3aLogEntries.find(e => e.id === b3aEditingId);
@@ -8350,7 +9415,20 @@
   window.addEventListener("beforeunload", b3aOnClose);
   window.addEventListener("pagehide", b3aOnClose);
   (function startFresh(){
-    b3aArchiveCurrent();                 // 비정상 종료로 남은 작업이 있으면 먼저 기록으로 보관
+    (function(){   // (WOOMI) 비정상 종료로 남은 작업은 기록 목록을 다 불러온 뒤 보관 (이미 같은 기록이 있으면 건너뜀)
+      let d0 = null; try{ d0 = getB3aFormData(); }catch(e){}
+      b3aLogReady.then(()=>{ try{
+        if(!d0) return;
+        const ro = (d0._roster || []).filter(r => r.name || r.org || r.sig || r.nameImg || r.orgImg);
+        if(!b3aHasContent(d0, ro)) return;
+        d0._roster = ro;
+        const nz = d => JSON.stringify(Object.assign({}, d, { _roster: ((d && d._roster) || []).filter(r => r && (r.name || r.org || r.sig || r.nameImg || r.orgImg)) }));
+        const j = nz(d0);
+        if(b3aLogEntries.some(e => nz(e.data) === j)) return;
+        b3aLogEntries.push({ id: "b3a_" + Date.now() + "_" + Math.random().toString(36).slice(2,7), savedAt: new Date().toISOString(), data: d0 });
+        saveB3aLogEntries(); renderB3aLogList();
+      }catch(e){ console.error(e); } });
+    })();
     b3aEditingId = null;
     localStorage.removeItem(B3A_STORAGE_KEY);
     applyB3aFormData(getB3aBlankTemplate());
@@ -8402,9 +9480,10 @@
     jszip: "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
   };
 
+  function b3NormDate(v){ const m = String(v || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0") : "9999-99-99"; }
   function b3SelectedEntries(){
     return b3aLogEntries.filter(e => b3aLogSel.has(e.id))
-      .sort((x, y)=> String(x.data["b3a-date"] || "").localeCompare(String(y.data["b3a-date"] || "")) || String(x.savedAt).localeCompare(String(y.savedAt)));
+      .sort((x, y)=> { const a = b3NormDate(x.data["b3a-date"]), b = b3NormDate(y.data["b3a-date"]); return (a === "9999-99-99") - (b === "9999-99-99") || b.localeCompare(a) || String(x.savedAt).localeCompare(String(y.savedAt)); });
   }
   const b3Tick = (ms)=> new Promise(r => setTimeout(r, ms || 0));
   async function b3WaitImages(root){
@@ -8659,7 +9738,8 @@
     const t = [r.company, r.trade].map(v => (v||"").trim()).filter(Boolean).join(" · ");
     return t ? `<b>[${esc3a(t)}]</b> ` : "";
   }
-  const B5_FIXED_INSPECTOR = "";   // 점검자(소방안전관리자) 고정
+  let B5_FIXED_INSPECTOR = (function(){ try{ return (localStorage.getItem("fireplan_b56_inspector_v1") || "").trim(); }catch(e){ return ""; } })() || (function(){ try{ return (window.WoomiSec && WoomiSec.getProfile && WoomiSec.getProfile().manager || "").trim(); }catch(e){ return ""; } })();   // (WOOMI) 점검자·확인자(소방안전관리자) = 로그인한 관리자
+  try{ document.getElementById("b5-pdf-r-inspector").value = B5_FIXED_INSPECTOR; const __cf = document.getElementById("b5-pdf-r-confirmer"); if(!__cf.value.trim()) __cf.value = B5_FIXED_INSPECTOR; }catch(e){}
   function loadB5Meta(){
     try{
       const meta = JSON.parse(localStorage.getItem(B5_META_KEY)||"{}");
@@ -8708,7 +9788,7 @@
         const i = Number(e.target.getAttribute("data-b5-idx"));
         const f = e.target.getAttribute("data-b5-field");
         b5Rows[i][f] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
-        saveB5Rows(); renderB5Preview();
+        saveB5Rows(); renderB5Preview(); if(f === "doneBy" || f === "company"){ try{ b56RenderSigs(); }catch(err){} }
       });
     });
     c.querySelectorAll("[data-b5-remove]").forEach(btn=>{
@@ -8734,10 +9814,11 @@
         <td>${r.place||""}</td>
         <td>${types.join("<br/>") || ""}</td>
         <td style="white-space:pre-line">${b6CompanyPrefix(r)}${r.issue||""}</td>
-        <td>${r.doneBy||""}</td>
+        <td style="text-align:center">${b56DoneCell(r)}</td>
         <td>${r.noticeNo||""}</td>
       </tr>`;
     }).join("");
+    try{ b56Pages5(); }catch(e){}
     renderDashboard();
   }
   document.getElementById("b5AddBtn").addEventListener("click", ()=>{
@@ -8929,8 +10010,8 @@
     const list = document.getElementById("b5-pdf-review-list");
     const esc = (t)=> String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
     list.innerHTML = b5ImportRows.map((r, i)=>`
-      <div class="rev-row-editor" data-i="${i}">
-        <span class="rev-row-no">#${i+1}${r.docNo ? " · " + esc(r.docNo) : ""}</span>
+      <div class="rev-row-editor${r.include === false ? " b56-off" : ""}" data-i="${i}">
+        <span class="rev-row-no"><label class="b56-inc"><input type="checkbox" data-f="include" ${r.include !== false ? "checked" : ""}/> 소방 점검에 넣기</label> · #${i+1}${r.docNo ? " · " + esc(r.docNo) : ""} · ${esc((r._date || "").replace(/-/g, "."))}${r.relevant ? "" : '<span class="b56-kindtag none">소방 무관</span>'}</span>
         <div class="field-row">
           <div class="field"><label>협력사</label><input type="text" data-f="company" value="${esc(r.company)}" /></div>
           <div class="field"><label>공종</label><input type="text" data-f="trade" value="${esc(r.trade)}" /></div>
@@ -8942,10 +10023,11 @@
           <label><input type="checkbox" data-f="fireSupervise" ${r.fireSupervise ? "checked" : ""}/> 화기취급감독</label>
         </div>
         <div class="field"><label>지적사항</label><textarea data-f="issue" rows="4">${esc(r.issue)}</textarea></div>
-        <div class="field"><label>완료(확인자)</label><input type="text" data-f="doneBy" value="${esc(r.doneBy)}" /></div>
+        <div class="field"><label>완료(확인자 = 안전 서류의 조치자)</label><input type="text" data-f="doneBy" value="${esc(r.doneBy)}" placeholder="미조치면 비워 두세요" /></div>
         <div class="field"><label>조치 결과 (별지 6)</label><textarea data-f="result" rows="2">${esc(r.result)}</textarea></div>
-        ${r.photo ? `<div class="photo-thumb-wrap" style="display:block"><img src="${r.photo}" class="photo-thumb" alt="조치 후 사진" />
-          <label style="display:block;margin-top:4px"><input type="checkbox" data-f="usePhoto" ${r.usePhoto ? "checked" : ""}/> 이 사진을 별지 6 조치 결과에 넣기 (조치 후 사진)</label></div>` : ""}
+        ${(()=>{ if(r._b9kind === undefined) r._b9kind = b9Detect(r) || ""; return r._b9kind ? `<div class="field b9-rev"><label><input type="checkbox" data-f="b9on" ${r.b9on !== false ? "checked" : ""}/> 🚨 오동작 관리대장(별지 9)에 넣기 · <b>${esc(r._b9kind)}</b></label></div>` : ""; })()}
+        ${(r.photoBefore || r.photo) ? `<div class="b56-photos"><figure>${r.photoBefore ? `<img src="${r.photoBefore}" alt="지적 사진" />` : ""}<figcaption>지적 사진</figcaption></figure><figure>${r.photo ? `<img src="${r.photo}" alt="조치 사진" />` : ""}<figcaption>${r.photo ? "조치 사진" : "조치 사진 없음"}</figcaption></figure></div>
+          <label style="display:block;margin-top:2px"><input type="checkbox" data-f="usePhoto" ${r.usePhoto !== false ? "checked" : ""}/> 사진을 별지 6에 넣기</label>` : ""}
         <button type="button" class="rev-remove-btn" data-del="${i}">이 항목 제외</button>
       </div>`).join("");
   }
@@ -8980,8 +10062,8 @@
       const failed = [];
       for(const f of files){
         try{
-          const row = await b5ReadDispatchPdf(f);
-          if(row) b5ImportRows.push(row); else failed.push(f.name);
+          const rows = await b56ReadAll(f);   // (WOOMI) 한 쪽에 여러 건인 묶음 PDF도
+          if(rows.length) b5ImportRows.push(...rows); else failed.push(f.name);
         }catch(err){ console.error(err); failed.push(f.name); }
       }
       if(!b5ImportRows.length){
@@ -8995,7 +10077,7 @@
       document.getElementById("b5-pdf-r-submitter").value = first._submitter || "";
       b5RenderImportReview();
       document.getElementById("b5-pdf-review").style.display = "block";
-      b5SetPdfStatus(`✅ ${b5ImportRows.length}건을 읽었어요. 확인 후 "적용하기"를 눌러주세요.` + (failed.length ? ` (읽지 못한 파일: ${failed.join(", ")})` : ""));
+      b5SetPdfStatus(`✅ ${b5ImportRows.length}건을 읽었어요 · 소방 점검 해당 ${b5ImportRows.filter(r => r.include !== false).length}건 · 지시일자 ${new Set(b5ImportRows.filter(r => r.include !== false).map(r => r._date)).size}일치. 확인 후 "적용하기"를 눌러주세요.` + (failed.length ? ` (읽지 못한 파일: ${failed.join(", ")})` : ""));
     }catch(err){
       console.error(err);
       b5SetPdfStatus("❌ PDF를 읽는 중 문제가 발생했어요: " + (err && err.message ? err.message : err));
@@ -9019,6 +10101,7 @@
 
   document.getElementById("b5-pdf-apply").addEventListener("click", ()=>{
     if(!b5ImportRows.length) return;
+    if(window.b56ApplyImport){ window.b56ApplyImport(); return; }
     const isBlank5 = (r)=> !(r.place||"").trim() && !(r.issue||"").trim() && !(r.doneBy||"").trim() && !(r.noticeNo||"").trim() && !(r.company||"").trim();
     const isBlank6 = (r)=> !(r.place||"").trim() && !(r.issue||"").trim() && !(r.result||"").trim() && !(r.kind||"").trim() && !(r.company||"").trim();
     b5Rows = b5Rows.filter(r => !isBlank5(r));
@@ -9133,9 +10216,10 @@
     try{ meta = JSON.parse(localStorage.getItem(B6_META_KEY)||"{}"); }catch(e){}
     document.getElementById("b6-pv-date").textContent = meta.date ? meta.date.replace(/-/g,".") : "\u00A0";
     document.getElementById("b6-pv-notice-no").textContent = meta.noticeNo || "\u00A0";
-    document.getElementById("b6-pv-submitter").textContent = meta.submitter || "\u00A0";
+    document.getElementById("b6-pv-submitter").innerHTML = b56SubmitterCell(meta.submitter);
     document.getElementById("b6-pv-confirmer").textContent = meta.confirmer || "\u00A0";
-    document.getElementById("b6TableBody").innerHTML = b6Rows.map(r=>`<tr><td>${r.place||""}</td><td>${r.kind||""}</td><td style="white-space:pre-line">${b6CompanyPrefix(r)}${r.issue||""}</td><td style="white-space:pre-line">${r.photo ? `<img src="${r.photo}" class="b6-result-photo" alt="조치 사진" />` : ""}${r.result||""}</td></tr>`).join("");
+    document.getElementById("b6TableBody").innerHTML = b6Rows.map(r=>`<tr><td>${r.place||""}</td><td>${r.kind||""}</td><td style="white-space:pre-line">${b6CompanyPrefix(r)}${r.issue||""}</td><td style="white-space:pre-line">${b56ResultCell(r)}</td></tr>`).join("");
+    try{ b56Pages6(); }catch(e){}
   }
   document.getElementById("b6AddBtn").addEventListener("click", ()=>{
     b6Rows.push({place:"",kind:"",issue:"",result:""});
@@ -9187,10 +10271,11 @@
     renderB9Preview();
   }
   function renderB9Preview(){
+    try{ b56Pages9(); }catch(e){}
     document.getElementById("b9TableBody").innerHTML = b9Rows.map(r=>`<tr><td>${r.kind||""}</td><td>${r.date?r.date.replace(/-/g,"."):""}</td><td>${r.content||""}</td><td>${r.result||""}</td><td>${r.confirmer||""}</td></tr>`).join("");
   }
   document.getElementById("b9AddBtn").addEventListener("click", ()=>{
-    b9Rows.push({kind:"",date:"",content:"",result:"",confirmer:""});
+    b9Rows.push({kind:"",date:"",content:"",result:"",confirmer:(typeof B5_FIXED_INSPECTOR !== "undefined" ? B5_FIXED_INSPECTOR : "")});
     saveB9Rows(); renderB9Form();
   });
   document.getElementById("b9ResetBtn").addEventListener("click", ()=>{
@@ -10173,7 +11258,7 @@
       trainingEl.innerHTML = orgNames.length === 0
         ? `<div class="dash-empty">아직 등록된 이수자가 없어요.<br/>별지 3-2에서 추가해보세요.</div>`
         : `<table class="dash-table"><tr><th>업체명</th><th>교육인원</th></tr>${
-            orgNames.map(org => `<tr><td>${org}</td><td>${counts[org]}명</td></tr>`).join("")
+            orgNames.map(org => `<tr><td>${(s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]))(org)}</td><td>${Number(counts[org]) || 0}명</td></tr>`).join("")
           }</table>`;
     }
 
@@ -10239,6 +11324,769 @@
   checkPermitAlarms();
   setInterval(checkPermitAlarms, 60 * 60 * 1000); // 앱을 오래 켜두면 날짜가 바뀔 수 있어 1시간마다 재확인
 
+
+  /* ================= WOOMI: 별지 5·6 – 묶음 PDF 읽기, 소방 분류, 날짜별 기록, 협력사 서명 ================= */
+  // 소방 점검 분류 (임시소방시설 / 피난로 등 / 화기취급감독), 하나도 안 걸리면 소방과 무관
+  function b56Classify(text){
+    const t = String(text || "");
+    const tempFacility = /소화기|소화전|임시소방|소방시설|감지기|경보기|스프링클러|방화포|간이피난유도선|비상조명/.test(t);
+    const evacRoute = /피난|대피|비상구|유도등|비상계단|통로|통행로|보행로|출입구/.test(t);
+    // "소화기" 안의 "화기", "재적발 시 절단" 같은 말에 걸리지 않게
+    const fireSupervise = /(?<!소)화기|용접|용단|(가스|산소)\s*절단|절단\s*작업|불티|역화|산소|아세틸렌|LPG|가스\s*용기|화재감시|연소|인화|가연|화재\s*(위험|우려|발생)/.test(t);
+    return { tempFacility, evacRoute, fireSupervise, relevant: tempFacility || evacRoute || fireSupervise };
+  }
+
+  // 묶음 PDF 한 개 → 건별 행 목록 (한 쪽에 여러 건)
+  async function b56ReadAll(file){
+    const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const out = [];
+    for(let n = 1; n <= pdf.numPages; n++){
+      b5SetPdfStatus(`⏳ ${file.name} · ${n}/${pdf.numPages}쪽 읽는 중...`);
+      const page = await pdf.getPage(n), tc = await page.getTextContent();
+      const pageH = page.view[3] - page.view[1];
+      const labels = b5BuildSegments(tc.items).filter(sg => sg.text === "현장명").sort((x, y)=> y.y - x.y);
+      if(!labels.length) continue;
+      const S = 2.5, vp = page.getViewport({ scale: S });
+      const cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      await page.render({ canvasContext: cx, viewport: vp }).promise;
+      let prevBottom = 0;   // 위쪽에서부터의 거리(pt): 앞 건 표의 아래
+      for(let i = 0; i < labels.length; i++){
+        const L = labels[i], low = i + 1 < labels.length ? labels[i + 1].y + 3 : -1;
+        const items = tc.items.filter(it => it.transform && it.transform[5] <= L.y + 3 && it.transform[5] > low);
+        const d = b5ParseDispatchItems(items);
+        const blockMinY = Math.min(...items.map(it => it.transform[5]).filter(v => v > 40), L.y);
+        if(!d){ prevBottom = pageH - blockMinY + 12; continue; }
+        const row = b5DispatchToRow(d);
+        // 사진: 이 건의 "현장명" 줄 바로 위 띠 (왼쪽 = 지적, 오른쪽 = 조치)
+        let before = "", after = "";
+        try{
+          const y0 = Math.max(0, Math.round(prevBottom * S)), y1 = Math.round((pageH - L.y - 10) * S);
+          if(y1 - y0 > 60){
+            const band = b3aTrSub(cv, 0, y0, cv.width, y1), half = band.width / 2;
+            const ph = b3aTrFindPhotos(band, { noSplit: true }).filter(p => p.canvas.width > 80 && p.canvas.height > 80);
+            const pickSide = (left)=> ph.filter(p => ((p.box[0] + p.box[2]) / 2 < half) === left).sort((p, q)=> q.canvas.width * q.canvas.height - p.canvas.width * p.canvas.height)[0];
+            const bl = pickSide(true), br = pickSide(false);
+            if(bl) before = await b3aOcrShrink(bl.canvas.toDataURL("image/jpeg", 0.88), 900, 0.8);
+            if(br) after = await b3aOcrShrink(br.canvas.toDataURL("image/jpeg", 0.88), 900, 0.8);
+          }
+        }catch(e){ console.warn("점검 사진 읽기 실패", e); }
+        prevBottom = pageH - blockMinY + 12;
+        const k = b56Classify((d["유해위험요인"] || "") + " " + (d["위험성감소대책"] || ""));
+        const done = d["조치여부"] === "조치";
+        Object.assign(row, {
+          tempFacility: k.tempFacility, evacRoute: k.evacRoute, fireSupervise: k.fireSupervise,
+          include: k.relevant, relevant: k.relevant,
+          doneBy: done ? (String(d["조치자"] || "").trim() || row.company || "") : "", _done: done, _doneDate: b56Ymd(d["조치일자"]),   // 확인자 = 안전 서류의 조치자
+          photoBefore: before, photo: after, usePhoto: true,
+        });
+        out.push(row);
+      }
+    }
+    return out;
+  }
+
+  // ---- 날짜별 기록 (IndexedDB, 암호화) ----
+  const B56_DB = "fireplan_b56_db";
+  let b56Records = [], b56CurId = null;
+  function b56Idb(){ return new Promise((res, rej)=>{ const r = indexedDB.open(B56_DB, 1); r.onupgradeneeded = ()=>{ if(!r.result.objectStoreNames.contains("kv")) r.result.createObjectStore("kv"); }; r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error); }); }
+  async function b56Load(){
+    try{
+      const db = await b56Idb();
+      const v = await new Promise((res, rej)=>{ const q = db.transaction("kv").objectStore("kv").get("records"); q.onsuccess = ()=> res(q.result); q.onerror = ()=> rej(q.error); });
+      db.close();
+      const list = await WoomiSec.decVal(v);
+      b56Records = Array.isArray(list) ? list : [];
+      let ch = false; b56Records.forEach(r => { if(b56Migrate(r)) ch = true; }); if(b56Renumber()) ch = true;
+      if(ch) b56Persist();
+    }catch(e){ console.warn(e); b56Records = []; }
+    b56RenderRecs();
+  }
+  // 통보서 번호 = 별지 6 점검일(조치 완료일)-순번. 같은 날 여러 기록이면 01, 02, ... (직접 다른 형식으로 쓴 번호는 그대로)
+  function b56Renumber(){
+    // 통보서 번호 = 별지 6 점검일(조치 완료일) + 일련번호. 일련번호는 지시일(별지 5 점검일) 순으로 01, 02, 03 … 계속 이어짐
+    // (직접 다른 형식으로 쓴 번호는 그대로 두고 순번에서 뺌)
+    let ch = false; const auto = /^\d{4}-\d{2}-\d{2}-\d{2,}$/;
+    const list = b56Records.filter(r => { r.meta6 = r.meta6 || {}; const n = String(r.meta6.noticeNo || "").trim(); return (!n || auto.test(n)) && (r.meta6.date || r.date); });
+    const key = r => b56Ymd(r.meta6.date || r.date) || "9999-99-99";
+    // 일련번호 순서는 별지 5 점검일(지시일) 순서 = 기록·인쇄 순서. 조치가 늦어 조치 완료일이 뒤바뀌어도 번호가 꼬이지 않게
+    const k5 = r => b56Ymd(r.date) || b56Ymd(r.meta6.date) || "9999-99-99";
+    list.sort((a, b) => k5(a).localeCompare(k5(b)) || String(a.id || "").localeCompare(String(b.id || "")));
+    list.forEach((r, i) => {
+      const no = `${key(r)}-${String(i + 1).padStart(2, "0")}`;
+      if(r.meta6.noticeNo === no) return;
+      r.meta6.noticeNo = no; ch = true;
+      (r.rows5 || []).forEach(x => { if(x.noticeNo && auto.test(String(x.noticeNo).trim())) x.noticeNo = no; });
+    });
+    return ch;
+  }
+  function b56Persist(){
+    const snap = JSON.parse(JSON.stringify(b56Records));
+    return WoomiSec.trackIdb((async ()=>{
+      const enc = await WoomiSec.encVal(snap), db = await b56Idb();
+      await new Promise((res, rej)=>{ const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(enc, "records"); tx.oncomplete = ()=> res(); tx.onerror = tx.onabort = ()=> rej(tx.error); });
+      db.close();
+    })()).then(()=> true, e => { console.error(e); alert("점검 기록 저장에 실패했어요. 저장 공간이 부족할 수 있어요."); return false; });
+  }
+  function b56Meta(key){ try{ return JSON.parse(localStorage.getItem(key) || "{}"); }catch(e){ return {}; } }
+  function b56Ymd(v){ const m = String(v || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : ""; }
+  // 별지 6 점검일 = 조치 완료일(가장 늦은 날)
+  function b56DoneDate(rows6){ const ds = (rows6 || []).map(r => r.doneDate || b56Ymd((String(r.result || "").match(/조치\s*완료\s*\(([^,)]+)/) || [])[1])).filter(Boolean).sort(); return ds.length ? ds[ds.length - 1] : ""; }
+  function b56Snapshot(){
+    const m5 = b56Meta(B5_META_KEY), m6 = b56Meta(B6_META_KEY);
+    return { date: m5.date || m6.date || "", rows5: JSON.parse(JSON.stringify(b5Rows)), rows6: JSON.parse(JSON.stringify(b6Rows)), meta5: m5, meta6: m6, rows9: b9Clean(b9Rows) };
+  }
+  // 예전 기록(확인자·제출자에 협력사명만 있던 것) → 조치 결과의 "조치자: 이름"으로 바꿔 줌
+  function b56Migrate(rec){
+    let ch = false; const r5s = rec.rows5 || [], r6s = rec.rows6 || [];
+    r5s.forEach(r5 => {
+      const d = String(r5.doneBy || "").trim(); if(!d || d !== String(r5.company || "").trim()) return;
+      const r6 = r6s.find(x => x.docNo && x.docNo === r5.docNo); const m = r6 && String(r6.result || "").match(/조치자:\s*([^,)\n]+)/);
+      if(m && m[1].trim()){ r5.doneBy = m[1].trim(); ch = true; }
+    });
+    if(ch && rec.meta6){
+      const cos = new Set(r5s.map(r => String(r.company || "").trim()));
+      const sub = String(rec.meta6.submitter || "").split(/\s*,\s*/).filter(Boolean);
+      if(!sub.length || sub.every(n => cos.has(n))) rec.meta6.submitter = [...new Set(r5s.map(r => String(r.doneBy || "").trim()).filter(Boolean))].join(", ");
+    }
+    if(rec.meta6 && (!rec.meta6.date || rec.meta6.date === rec.date)){ const dd = b56DoneDate(r6s); if(dd && dd !== rec.meta6.date){ rec.meta6.date = dd; ch = true; } }
+    return ch;
+  }
+  function b56Apply(rec){
+    if(b56Migrate(rec)){ try{ b56Persist(); }catch(e){} }
+    b5Rows = JSON.parse(JSON.stringify(rec.rows5 && rec.rows5.length ? rec.rows5 : [{place:"",tempFacility:false,evacRoute:false,fireSupervise:false,issue:"",doneBy:"",noticeNo:""}]));
+    b6Rows = JSON.parse(JSON.stringify(rec.rows6 && rec.rows6.length ? rec.rows6 : [{place:"",kind:"",issue:"",result:""}]));
+    localStorage.setItem(B5_META_KEY, JSON.stringify(Object.assign({}, rec.meta5 || {}, { date: rec.date || "" })));
+    localStorage.setItem(B6_META_KEY, JSON.stringify(Object.assign({ date: rec.date || "" }, rec.meta6 || {})));
+    b9Rows = b9Clean(rec.rows9); if(!b9Rows.length) b9Rows = [B9_BLANK()];   // 별지 9
+    saveB5Rows(); saveB6Rows(); saveB9Rows(); loadB5Meta(); loadB6Meta(); renderB5Form(); renderB6Form(); renderB9Form(); b56RenderSigs();
+    try{ b56SyncInspector(null); }catch(e){}
+  }
+  function b56RenderRecs(){
+    const wrap = document.getElementById("b56RecList"); if(!wrap) return;
+    const list = b56Records.slice().sort((x, y)=> String(y.date).localeCompare(String(x.date)));
+    wrap.innerHTML = list.length ? list.map(r => {
+      const cos = [...new Set((r.rows5 || []).map(x => x.company).filter(Boolean))].join(", ");
+      return `<div class="b56-rec${r.id === b56CurId ? " on" : ""}" data-rid="${r.id}"><input type="checkbox" data-rsel="${r.id}" title="인쇄·PDF에 넣기" ${b56Sel.has(r.id) ? "checked" : ""}/><b>${esc3a((r.date || "날짜 없음").replace(/-/g, "."))}</b><span>${(r.rows5 || []).length}건 · ${esc3a(cos)}</span><button type="button" data-rdel="${r.id}" title="이 기록 삭제">✕</button></div>`;
+    }).join("") : '<p class="save-note" style="margin:0">저장된 점검 기록이 없어요. PDF를 불러오면 날짜별로 저장돼요.</p>';
+    [...b56Sel].forEach(id => { if(!b56Records.some(r => r.id === id)) b56Sel.delete(id); });
+    const cnt = document.getElementById("b56RecCount"); if(cnt) cnt.textContent = `(${b56Records.length}건 · 체크 ${b56Sel.size}건)`;
+    document.getElementById("b56SaveUpd").disabled = !b56CurId;
+    const tu = document.getElementById("b56TopUpd"); if(tu) tu.style.display = b56CurId ? "" : "none";
+    try{ b56RenderSigs(); }catch(e){}   // 기록이 바뀌면 서명 명단도
+  }
+  // ---- 협력사 서명 ----
+  const B56_SIG_KEY = "fireplan_co_sigs_v1";
+  function b56Sigs(){ try{ const o = JSON.parse(localStorage.getItem(B56_SIG_KEY) || "{}"); return o && typeof o === "object" ? o : {}; }catch(e){ return {}; } }
+  function b56SetSig(name, url){ const o = b56Sigs(); if(url) o[name] = url; else delete o[name]; try{ localStorage.setItem(B56_SIG_KEY, JSON.stringify(o)); }catch(e){ alert("서명을 저장하지 못했어요."); } b56RenderSigs(); renderB5Preview(); renderB6Preview(); }
+  function b56SigOf(name){ name = String(name || "").trim(); if(!name) return ""; const o = b56Sigs(); if(o[name]) return o[name]; if(name.replace(/\s/g, "") === B5_FIXED_INSPECTOR){ try{ return localStorage.getItem(B3A_SIGNATURE_DEFAULT_KEY) || ""; }catch(e){} } return ""; }
+  function b56RenderSigs(){
+    const wrap = document.getElementById("b56SigList"); if(!wrap) return;
+    // 모든 날짜 기록 + 지금 화면의 조치자(확인자·제출자)를 협력사별로 모아서 보여 줌
+    let m6 = {}; try{ m6 = JSON.parse(localStorage.getItem(B6_META_KEY) || "{}"); }catch(e){}
+    const coOf = new Map();
+    const add = (n, c) => { n = String(n || "").trim(); if(!n) return; c = String(c || "").trim(); if(c === n) c = ""; if(!coOf.has(n) || (!coOf.get(n) && c)) coOf.set(n, c); };
+    b56Records.forEach(r => { (r.rows5 || []).forEach(x => add(x.doneBy, x.company)); String((r.meta6 || {}).submitter || "").split(/\s*,\s*/).forEach(n => add(n, "")); });
+    b5Rows.forEach(x => add(x.doneBy, x.company));
+    String(m6.submitter || "").split(/\s*,\s*/).forEach(n => add(n, ""));
+    Object.keys(b56Sigs()).forEach(n => add(n, ""));
+    coOf.delete(B5_FIXED_INSPECTOR);
+    const groups = new Map([["소방안전관리자 (점검자 · 별지 6 확인자)", [B5_FIXED_INSPECTOR]]]);
+    [...coOf.entries()].sort((x, y) => (x[1] || "힣").localeCompare(y[1] || "힣") || x[0].localeCompare(y[0])).forEach(([n, c]) => {
+      const g = c || "기타 (협력사 모름)"; if(!groups.has(g)) groups.set(g, []); groups.get(g).push(n);
+    });
+    const names = [...groups.values()].flat();
+    let idx = 0;
+    const row = n => { const i = idx++, s = b56SigOf(n), armed = b56PasteName === n;
+      const hint = armed ? `<div class="b56-pastebox" tabindex="-1" data-pbox="${i}">📋 <b>지금 Ctrl+V</b>를 누르면 복사한 서명 사진(화면 캡처)이 들어가요.<div class="b56-btns" style="margin-top:6px"><button type="button" class="reset-btn" data-sfile="${i}">📁 파일에서 찾기</button><button type="button" class="photo-remove-btn" data-scancel="1">취소</button></div></div>` : "";
+      return `<div class="b56-sigrow${armed ? " armed" : ""}"><span>${esc3a(n)}</span><span class="sig" data-sup="${i}" title="누르고 Ctrl+V로 붙여넣기">${s ? `<img src="${s}" alt="서명">` : "서명 없음"}</span><span class="acts"><button type="button" class="reset-btn" data-sdraw="${i}">✍️ 서명</button><button type="button" class="reset-btn" data-sup="${i}">🖼 사진</button>${s && b56Sigs()[n] ? `<button type="button" class="photo-remove-btn" data-sdel="${i}">삭제</button>` : `<span class="b56-slot"></span>`}</span></div>${hint}`; };
+    wrap.innerHTML = names.length ? [...groups.entries()].map(([g, ns]) => `<div class="b56-siggrp"><div class="b56-siggrp-t">${esc3a(g)} <span>${ns.filter(n => b56SigOf(n)).length}/${ns.length}명 등록</span></div>${ns.map(row).join("")}</div>`).join("")
+      : '<p class="save-note" style="margin:0">PDF를 불러오면 조치자 이름이 여기에 나와요.</p>';
+    wrap.querySelectorAll("[data-sdraw]").forEach(b => b.addEventListener("click", ()=> b56OpenPad(names[+b.dataset.sdraw])));
+    wrap.querySelectorAll("[data-sdel]").forEach(b => b.addEventListener("click", ()=>{ if(confirm(names[+b.dataset.sdel] + " 서명을 지울까요?")) b56SetSig(names[+b.dataset.sdel], ""); }));
+    // 🖼 사진 / 서명 칸 → 바로 파일 창을 열지 않고 "Ctrl+V 붙여넣기" 대기 (파일 찾기는 안내 안의 버튼)
+    wrap.querySelectorAll("[data-sup]").forEach(b => b.addEventListener("click", ()=>{ b56PasteName = names[+b.dataset.sup]; b56RenderSigs(); }));
+    wrap.querySelectorAll("[data-scancel]").forEach(b => b.addEventListener("click", ()=>{ b56PasteName = null; b56RenderSigs(); }));
+    wrap.querySelectorAll("[data-sfile]").forEach(b => b.addEventListener("click", ()=>{
+      const name = names[+b.dataset.sfile];
+      const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+      inp.onchange = ()=>{ const f = inp.files[0]; if(f) b56SigFromFile(name, f); };
+      inp.click();
+    }));
+    const pb = wrap.querySelector("[data-pbox]"); if(pb){ pb.focus({ preventScroll: true }); }
+  }
+  // 서명 붙여넣기 대기 중인 사람
+  let b56PasteName = null;
+  // 사진(파일·붙여넣기) → 흰 바탕의 서명 글씨만 뽑아 저장
+  function b56SigFromFile(name, f){
+    const im = new Image();
+    im.onload = ()=>{
+      const c = document.createElement("canvas"); const k = Math.min(1, 900 / im.width); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(im.src);
+      const ink = b3aTrInk(c, true);
+      if(!ink){ alert("서명을 찾지 못했어요. 흰 바탕에 서명만 보이게 캡처해서 다시 넣어주세요."); return; }
+      b56PasteName = null; b56SetSig(name, ink.url);
+    };
+    im.onerror = ()=> alert("사진을 읽지 못했어요.");
+    im.src = URL.createObjectURL(f);
+  }
+  document.addEventListener("paste", (e)=>{
+    if(!b56PasteName) return;
+    const view = document.getElementById("b56CombinedView"); if(!view || view.classList.contains("view-hidden")) return;
+    const items = [...((e.clipboardData && e.clipboardData.items) || [])];
+    const it = items.find(x => x.kind === "file" && /^image\//.test(x.type));
+    if(!it){ alert("복사된 사진이 없어요. 화면 캡처(Print Screen, 또는 Windows+Shift+S)로 서명 부분을 복사한 뒤 다시 Ctrl+V 해주세요."); return; }
+    e.preventDefault();
+    b56SigFromFile(b56PasteName, it.getAsFile());
+  });
+  function b56OpenPad(name){
+    let m = document.getElementById("b56SigModal");
+    if(!m){
+      m = document.createElement("div"); m.id = "b56SigModal";
+      m.innerHTML = '<div class="box"><p style="margin:0 0 8px;font-weight:700" id="b56SigTitle"></p><canvas width="780" height="300"></canvas><div class="b56-btns"><button type="button" class="reset-btn" data-pc="clear">지우기</button><button type="button" class="photo-remove-btn" data-pc="cancel">취소</button><button type="button" class="reset-btn" data-pc="save" style="background:#2451c9;color:#fff;border-color:#2451c9">이 서명 저장</button></div></div>';
+      document.body.appendChild(m);
+      const cv = m.querySelector("canvas"), cx = cv.getContext("2d"); cx.lineWidth = 5; cx.lineCap = "round"; cx.lineJoin = "round"; cx.strokeStyle = "#111";
+      let on = false, dirty = false;
+      const pos = (e)=>{ const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * cv.width / r.width, (p.clientY - r.top) * cv.height / r.height]; };
+      const down = (e)=>{ e.preventDefault(); on = true; const [x, y] = pos(e); cx.beginPath(); cx.moveTo(x, y); };
+      const move = (e)=>{ if(!on) return; e.preventDefault(); const [x, y] = pos(e); cx.lineTo(x, y); cx.stroke(); dirty = true; };
+      const up = ()=>{ on = false; };
+      cv.addEventListener("pointerdown", down); cv.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+      m.addEventListener("click", (e)=>{
+        const a = e.target.dataset && e.target.dataset.pc; if(!a) return;
+        if(a === "clear"){ cx.clearRect(0, 0, cv.width, cv.height); dirty = false; }
+        if(a === "cancel"){ m.classList.remove("on"); }
+        if(a === "save"){
+          if(!dirty){ alert("먼저 위 칸에 서명해주세요."); return; }
+          const d = cx.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+          for(let y = 0; y < cv.height; y++) for(let x = 0; x < cv.width; x++) if(d[(y * cv.width + x) * 4 + 3] > 20){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+          if(x1 < 0) return;
+          const o = b3aTrSub(cv, x0 - 4, y0 - 4, x1 + 5, y1 + 5);
+          b56SetSig(m.dataset.name, o.toDataURL("image/png"));
+          cx.clearRect(0, 0, cv.width, cv.height); dirty = false; m.classList.remove("on");
+        }
+      });
+    }
+    m.dataset.name = name; document.getElementById("b56SigTitle").textContent = `✍️ ${name} 서명`;
+    m.classList.add("on");
+  }
+  // ---- 미리보기 칸 ----
+  function b56DoneCell(r){
+    const n = String(r.doneBy || "").trim(); if(!n) return "";
+    const s = b56SigOf(n);
+    return esc3a(n) + (s ? `<img src="${s}" class="b56-done-sig" alt="서명" />` : "");
+  }
+  function b56ResultCell(r){
+    const ph = [r.photoBefore ? `<figure><img src="${r.photoBefore}" alt="지적 사진" /><figcaption>지적 사진</figcaption></figure>` : "", r.photo ? `<figure><img src="${r.photo}" alt="조치 사진" /><figcaption>조치 사진</figcaption></figure>` : ""].filter(Boolean).join("");
+    return (ph ? `<div class="b56-ph">${ph}</div>` : "") + esc3a(r.result || "");
+  }
+  function b56SubmitterCell(text){
+    const names = String(text || "").split(/\s*,\s*/).filter(Boolean);
+    if(!names.length) return " ";
+    return names.map(n => { const s = b56SigOf(n); return `<span class="b56-subm">${esc3a(n)}${s ? `<img src="${s}" alt="서명" />` : " (서명)"}</span>`; }).join("");
+  }
+  // ---- 불러온 항목 → 날짜별 기록 ----
+  window.b56ApplyImport = function(){
+    const inc = b5ImportRows.filter(r => r.include !== false);
+    if(!inc.length){ alert("넣을 항목이 없어요. 소방 점검에 넣을 항목을 체크해주세요."); return; }
+    const confirmer = document.getElementById("b5-pdf-r-confirmer").value.trim();
+    const groups = new Map();
+    inc.forEach(r => { const k = r._date || ""; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+    b5ImportRows.forEach(r => { if(r._b9kind === undefined) r._b9kind = b9Detect(r) || ""; if(r._b9kind && r.b9on !== false && !groups.has(r._date || "")) groups.set(r._date || "", []); });
+    const dates = [...groups.keys()].sort();
+    let made = 0, merged = 0, last = null, b9n = 0;
+    dates.forEach(date => {
+      const rows = groups.get(date), notice = date ? date + "-01" : "";
+      const cos = [...new Set(rows.map(r => (r.doneBy || "").trim()).filter(Boolean))];   // 별지 6 제출자 = 조치자
+      const rows5 = rows.map(r => ({ company: r.company || "", trade: r.trade || "", place: r.place || "",
+        tempFacility: !!r.tempFacility, evacRoute: !!r.evacRoute, fireSupervise: !!r.fireSupervise,
+        issue: r.issue || "", doneBy: r.doneBy || "", noticeNo: r._done ? "" : notice, docNo: r.docNo || "" }));
+      const rows6 = rows.map(r => ({ company: r.company || "", trade: r.trade || "", place: r.place || "", kind: b5KindText(r),
+        issue: r.issue || "", result: r.result || "", doneDate: r._doneDate || "", photo: r.usePhoto !== false ? (r.photo || "") : "", photoBefore: r.usePhoto !== false ? (r.photoBefore || "") : "", docNo: r.docNo || "" }));
+      let rec = b56Records.find(x => x.date === date);
+      if(rec){   // 같은 날짜 기록이 있으면 문서번호로 합치기
+        rows5.forEach(n5 => { const ex = rec.rows5.find(x => x.docNo && x.docNo === n5.docNo); if(ex) Object.assign(ex, n5); else rec.rows5.push(n5); });
+        rows6.forEach(n6 => { const ex = rec.rows6.find(x => x.docNo && x.docNo === n6.docNo); if(ex) Object.assign(ex, n6); else rec.rows6.push(n6); });
+        rec.meta6 = Object.assign({}, rec.meta6, { submitter: [...new Set(rec.rows5.map(x => (x.doneBy || "").trim()).filter(Boolean))].join(", "), date: b56DoneDate(rec.rows6) || (rec.meta6 && rec.meta6.date) || date });
+        rec.savedAt = new Date().toISOString(); merged++;
+      }else{
+        rec = { id: "b56_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), savedAt: new Date().toISOString(), date,
+          rows5, rows6, meta5: { date, inspector: B5_FIXED_INSPECTOR }, meta6: { date: b56DoneDate(rows6) || date, noticeNo: notice, submitter: cos.join(", "), confirmer } };
+        b56Records.push(rec); made++;
+      }
+      { const add = b5ImportRows.filter(r => (r._date || "") === date && r._b9kind && r.b9on !== false).map(b9FromImport);   // 별지 9
+        rec.rows9 = b9Clean(rec.rows9); add.forEach(n => { const ex = n.docNo && rec.rows9.find(x => x.docNo === n.docNo); if(ex) Object.assign(ex, n); else rec.rows9.push(n); b9n++; }); }
+      last = rec;
+    });
+    b56Renumber();
+    b56Persist();
+    if(last){ b56CurId = last.id; b56Apply(last); }
+    b56RenderRecs();
+    document.getElementById("b5-pdf-review").style.display = "none";
+    b5ImportRows = []; b5SetPdfStatus("");
+    alert(`지시일자별로 ${dates.length}일치 기록을 저장했어요${merged ? ` (새 기록 ${made}개, 같은 날짜 기록에 합친 것 ${merged}개)` : ""}.${b9n ? `\n🚨 소방시설 오동작 ${b9n}건은 그 날짜 기록 마지막 장(별지 9 오동작 관리대장)에 넣었어요.` : ""}\n위쪽 "날짜별 점검 기록"에서 날짜를 눌러 열 수 있어요. 지금은 가장 최근 날짜(${(last && last.date || "").replace(/-/g, ".")})를 보여드려요.`);
+  };
+
+  (function setupB56(){
+    const panel = document.getElementById("b56Panel"); if(!panel) return;
+    // 맨 위: 날짜별 점검 기록
+    const rec = document.createElement("fieldset"); rec.id = "b56RecFieldset";
+    rec.innerHTML = '<legend>📚 날짜별 점검 기록 <span id="b56RecCount" style="font-weight:500;color:#5a6272"></span></legend>'
+      + '<div class="b56-btns" style="margin:0 0 8px"><button type="button" class="reset-btn" id="b56SelAll">전체 선택</button><button type="button" class="reset-btn" id="b56SelNone">선택 해제</button></div>'
+      + '<div id="b56RecList"></div>'
+      + '<div class="b56-btns"><button type="button" class="reset-btn" id="b56PrintSel">🖨️ 체크한 기록 모두 인쇄</button><button type="button" class="reset-btn" id="b56PdfSel">📄 체크한 기록 날짜별 PDF</button></div><div class="b56-btns"><button type="button" class="photo-remove-btn" id="b56DelSel">🗑️ 체크한 기록 삭제</button></div><p class="save-note" id="b56SelStatus" style="margin:6px 0 0;min-height:0"></p>'
+      + '<div class="b56-btns"><button type="button" class="reset-btn" id="b56SaveUpd">💾 수정 저장</button><button type="button" class="reset-btn" id="b56SaveNew">➕ 새로 저장</button><button type="button" class="photo-remove-btn" id="b56New">📝 새로 작성</button></div>';
+    const firstFs = panel.querySelector("fieldset"); panel.insertBefore(rec, firstFs);
+    // PDF 칸 다음: 협력사 서명
+    const sig = document.createElement("fieldset"); sig.id = "b56SigFieldset";
+    sig.innerHTML = '<legend>✍️ 서명 등록 (조치자 · 확인자 · 점검자)</legend><p class="save-note" style="margin-top:0">사람마다 한 번만 등록하면, 그 사람 이름이 들어가는 칸(별지 5 완료 확인자, 별지 6 제출자·확인자, 점검자)에 앞으로 계속 자동으로 날인돼요.</p><div id="b56SigList"></div>';
+    const pdfFs = document.getElementById("b5PdfFieldset"); pdfFs.parentNode.insertBefore(sig, pdfFs.nextSibling);
+    // PDF 안내·검토 칸 문구 정리
+    const note = pdfFs.querySelector(".save-note"); if(note) note.textContent = '안전팀 "추가위험발굴지시/조치" PDF(여러 건이 묶인 PDF도 돼요)를 올리면 건마다 지적 사진·조치 사진·내용을 읽어요. 소방 점검(임시소방시설·피난로 등·화기취급감독)에 해당하는 것만 기본으로 넣고, 지시일자별로 따로 기록을 만들어요.';
+    ["b5-pdf-r-date", "b5-pdf-r-noticeno"].forEach(id => { const el = document.getElementById(id); const fr = el && el.closest(".field-row"); if(fr) fr.style.display = "none"; });
+    const rv = document.getElementById("b5-pdf-review");
+    rv.querySelectorAll(".save-note").forEach(p => { if(/별지 6/.test(p.textContent)) p.textContent = "📅 지시일자별로 따로 기록이 만들어져요 (별지 5·6 함께). 회색 항목은 소방 점검과 관계없어 보여서 빼 둔 것이에요. 넣으려면 체크하세요."; });
+    document.getElementById("b56SelAll").addEventListener("click", ()=>{ b56Records.forEach(r => b56Sel.add(r.id)); b56RenderRecs(); });
+    document.getElementById("b56SelNone").addEventListener("click", ()=>{ b56Sel.clear(); b56RenderRecs(); });
+    document.getElementById("b56PrintSel").addEventListener("click", b56PrintSelected);
+    document.getElementById("b56PdfSel").addEventListener("click", b56PdfSelected);
+    document.getElementById("b56DelSel").addEventListener("click", ()=>{
+      const recs = b56SelRecs(); if(!recs.length){ alert("삭제할 기록을 먼저 체크해주세요."); return; }
+      if(!confirm(`체크한 ${recs.length}건의 기록을 삭제할까요?\n(${recs.map(r => (r.date || "날짜 없음").replace(/-/g, ".")).join(", ")})\n\n삭제하면 되돌릴 수 없어요.`)) return;
+      const ids = new Set(recs.map(r => r.id));
+      b56Records = b56Records.filter(r => !ids.has(r.id)); ids.forEach(id => b56Sel.delete(id));
+      if(ids.has(b56CurId)) b56CurId = null;
+      b56Renumber(); b56Persist(); b56RenderRecs();
+      b56SelStatus(`🗑️ ${ids.size}건을 삭제했어요.`);
+    });
+    document.getElementById("b56SaveUpd").addEventListener("click", ()=>{
+      const r = b56Records.find(x => x.id === b56CurId); if(!r) return;
+      Object.assign(r, b56Snapshot(), { savedAt: new Date().toISOString() }); b56RenderRecs(); b56Persist().then(ok => { if(ok) alert("저장했어요."); });
+    });
+    document.getElementById("b56SaveNew").addEventListener("click", ()=>{
+      const r = Object.assign({ id: "b56_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), savedAt: new Date().toISOString() }, b56Snapshot());
+      b56Records.push(r); b56CurId = r.id; b56RenderRecs(); b56Persist().then(ok => { if(ok) alert("새 기록으로 저장했어요."); });
+    });
+    document.getElementById("b56New").addEventListener("click", ()=>{
+      if(!confirm("지금 화면을 비우고 새로 작성할까요? (저장된 기록은 지워지지 않아요)")) return;
+      b56CurId = null; b56Apply({ date: "", rows5: [], rows6: [], meta5: {}, meta6: { confirmer: B5_FIXED_INSPECTOR } }); b56RenderRecs();
+    });
+    document.getElementById("b56RecList").addEventListener("click", (e)=>{
+      const sel = e.target.closest("[data-rsel]");
+      if(sel){ e.stopPropagation(); if(sel.checked) b56Sel.add(sel.dataset.rsel); else b56Sel.delete(sel.dataset.rsel); b56RenderRecs(); return; }
+      const del = e.target.closest("[data-rdel]");
+      if(del){ e.stopPropagation(); const r = b56Records.find(x => x.id === del.dataset.rdel); if(r && confirm(`${(r.date || "").replace(/-/g, ".")} 기록을 삭제할까요?`)){ b56Records = b56Records.filter(x => x !== r); if(b56CurId === r.id) b56CurId = null; b56Persist(); b56RenderRecs(); } return; }
+      const it = e.target.closest("[data-rid]"); if(!it) return;
+      const r = b56Records.find(x => x.id === it.dataset.rid); if(!r) return;
+      b56CurId = r.id; b56Apply(r); b56RenderRecs();
+    });
+    // 검토 화면: "소방 점검에 넣기"를 바꾸면 흐리게/진하게
+    document.getElementById("b5-pdf-review-list").addEventListener("change", (e)=>{ if(e.target.dataset && e.target.dataset.f === "include"){ const row = e.target.closest("[data-i]"); if(row) row.classList.toggle("b56-off", !e.target.checked); } });
+    b56RenderSigs();
+    b56Load();
+  })();
+
+
+  /* ---- 별지 5·6: 원래 서식 모양 그대로, A4 한 쪽을 꽉 채운 인쇄용 쪽 ---- */
+  function b56Host(id, tbodyId){
+    const tb = document.getElementById(tbodyId); const src = tb && tb.closest(".ch1-paper"); if(!src) return null;
+    src.classList.add("b56-src");
+    let h = document.getElementById(id);
+    if(!h){ h = document.createElement("div"); h.id = id; h.className = "b56-pages"; src.parentNode.insertBefore(h, src.nextSibling); }
+    return h;
+  }
+  function b56Chunk(a, n){ const out = []; for(let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out.length ? out : [[]]; }
+  function b56DateKo(v){ const m = String(v || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : ""; }
+  function b56OfficerSig(name){ try{ return String(name || "").replace(/\s/g, "") === B5_FIXED_INSPECTOR ? (localStorage.getItem(B3A_SIGNATURE_DEFAULT_KEY) || "") : ""; }catch(e){ return ""; } }
+  // 이름 + 서명 (서명이 없으면 "(서명)" 자리)
+  function b56NameSig(name, sig){
+    name = String(name || "").trim(); if(!name) return "";
+    // 실제 서명처럼: "(서명)" 글씨는 남기고 그 위에 서명을 겹쳐 찍음
+    return `<span class="b56-sn">${esc3a(name)}<span class="b56-signed"><span class="ph">(서명)</span>${sig ? `<img src="${sig}" alt="서명" />` : ""}</span></span>`;
+  }
+  // 조치자 이름 → 그 사람의 협력사 (별지 5 줄에서 찾음)
+  function b56CoOf(name, rows5){ name = String(name || "").trim(); const r = (rows5 || b5Rows).find(x => String(x.doneBy || "").trim() === name && x.company); const c = r ? String(r.company).trim() : ""; return c && c !== name ? c : ""; }
+  function b56Items(t){ return String(t || "").split(/\n+/).map(x => x.trim()).filter(Boolean); }
+  function b56IssueHtml(r){
+    const t = [r.company, r.trade].map(v => String(v || "").trim()).filter(Boolean).join(" · ");
+    return `<div class="b56-iss">· ${t ? `<b>[${esc3a(t)}]</b>\n` : ""}${esc3a(String(r.issue || "").trim())}</div>`;
+  }
+  // 장소: "1층 근로자휴게실" → "1층 근로자 휴게실" (낱말 단위로 줄바꿈되게)
+  function b56Place(v){
+    return esc3a(String(v || "").trim().replace(/([가-힣])(휴게실|사무실|화장실|출입구|계단실|주차장|식당|탈의실|흡연장|자재창고|창고)/g, "$1 $2")).replace(/\s*\(/, "<br/>(");
+  }
+  function b56PageHtml(badge, title, meta, body, foot){
+    return `<div class="ch1-paper b56-page"><div class="byeolji-header"><div class="byeolji-badge">${badge}</div><div class="byeolji-title-box">${title}</div></div>${meta}<div class="b56-fill">${body}</div>${foot || ""}</div>`;
+  }
+  // 줄 높이 어림(mm): 지적사항 칸 글자 수로
+  function b56RowMm(r){
+    const cpl = 22, lines = b56Items((r.issue || "") + " " + ((r.company || "") + (r.trade || ""))).reduce((n, l) => n + Math.max(1, Math.ceil(l.length / cpl)), 0);
+    return Math.max(15, lines * 4.4 + 3);
+  }
+  function b56Pages5(){
+    const host = b56Host("b56Pages5", "b5TableBody"); if(!host) return;
+    let m5 = {}; try{ m5 = JSON.parse(localStorage.getItem(B5_META_KEY) || "{}"); }catch(e){}
+    host.innerHTML = b56Html5(b5Rows, m5);
+  }
+  function b56Html5(rows5, m5){
+    const rows = rows5.filter(r => r.place || r.issue || r.doneBy || r.noticeNo || r.tempFacility || r.evacRoute || r.fireSupervise);
+    const meta = `<table class="ch1-table b56-meta"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col></colgroup><tr><th>점검일</th><td class="r">${b56DateKo(m5.date)}</td><th>점검자</th><td class="r">소방안전관리자 ${b56NameSig(B5_FIXED_INSPECTOR, b56SigOf(B5_FIXED_INSPECTOR))}</td></tr></table>`;
+    const head = `<colgroup><col style="width:12%"><col style="width:19%"><col><col style="width:16%"><col style="width:15%"></colgroup>`
+      + `<thead><tr><th rowspan="3">장소<br>(구역)</th><th rowspan="3">점검종류</th><th rowspan="3">지적사항</th><th colspan="2">현장조치 결과</th></tr><tr><th>완료</th><th>불가</th></tr><tr><th>확인자</th><th>통보서 번호</th></tr></thead>`;
+    const kd = r => `<div class="b56-kd"><div><span>■ 임시소방시설</span><span>(${r.tempFacility ? " ○ " : "  "})</span></div><div><span>■ 피난로 등</span><span>(${r.evacRoute ? " ○ " : "  "})</span></div><div><span>■ 화기취급감독</span><span>(${r.fireSupervise ? " ○ " : "  "})</span></div></div>`;
+    const one = r => { const n = String(r.doneBy || "").trim();
+      return `<tr style="height:${b56RowMm(r)}mm"><td class="c pl">${b56Place(r.place)}</td><td>${kd(r)}</td><td>${b56IssueHtml(r)}</td><td class="done">${n ? (b56CoOf(n, rows5) ? `<div class="b56-co">${esc3a(b56CoOf(n, rows5))}</div>` : "") + b56NameSig(n, b56SigOf(n)) : ""}</td><td class="c">${esc3a(r.noticeNo || "")}</td></tr>`; };
+    const BODY = 216, BLANK = 15;   // 본문 높이(mm), 빈 줄 높이
+    const pages = []; let cur = [], used = 0;
+    rows.forEach(r => { const h = b56RowMm(r); if(cur.length && used + h > BODY){ pages.push([cur, used]); cur = []; used = 0; } cur.push(r); used += h; });
+    pages.push([cur, used]);
+    return pages.map(([pr, u]) => b56PageHtml("별지 5", "안전점검 결과 지적내역서", meta,
+      `<table class="ch1-table b56-t5">${head}<tbody>${pr.map(one).join("") + "<tr style=\"height:15mm\"><td></td><td></td><td></td><td></td><td></td></tr>".repeat(Math.max(0, Math.floor((BODY - u) / BLANK)))}</tbody></table>`)).join("");
+  }
+  function b56Pages6(){
+    const host = b56Host("b56Pages6", "b6TableBody"); if(!host) return;
+    let m6 = {}; try{ m6 = JSON.parse(localStorage.getItem(B6_META_KEY) || "{}"); }catch(e){}
+    host.innerHTML = b56Html6(b6Rows, m6, b5Rows);
+  }
+  function b56Html6(rows6, m6, rows5){
+    const rows = rows6.filter(r => r.place || r.kind || r.issue || r.result || r.photo || r.photoBefore);
+    const meta = `<table class="ch1-table b56-meta"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col></colgroup><tr><th>점검일</th><td class="r">${b56DateKo(m6.date)}</td><th>통보서 번호</th><td class="c">${esc3a(m6.noticeNo || "")}</td></tr></table>`;
+    const head = `<colgroup><col style="width:11%"><col style="width:15%"><col style="width:33%"><col></colgroup><thead><tr><th>장소<br>(구역)</th><th>점검종류</th><th>지적사항</th><th>조치 결과 사진</th></tr></thead>`;
+    const ph = u => u ? `<div class="b56-pbox"><img src="${u}" alt="" /></div>` : "";
+    const kinds = r => String(r.kind || "").split(/\s*,\s*/).filter(Boolean).map(k => `<div>■\u00A0${esc3a(k)}</div>`).join("");
+    const one = r => `<tr><td class="c pl">${b56Place(r.place)}</td><td><div class="b56-kd6">${kinds(r)}</div></td>`
+      + `<td class="pc iss">${ph(r.photoBefore)}${b56IssueHtml(r)}</td>`
+      + `<td class="pc res">${ph(r.photo)}${r.result ? `<div class="b56-txt">${esc3a(r.result)}</div>` : ""}</td></tr>`;
+    const subs = String(m6.submitter || "").split(/\s*,\s*/).filter(Boolean).map(n => { const c = b56CoOf(n, rows5); return (c ? esc3a(c) + " " : "") + b56NameSig(n, b56SigOf(n)); }).join("<br/>");
+    const foot = `<table class="ch1-table b56-foot"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col></colgroup><tr><th>제출자</th><td class="r">${subs}</td><th>확인자</th><td class="r">소방안전관리자 ${b56NameSig(B5_FIXED_INSPECTOR, b56SigOf(B5_FIXED_INSPECTOR))}</td></tr></table>`;
+    return b56Chunk(rows, 2).map(pr => b56PageHtml("별지 6", "안전점검 조치 결과 통보서", meta,
+      `<table class="ch1-table b56-t6">${head}<tbody>${pr.map(one).join("") + "<tr><td></td><td></td><td></td><td></td></tr>".repeat(2 - pr.length)}</tbody></table>`, foot)).join("");
+  }
+  function b56RecHtml(rec){
+    const r = JSON.parse(JSON.stringify(rec)); b56Migrate(r);
+    const r5 = r.rows5 || [], r6 = r.rows6 || [];
+    return b56Html5(r5, Object.assign({ date: r.date || "" }, r.meta5 || {})) + b56Html6(r6, Object.assign({ date: r.date || "" }, r.meta6 || {}), r5) + b56Html9(r.rows9);
+  }
+  // ---- 체크한 기록: 한 번에 인쇄 / 날짜별 PDF ----
+  const b56Sel = new Set();
+  function b56SelRecs(){ const k = r => b56Ymd(r.date) || "9999-99-99"; return b56Records.filter(r => b56Sel.has(r.id)).sort((a, b) => (k(a) === "9999-99-99") - (k(b) === "9999-99-99") || k(b).localeCompare(k(a)) || String(a.id || "").localeCompare(String(b.id || ""))); }   // 최근 날짜 먼저, 가장 옛날이 마지막 (빈 날짜는 맨 뒤)
+  function b56SelStatus(t){ const el = document.getElementById("b56SelStatus"); if(el) el.textContent = t || ""; }
+  async function b56PrintSelected(){
+    const recs = b56SelRecs(); if(!recs.length){ alert("인쇄할 기록을 먼저 체크해주세요."); return; }
+    const stage = document.getElementById("b3PrintStage"); if(!stage){ alert("인쇄 준비를 못 했어요."); return; }
+    try{
+      b56SelStatus(`⏳ ${recs.length}건을 인쇄용으로 정리하는 중이에요...`);
+      stage.innerHTML = recs.map(b56RecHtml).join("");
+      await b3WaitImages(stage); await b3Tick(80);
+      b56SelStatus("");
+      document.body.classList.add("b3-printing");
+      const cleanup = ()=>{ document.body.classList.remove("b3-printing"); stage.innerHTML = ""; window.removeEventListener("afterprint", cleanup); };
+      window.addEventListener("afterprint", cleanup);
+      window.print();
+    }catch(err){ console.error(err); b56SelStatus(""); document.body.classList.remove("b3-printing"); alert("인쇄 준비 중 문제가 생겼어요: " + (err && err.message || err)); }
+  }
+  async function b56PdfSelected(){
+    const recs = b56SelRecs(); if(!recs.length){ alert("PDF로 저장할 기록을 먼저 체크해주세요."); return; }
+    const stage = document.getElementById("b3PrintStage"); if(!stage){ alert("PDF 준비를 못 했어요."); return; }
+    const btns = ["b56PrintSel", "b56PdfSel"].map(id => document.getElementById(id)); btns.forEach(b => b && (b.disabled = true));
+    try{
+      b56SelStatus("⏳ PDF 만드는 도구를 불러오는 중이에요...");
+      await b3EnsurePdfLibs();
+      const files = [], used = new Map();
+      stage.classList.add("b3-offscreen");
+      for(let i = 0; i < recs.length; i++){
+        const rec = recs[i];
+        stage.innerHTML = b56RecHtml(rec);
+        await b3WaitImages(stage); await b3Tick(60);
+        const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
+        const nodes = [...stage.children];
+        for(let k = 0; k < nodes.length; k++){
+          b56SelStatus(`⏳ PDF 만드는 중... ${i + 1}/${recs.length}건 (${k + 1}/${nodes.length}쪽)`);
+          const cv = await window.html2canvas(nodes[k], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+          if(k > 0) pdf.addPage();
+          pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, Math.min(297, cv.height / cv.width * 210), undefined, "FAST");
+        }
+        const d = rec.date || "날짜없음", n = (used.get(d) || 0) + 1; used.set(d, n);
+        files.push({ name: `안전점검_별지5_6_${d}${n > 1 ? "_" + n : ""}.pdf`, blob: pdf.output("blob") });
+      }
+      stage.classList.remove("b3-offscreen"); stage.innerHTML = "";
+      if(files.length === 1) b3DownloadBlob(files[0].blob, files[0].name);
+      else{
+        b56SelStatus("⏳ 파일을 하나로 묶는 중이에요...");
+        const zip = new window.JSZip(); files.forEach(f => zip.file(f.name, f.blob));
+        b3DownloadBlob(await zip.generateAsync({ type: "blob" }), `안전점검_별지5_6_날짜별PDF_${files.length}건.zip`);
+      }
+      b56SelStatus(`✅ ${files.length}건을 PDF로 저장했어요.` + (files.length > 1 ? " (압축 파일 안에 날짜별 PDF가 들어 있어요)" : ""));
+    }catch(err){ console.error(err); b56SelStatus(""); alert("PDF 저장 중 문제가 생겼어요: " + (err && err.message || err)); }
+    finally{ stage.classList.remove("b3-offscreen"); stage.innerHTML = ""; btns.forEach(b => b && (b.disabled = false)); }
+  }
+  /* ---- 입력 칸: "기록 · 불러오기" / "직접 작성" 두 탭으로 (교육·훈련 화면과 같은 방식) ---- */
+  (function b56Tabs(){
+    const panel = document.getElementById("b56Panel"); if(!panel || document.getElementById("b56Tabs")) return;
+    const rec = document.getElementById("b56RecFieldset"), pdf = document.getElementById("b5PdfFieldset"), sig = document.getElementById("b56SigFieldset");
+    if(!rec || !pdf || !sig) return;
+    const head = document.createElement("div");
+    head.innerHTML = '<div class="b56-tabs" id="b56Tabs"><button type="button" class="b56-tab on" data-pane="b56Pane1">기록 · 불러오기</button><button type="button" class="b56-tab" data-pane="b56Pane2">직접 작성</button></div>';
+    const p1 = document.createElement("div"); p1.className = "b56-pane on"; p1.id = "b56Pane1";
+    const p2 = document.createElement("div"); p2.className = "b56-pane"; p2.id = "b56Pane2";
+    // 지금 칸들: 맨 위 별지 5 제목·설명 → 직접 작성 탭 맨 위로
+    const rest = [...panel.children].filter(e => e !== rec && e !== pdf && e !== sig);
+    [pdf, rec, sig].forEach(e => p1.appendChild(e));   // 맨 먼저 하는 일(PDF 넣기)이 맨 위로
+    rest.forEach(e => p2.appendChild(e));
+    const note = document.createElement("p"); note.className = "save-note"; note.style.margin = "6px 0 0";
+    note.textContent = '기록을 누르면 "직접 작성" 탭에서 내용을 고칠 수 있어요. 고친 뒤 여기서 "💾 수정 저장"을 누르세요.';
+    rec.appendChild(note);
+    while(head.firstChild) panel.appendChild(head.firstChild);
+    panel.appendChild(p1); panel.appendChild(p2);
+    // 직접 작성 탭 아래에도 저장 버튼 (위로 안 올라가도 되게)
+    const sv = document.createElement("div"); sv.className = "b56-btns"; sv.style.marginTop = "14px";
+    sv.id = "b56SaveBar";
+    sv.innerHTML = '<button type="button" class="reset-btn" id="b56SaveUpd2">💾 수정 저장</button><button type="button" class="reset-btn" id="b56SaveNew2">➕ 새 기록으로 저장</button>';
+    p2.appendChild(sv);
+    sv.querySelector("#b56SaveUpd2").addEventListener("click", ()=>{ if(!b56CurId){ alert('열려 있는 기록이 없어요. "➕ 새 기록으로 저장"을 누르세요.'); return; } document.getElementById("b56SaveUpd").click(); });
+    sv.querySelector("#b56SaveNew2").addEventListener("click", ()=> document.getElementById("b56SaveNew").click());
+    window.b56ShowPane = function(id){
+      document.querySelectorAll(".b56-tab").forEach(t => t.classList.toggle("on", t.dataset.pane === id));
+      document.querySelectorAll(".b56-pane").forEach(x => x.classList.toggle("on", x.id === id));
+    };
+    document.querySelectorAll(".b56-tab").forEach(t => t.addEventListener("click", ()=> window.b56ShowPane(t.dataset.pane)));
+    // 상단 바 (화기작업 화면과 같은 모양): 새로 작성 · 인쇄 · PDF · 수정 저장 · 새 기록 저장
+    const view = document.getElementById("b56CombinedView");
+    if(view && !document.getElementById("b56Top")){
+      const I = d => `<svg class="b56-i" viewBox="0 0 24 24">${d}</svg>`;
+      const top = document.createElement("header"); top.id = "b56Top";
+      top.innerHTML = `<div class="b56-logo"><svg class="b56-lg" viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8.5 13l2.2 2.2L15.5 10.5"/></svg></div><div class="b56-brand"><b>안전점검 지적내역서 · 조치결과통보서</b><span>별지 5 지적내역서 · 별지 6 조치 결과 통보서 작성</span></div><div class="sp"></div>`
+        + `<button class="tb" id="b56TopNew" type="button">${I('<path d="M12 5v14M5 12h14"/>')} 새로 작성</button>`
+        + `<button class="tb" id="b56TopPrint" type="button">${I('<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>')} 인쇄</button>`
+        + `<button class="tb" id="b56TopPdf" type="button">${I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>')} PDF</button>`
+        + `<button class="tb" id="b56TopUpd" type="button" style="display:none">${I('<path d="M4 20h4l11-11-4-4L4 16z"/>')} 수정 저장</button>`
+        + `<button class="tb pri" id="b56TopSave" type="button">${I('<path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>')} 새 기록 저장</button>`;
+      view.insertBefore(top, view.firstChild);
+      { const mainEl = document.getElementById("b56Main"); if(mainEl && !mainEl.querySelector(".woomi-pvhead")){ const h = document.createElement("div"); h.className = "woomi-pvhead"; h.innerHTML = '<span><b>미리보기</b> · A4 양식 그대로</span><span>별지 5 → 별지 6</span>'; mainEl.insertBefore(h, mainEl.firstChild); } }   // (WOOMI) 화기작업 화면과 같은 미리보기 머리줄
+      document.getElementById("b56TopNew").addEventListener("click", ()=> document.getElementById("b56New").click());
+      document.getElementById("b56TopPrint").addEventListener("click", ()=> window.print());
+      document.getElementById("b56TopUpd").addEventListener("click", ()=> document.getElementById("b56SaveUpd").click());
+      document.getElementById("b56TopSave").addEventListener("click", ()=> document.getElementById("b56SaveNew").click());
+      document.getElementById("b56TopPdf").addEventListener("click", async (e)=>{
+        const btn = e.currentTarget, pages = [...document.querySelectorAll("#b56Main .b56-page")]; if(!pages.length) return;
+        const old = btn.innerHTML; btn.disabled = true; btn.textContent = "⏳ PDF 만드는 중...";
+        try{
+          await b3EnsurePdfLibs();
+          const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
+          for(let k = 0; k < pages.length; k++){
+            btn.textContent = `⏳ PDF ${k + 1}/${pages.length}쪽`;
+            const cv = await window.html2canvas(pages[k], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+            if(k > 0) pdf.addPage();
+            pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, Math.min(297, cv.height / cv.width * 210), undefined, "FAST");
+          }
+          const d = b56Meta(B5_META_KEY).date || "날짜없음";
+          b3DownloadBlob(pdf.output("blob"), `안전점검_별지5·6_${d}.pdf`);
+        }catch(err){ console.error(err); alert("PDF 저장 중 문제가 생겼어요: " + (err && err.message || err)); }
+        finally{ btn.disabled = false; btn.innerHTML = old; }
+      });
+      b56RenderRecs();
+    }
+    // 별지 6 확인자 = 소방안전관리자(점검자와 같은 사람)로 고정
+    const cf = document.getElementById("b6-confirmer"); if(cf){ cf.value = B5_FIXED_INSPECTOR; }
+    ["b6-submitter", "b6-confirmer"].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener("change", ()=>{ try{ b56RenderSigs(); }catch(e){} }); });
+  })();
+
+  /* ---- 교육·훈련 화면 상단 바 (화기작업·안전점검 화면과 같은 모양) ---- */
+  (function b3TopBar(){
+    const view = document.getElementById("b3CombinedView"), panel = document.getElementById("b3cPanel");
+    if(!view || !panel || document.getElementById("b3Top")) return;
+    // 입력칸 맨 위 제목(별지 3-1 …)은 상단 바로 옮겼으니 숨김
+    const tabs = document.getElementById("b3aTabs");
+    if(tabs){ let e = tabs.previousElementSibling; while(e){ if(e.matches(".step-label, .step-title, .step-desc")) e.classList.add("b3-head-hidden"); e = e.previousElementSibling; } }
+    const I = d => `<svg class="b56-i" viewBox="0 0 24 24">${d}</svg>`;
+    const top = document.createElement("header"); top.id = "b3Top";
+    top.innerHTML = `<div class="b56-logo"><svg class="b56-lg" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="b56-brand"><b>소방안전 교육 및 훈련 서류</b><span>별지 3-1 결과 보고서 · 별지 3-2 이수자 명단 작성</span></div><div class="sp"></div>`
+      + `<button class="tb" id="b3TopNew" type="button">${I('<path d="M12 5v14M5 12h14"/>')} 새로 작성</button>`
+      + `<button class="tb" id="b3TopPrint" type="button">${I('<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>')} 인쇄</button>`
+      + `<button class="tb" id="b3TopPdf" type="button">${I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>')} PDF</button>`
+      + `<button class="tb pri" id="b3TopSave" type="button">${I('<path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>')} 새 기록 저장</button>`;
+    view.insertBefore(top, view.firstChild);
+    { const mainEl = document.getElementById("b3cMain"); if(mainEl && !mainEl.querySelector(".woomi-pvhead")){ const h = document.createElement("div"); h.className = "woomi-pvhead"; h.innerHTML = '<span><b>미리보기</b> · A4 양식 그대로</span><span>별지 3-1 → 별지 3-2</span>'; mainEl.insertBefore(h, mainEl.firstChild); } }   // (WOOMI) 화기작업 화면과 같은 미리보기 머리줄
+    const click = id => { const b = document.getElementById(id); if(b) b.click(); };
+    document.getElementById("b3TopNew").addEventListener("click", ()=> click("b3aNewLogBtn"));
+    document.getElementById("b3TopPrint").addEventListener("click", ()=> click("b3aPrintBtn"));
+    document.getElementById("b3TopSave").addEventListener("click", ()=> click("b3aSaveLogBtn"));
+    document.getElementById("b3TopPdf").addEventListener("click", async (e)=>{
+      const btn = e.currentTarget, main = document.getElementById("b3cMain");
+      const all = [...main.querySelectorAll(".ch1-paper, .b3b-page")].filter(el => el.offsetHeight > 0 && getComputedStyle(el).display !== "none");
+      const pages = all.filter(el => !all.some(o => o !== el && o.contains(el)));
+      if(!pages.length) return;
+      const old = btn.innerHTML; btn.disabled = true; btn.textContent = "⏳ PDF 만드는 중...";
+      try{
+        await b3EnsurePdfLibs();
+        const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
+        for(let k = 0; k < pages.length; k++){
+          btn.textContent = `⏳ PDF ${k + 1}/${pages.length}쪽`;
+          const cv = await window.html2canvas(pages[k], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+          if(k > 0) pdf.addPage();
+          pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, Math.min(297, cv.height / cv.width * 210), undefined, "FAST");
+        }
+        const d = (document.getElementById("b3a-date") || {}).value || "날짜없음";
+        b3DownloadBlob(pdf.output("blob"), `소방안전교육훈련_별지3_${d}.pdf`);
+      }catch(err){ console.error(err); alert("PDF 저장 중 문제가 생겼어요: " + (err && err.message || err)); }
+      finally{ btn.disabled = false; btn.innerHTML = old; }
+    });
+  })();
+
+  /* ---- 별지 3-1 소방안전관리자 서명: 화면 캡처 붙여넣기(Ctrl+V) ---- */
+  (function b3aSigPaste(){
+    const btn = document.getElementById("b3a-sig-paste-btn"), hint = document.getElementById("b3a-sig-paste-hint");
+    if(!btn || !hint) return;
+    let armed = false;
+    const arm = (on)=>{ armed = on; hint.style.display = on ? "" : "none"; btn.style.outline = on ? "2px solid #2451c9" : ""; };
+    btn.addEventListener("click", ()=> arm(true));
+    hint.querySelector("button").addEventListener("click", ()=> arm(false));
+    window.addEventListener("paste", (e)=>{
+      if(!armed) return;
+      const view = document.getElementById("b3CombinedView"); if(!view || view.classList.contains("view-hidden")) return;
+      const it = [...((e.clipboardData && e.clipboardData.items) || [])].find(x => x.kind === "file" && /^image\//.test(x.type));
+      if(!it){ alert("복사된 사진이 없어요. 화면 캡처(Print Screen, 또는 Windows+Shift+S)로 서명 부분을 복사한 뒤 다시 Ctrl+V 해주세요."); return; }
+      e.preventDefault(); e.stopImmediatePropagation();
+      const im = new Image();
+      im.onload = ()=>{
+        const c = document.createElement("canvas"); const k = Math.min(1, 900 / im.width); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(im.src);
+        const ink = b3aTrInk(c, true);
+        if(!ink){ alert("서명을 찾지 못했어요. 흰 바탕에 서명만 보이게 캡처해서 다시 넣어주세요."); return; }
+        b3aSignature = ink.url;
+        try{ localStorage.setItem(B3A_SIGNATURE_DEFAULT_KEY, ink.url); }catch(err){}
+        renderB3a(); arm(false);
+      };
+      im.onerror = ()=> alert("사진을 읽지 못했어요.");
+      im.src = URL.createObjectURL(it.getAsFile());
+    }, true);
+  })();
+
+  /* ================= 별지 9: 소방시설 오동작 관리대장 (안전점검 기록의 마지막 장) ================= */
+  const B9_BLANK = ()=> ({ kind:"", date:"", content:"", result:"", confirmer:"" });
+  function b9Clean(rows){ return (rows || []).filter(r => r && (String(r.kind || "").trim() || String(r.date || "").trim() || String(r.content || "").trim() || String(r.result || "").trim())).map(r => Object.assign({}, r)); }
+  // 오동작 찾기: 시설 + 오동작 낱말이 함께 있을 때만. 소화기·방화포·간이피난유도선은 오동작이 아님(훼손·분실은 점검 지적)
+  const B9_SYS = [
+    ["비상경보장치", /비상\s*경보|발신기|경종|비상\s*벨/],
+    ["가스누설경보기", /가스\s*(누설|감지|경보)/],
+    ["비상조명등", /비상\s*조명|비상등|조명등/],
+    ["유도등", /(?<!간이피난)유도등/],
+    ["자동화재탐지설비", /자동\s*화재\s*탐지|자탐|감지기|수신기|비화재보/],
+    ["스프링클러설비", /스프링\s*클러|SP\s*헤드|헤드\s*(파손|방수|누수)/],
+    ["옥내소화전설비", /옥내\s*소화전|소화전/],
+  ];
+  const B9_BAD = /오작동|오동작|오경보|비화재보|작동\s*(불가|불량|안\s*됨|하지\s*않)|미작동|미점등|점등\s*(불량|안)|경보\s*불량|배터리|고장|불량|방수|누수|파손/;
+  function b9Detect(r){
+    const t = [r.trade, r.issue, r.result].map(v => String(v || "")).join(" ");
+    if(!B9_BAD.test(t)) return null;
+    const hit = B9_SYS.find(([, re]) => re.test(t));
+    return hit ? hit[0] : null;
+  }
+  function b9FromImport(r){
+    const iss = String(r.issue || "").split(/\n?▶\s*조치요청:/)[0].trim().replace(/\s+/g, " ");
+    const lines = String(r.result || "").split("\n");
+    const act = lines.slice(1).join(" ").trim().replace(/\s+/g, " ");
+    const dd = r._doneDate ? String(r._doneDate).replace(/-/g, ".") : "";
+    const done = /^조치\s*완료/.test(lines[0] || "");
+    const result = done ? ((act || "조치 완료") + (dd ? ` (${dd})` : "")) : (lines[0] || "미조치");
+    return { kind: r._b9kind || b9Detect(r) || "", date: r._date || "", content: [String(r.place || "").trim(), iss].filter(Boolean).join(" : "),
+      result, confirmer: B5_FIXED_INSPECTOR, docNo: r.docNo || "" };
+  }
+  // 인쇄용 쪽: 원본 별지 9 서식 그대로 (가운데 "소방시설 오동작 관리대장" 띠 + 다섯 칸), 쪽 번호 없음
+  function b9RowMm(r){
+    const ln = (t, cpl) => String(t || "").split(/\n/).reduce((n, l) => n + Math.max(1, Math.ceil(l.length / cpl)), 0);
+    return Math.max(9.5, Math.max(ln(r.kind, 8), ln(r.content, 30), ln(r.result, 8), 1) * 4.3 + 2.4);
+  }
+  function b56Html9(rows9){
+    const rows = b9Clean(rows9);
+    if(!rows.length) return "";
+    const BODY = 222, BLANK = 9.5;
+    const head = `<colgroup><col style="width:16%"><col style="width:12%"><col><col style="width:14%"><col style="width:12%"></colgroup>`
+      + `<thead><tr><th colspan="5" class="b9-band">소방시설 오동작 관리대장</th></tr><tr><th>소방시설 구분</th><th>일 자</th><th>오동작내용</th><th>조치결과</th><th>확인자</th></tr></thead>`;
+    const one = r => { const who = String(r.confirmer || B5_FIXED_INSPECTOR || "").trim();
+      return `<tr style="height:${b9RowMm(r)}mm"><td class="c">${esc3a(r.kind || "")}</td><td class="c">${esc3a(String(r.date || "").replace(/-/g, "."))}</td><td class="l">${esc3a(r.content || "")}</td><td class="c">${esc3a(r.result || "")}</td><td class="c">${who ? b56NameSig(who, b56SigOf(who)) : ""}</td></tr>`; };
+    const pages = []; let cur = [], used = 0;
+    rows.forEach(r => { const h = b9RowMm(r); if(cur.length && used + h > BODY){ pages.push([cur, used]); cur = []; used = 0; } cur.push(r); used += h; });
+    pages.push([cur, used]);
+    const blank = `<tr style="height:${BLANK}mm"><td></td><td></td><td></td><td></td><td></td></tr>`;
+    return pages.map(([pr, u]) => b56PageHtml("별지 9", "소방시설 오동작 관리대장", "",
+      `<table class="ch1-table b56-t9">${head}<tbody>${pr.map(one).join("") + blank.repeat(Math.max(0, Math.floor((BODY - u) / BLANK)))}</tbody></table>`)).join("");
+  }
+  function b56Pages9(){
+    const main = document.getElementById("b56Main"); if(!main) return;
+    let h = document.getElementById("b56Pages9");
+    if(!h){ h = document.createElement("div"); h.id = "b56Pages9"; h.className = "b56-pages"; }
+    const after = document.getElementById("b56Pages6");
+    if(after && after.nextSibling !== h) after.parentNode.insertBefore(h, after.nextSibling); else if(!h.parentNode) main.appendChild(h);
+    h.innerHTML = b56Html9(b9Rows);
+  }
+  (function setupB9(){
+    const p2 = document.getElementById("b56Pane2"), box = document.getElementById("b9RowsContainer");
+    if(!p2 || !box) return;
+    const fs = document.createElement("fieldset"); fs.id = "b9Fieldset";
+    fs.innerHTML = '<legend>🚨 별지 9 · 소방시설 오동작 관리대장</legend><p class="save-note" style="margin-top:0">PDF를 불러오면 오동작(비상경보장치 오경보·경보 불량, 가스누설경보기 오작동, 비상조명등 미점등, 자동화재탐지설비 비화재보, 스프링클러 헤드 파손 방수 등)이 자동으로 들어가요. 소화기·방화포·간이피난유도선은 넣지 않아요. 줄이 하나라도 있으면 이 날짜 기록의 마지막 장에 붙어요.</p>';
+    fs.appendChild(box);
+    ["b9AddBtn", "b9ResetBtn"].forEach(id => { const b = document.getElementById(id); if(b) fs.appendChild(b); });
+    const bar = document.getElementById("b56SaveBar");
+    if(bar) p2.insertBefore(fs, bar); else p2.appendChild(fs);
+    if(!b9Clean(b9Rows).length){ b9Rows = [B9_BLANK()]; }
+    b56Pages9();
+  })();
+
+  // (WOOMI) 보안 설정에서 소방안전관리자 이름을 바꾸면 바로 반영 (저장된 기록은 그대로)
+  window.__wApplyManager = function(nw, old){
+    nw = String(nw || "").trim(); old = String(old || "").trim(); if(!nw) return;
+    if(!b56CustomInspector()) B5_FIXED_INSPECTOR = nw;
+    const same = v => { v = String(v || "").trim(); return !v || v === old; };
+    try{   // 교육·훈련 실시자 (새로 작성 중일 때만)
+      const el = document.getElementById("b3a-officer-name");
+      if(el && !b3aEditingId && same(el.value)){ el.value = nw; el.dispatchEvent(new Event("input", { bubbles:true })); }
+    }catch(e){ console.error(e); }
+    try{   // 안전점검 (별지 5 점검자 · 별지 6 확인자 · 별지 9 확인자)
+      if(b56CustomInspector()) throw 0;   // 점검자를 직접 바꿔 둔 경우는 그대로
+      const pi = document.getElementById("b5-pdf-r-inspector"); if(pi) pi.value = nw;
+      const pc = document.getElementById("b5-pdf-r-confirmer"); if(pc && same(pc.value)) pc.value = nw;
+      const cf = document.getElementById("b6-confirmer"); if(cf && same(cf.value)){ cf.value = nw; cf.dispatchEvent(new Event("input", { bubbles:true })); }
+      loadB5Meta(); saveB5Meta();
+      if(!b56CurId){ b9Rows.forEach(r => { if(same(r.confirmer) && (r.kind || r.content || r.date || r.result)) r.confirmer = nw; }); saveB9Rows(); }
+      renderB5Form(); renderB6Form(); renderB9Form(); b56RenderSigs();
+    }catch(e){ if(e !== 0) console.error(e); }
+    try{   // 화기작업
+      const f = document.getElementById("hotworkFrame"), w = f && f.contentWindow;
+      if(w && typeof w.__wApplyManager === "function") w.__wApplyManager(nw, old);
+    }catch(e){ console.error(e); }
+  };
+
+  // (WOOMI) 안전점검 점검자·확인자: 직접 바꾼 이름이 있으면 그 이름 (없으면 로그인한 관리자)
+  const B56_INSP_KEY = "fireplan_b56_inspector_v1";
+  function b56LoginName(){ try{ return (WoomiSec.getProfile().manager || "").trim(); }catch(e){ return ""; } }
+  function b56CustomInspector(){ try{ return (localStorage.getItem(B56_INSP_KEY) || "").trim(); }catch(e){ return ""; } }
+  function b56SyncInspector(skip){
+    ["b5-inspector", "b6-confirmer", "b5-pdf-r-inspector"].forEach(id => { const el = document.getElementById(id); if(el && el !== skip) el.value = B5_FIXED_INSPECTOR; });
+  }
+  function b56SetInspector(v, from){
+    v = String(v || "").trim(); const old = B5_FIXED_INSPECTOR, login = b56LoginName();
+    try{ if(v && v !== login) localStorage.setItem(B56_INSP_KEY, v); else localStorage.removeItem(B56_INSP_KEY); }catch(e){}
+    B5_FIXED_INSPECTOR = v || login;
+    b56SyncInspector(from);
+    try{ const pc = document.getElementById("b5-pdf-r-confirmer"); if(pc && (!pc.value.trim() || pc.value.trim() === old)) pc.value = B5_FIXED_INSPECTOR; }catch(e){}
+    try{ if(!b56CurId){ b9Rows.forEach(r => { const c = String(r.confirmer || "").trim(); if((!c || c === old) && (r.kind || r.content || r.date || r.result)) r.confirmer = B5_FIXED_INSPECTOR; }); saveB9Rows(); } }catch(e){}
+    try{ saveB5Meta(); }catch(e){}
+    try{ saveB6Meta(); }catch(e){}
+    try{ renderB9Form(); }catch(e){}
+    try{ b56RenderSigs(); }catch(e){}
+  }
+  (function setupB56Inspector(){
+    [["b5-inspector", "점검자 이름을 바꾸면 계속 그 이름으로 들어가요 (비우면 로그인한 관리자)"], ["b6-confirmer", "확인자 = 별지 5 점검자와 같은 사람이에요. 바꾸면 계속 그 이름으로 들어가요 (비우면 로그인한 관리자)"]].forEach(([id, tip]) => {
+      const el = document.getElementById(id); if(!el) return;
+      el.readOnly = false; el.removeAttribute("readonly"); el.title = tip; el.placeholder = b56LoginName() || "성명";
+      el.addEventListener("input", ()=> b56SetInspector(el.value, el));
+      el.addEventListener("change", ()=>{ if(!el.value.trim()){ b56SetInspector("", null); } });
+    });
+    const lb = document.querySelector('label[for="b5-pdf-r-inspector"]'); if(lb) lb.textContent = "점검자";
+    b56SyncInspector(null);
+  })();
   load();
   wireHomeCoverInputs();
   render();

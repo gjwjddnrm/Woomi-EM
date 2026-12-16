@@ -36,29 +36,6 @@ B = rep(B, "let chain = Promise.resolve();\n",
         "const idbGet = async (k)=> WoomiSec.decVal(await idbGetRaw(k));   // 기록은 암호화해서 보관\n"
         "const idbSet = (k, v)=> WoomiSec.trackIdb((async ()=> idbSetRaw(k, await WoomiSec.encVal(v)))());\n"
         "let chain = Promise.resolve();\n")
-# 화기작업 허가서 칸 비율
-import importlib.util as _u4
-_sp4 = _u4.spec_from_file_location("patch_hotwork_layout", HERE / "patch_hotwork_layout.py"); _m4 = _u4.module_from_spec(_sp4); _sp4.loader.exec_module(_m4)
-for _o, _n in _m4.PAIRS: B = rep(B, _o, _n)
-# 화기작업: 입력 탭 저장 버튼, 허가번호 이어서 매기기
-import importlib.util as _u5
-_sp5 = _u5.spec_from_file_location("patch_hotwork_save", HERE / "patch_hotwork_save.py"); _m5 = _u5.module_from_spec(_sp5); _sp5.loader.exec_module(_m5)
-for _o, _n in _m5.PAIRS: B = rep(B, _o, _n)
-# 화기작업 서명 진하게 보정
-import importlib.util as _u2
-_sp2 = _u2.spec_from_file_location("patch_hotwork_sig", HERE / "patch_hotwork_sig.py"); _m2 = _u2.module_from_spec(_sp2); _sp2.loader.exec_module(_m2)
-for _o, _n in _m2.PAIRS: B = rep(B, _o, _n)
-# 화기작업 소방안전관리자 서명: Ctrl+V 붙여넣기
-_sp9 = _u2.spec_from_file_location("patch_hotwork_mgrpaste", HERE / "patch_hotwork_mgrpaste.py"); _m9 = _u2.module_from_spec(_sp9); _sp9.loader.exec_module(_m9)
-for _o, _n in _m9.PAIRS: B = rep(B, _o, _n)
-# 화기작업: 허가서 PDF의 작업자 명단·화기작업자 읽기
-_spW = _u2.spec_from_file_location("patch_hotwork_workers", HERE / "patch_hotwork_workers.py"); _mW = _u2.module_from_spec(_spW); _spW.loader.exec_module(_mW)
-for _o, _n in _mW.PAIRS: B = rep(B, _o, _n)
-# 소방안전관리자 이름 바꾸면 바로 반영 (화기작업 쪽)
-_spM = _u2.spec_from_file_location("patch_mgrname", HERE / "patch_mgrname.py"); _mM = _u2.module_from_spec(_spM); _spM.loader.exec_module(_mM)
-for _o, _n in _mM.PAIRS_B: B = rep(B, _o, _n)
-_spAl = _u2.spec_from_file_location("patch_align", HERE / "patch_align.py"); _mAl = _u2.module_from_spec(_spAl); _spAl.loader.exec_module(_mAl)
-for _o, _n in _mAl.PAIRS_B: B = rep(B, _o, _n)
 # 보안: 그림 주소 src="${…}" 는 모두 검사·이스케이프 (조작된 백업으로 속성 탈출 → 화면 위조 차단)
 import re as _re
 def _wsrc(t, need):
@@ -106,12 +83,12 @@ s = rep(s, '<div class="gs-footer">소방안전 교육 및 훈련 서류</div>\n
         '  </div>\n')
 
 # 앱 스크립트는 잠금 해제 후에 실행
-app_marker = "<script>\n(function mergeB3(){"
+app_marker = "<script>\n(function mergeB56(){"
 s = rep(s, app_marker,
         '<!-- ============ 화기작업 신청서·허가서 (별지 7·8) ============ -->\n'
         '<div id="hotworkView" class="view-hidden"><iframe id="hotworkFrame" title="화기작업 신청서·허가서"></iframe></div>\n'
         f'<script type="application/octet-stream" id="woomiHotworkSrc">{B_b64}</script>\n'
-        '<script type="text/x-woomi-app">\n(function mergeB3(){')
+        '<script type="text/x-woomi-app">\n(function mergeB56(){')
 s = rep(s, "</script>\n<script>\n  /* ================= 화기작업 허가 캘린더",
         "</script>\n<script type=\"text/x-woomi-app\">\n  /* ================= 화기작업 허가 캘린더")
 
@@ -133,49 +110,10 @@ s = rep(s, """document.querySelectorAll("#globalSidebar .gs-navlink").forEach(el
 s = rep(s, "  async function b3IdbGet(key){\n", "  async function b3IdbGet(key){ return WoomiSec.decVal(await b3IdbGetRaw(key)); }\n  function b3IdbSet(key, val){ return WoomiSec.trackIdb((async ()=> b3IdbSetRaw(key, await WoomiSec.encVal(val)))()); }\n  async function b3IdbGetRaw(key){\n")
 s = rep(s, "  async function b3IdbSet(key, val){\n    const db", "  async function b3IdbSetRaw(key, val){\n    const db")
 
-# 별지 3-1: 사진 많은 쪽을 어두운 쪽으로 잘못 판단해 사진이 반전되던 문제
-import importlib.util as _u3
-_sp3 = _u3.spec_from_file_location("patch_b3a_darkpage", HERE / "patch_b3a_darkpage.py"); _m3 = _u3.module_from_spec(_sp3); _sp3.loader.exec_module(_m3)
-for _o, _n in _m3.PAIRS: s = rep(s, _o, _n)
-# 교육일지 PDF 읽기 보완(제목 띠 사진 제외, 공종명 칸 깨진 업체 정리)
-_spE = _u3.spec_from_file_location("patch_b3a_edu", HERE / "patch_b3a_edu.py"); _mE = _u3.module_from_spec(_spE); _spE.loader.exec_module(_mE)
-for _o, _n in _mE.PAIRS: s = rep(s, _o, _n)
-
-# 별지 3-1: 비상대비훈련 보고서(스캔본) 불러오기 + 별지 3-2 손글씨 소속·성명 그림
-import importlib.util as _u6
-_sp6 = _u6.spec_from_file_location("patch_b3a_training", HERE / "patch_b3a_training.py"); _m6 = _u6.module_from_spec(_sp6); _sp6.loader.exec_module(_m6)
-for _o, _n in _m6.PAIRS: s = rep(s, _o, _n)
-
-# 안전점검 지적내역서(별지 5)·조치 결과 통보서(별지 6)
-import importlib.util as _u7
-_sp7 = _u7.spec_from_file_location("patch_b56", HERE / "patch_b56.py"); _m7 = _u7.module_from_spec(_sp7); _sp7.loader.exec_module(_m7)
-for _o, _n in _m7.PAIRS: s = rep(s, _o, _n)
-# 교육·훈련 화면 상단 바
-_sp8 = _u7.spec_from_file_location("patch_b3_top", HERE / "patch_b3_top.py"); _m8 = _u7.module_from_spec(_sp8); _sp8.loader.exec_module(_m8)
-for _o, _n in _m8.PAIRS: s = rep(s, _o, _n)
-# 소방안전관리자 = 로그인한 관리자
-_spL = _u7.spec_from_file_location("patch_login_officer", HERE / "patch_login_officer.py"); _mL = _u7.module_from_spec(_spL); _spL.loader.exec_module(_mL)
-for _o, _n in _mL.PAIRS: s = rep(s, _o, _n)
-# 보안 점검 대응(앱 쪽): XSS 이스케이프, 기록 유실 방지
-_spS = _u7.spec_from_file_location("patch_sec_app", HERE / "patch_sec_app.py"); _mS = _u7.module_from_spec(_spS); _spS.loader.exec_module(_mS)
-for _o, _n in _mS.PAIRS: s = rep(s, _o, _n)
-
-# 별지 3-1: 하루치 PDF도 적용 즉시 기록 저장
-import importlib.util as _u
-_sp = _u.spec_from_file_location("patch_b3a_ocr", HERE / "patch_b3a_ocr.py"); _m = _u.module_from_spec(_sp); _sp.loader.exec_module(_m)
-for _o, _n in _m.PAIRS: s = rep(s, _o, _n)
-
-# 보안 2차(레드팀) 대응: 저장이 끝난 뒤에만 "저장했어요", 큰 사진 줄이기 등
-_spS2 = _u.spec_from_file_location("patch_sec_app2", HERE / "patch_sec_app2.py"); _mS2 = _u.module_from_spec(_spS2); _spS2.loader.exec_module(_mS2)
-for _o, _n in _mS2.PAIRS: s = rep(s, _o, _n)
-# 안전점검: 별지 9 소방시설 오동작 관리대장 (날짜별 기록의 마지막 장)
-_spB9 = _u.spec_from_file_location("patch_b9", HERE / "patch_b9.py"); _mB9 = _u.module_from_spec(_spB9); _spB9.loader.exec_module(_mB9)
-for _o, _n in _mB9.PAIRS: s = rep(s, _o, _n)
-for _o, _n in _mM.PAIRS_A: s = rep(s, _o, _n)
-for _o, _n in _mAl.PAIRS_A: s = rep(s, _o, _n)
-# 안전점검 점검자·확인자 직접 바꾸기 (한 번 바꾸면 계속)
-_spIn = _u2.spec_from_file_location("patch_inspector", HERE / "patch_inspector.py"); _mIn = _u2.module_from_spec(_spIn); _spIn.loader.exec_module(_mIn)
-for _o, _n in _mIn.PAIRS_A: s = rep(s, _o, _n)
+# 통합 글루: 안전점검(별지 5·6) 라우팅·푸터 (조립에서 넣는 화기작업 글루에 이어 붙음)
+s = rep(s, '    if(hash !== "form/byeolji-3-1" && hash !== "hotwork"){', '    if(hash === "form/byeolji-6") hash = "form/byeolji-5";\n    if(hash !== "form/byeolji-3-1" && hash !== "hotwork" && hash !== "form/byeolji-5"){')
+s = rep(s, '소방안전 교육·훈련 · 화기작업 서류', '소방안전 교육·훈련 · 화기작업 · 안전점검 서류')
+# 보안: 그림 주소 이스케이프 (교육훈련·안전점검 쪽)
 s = _wsrc(s, 30)
 # CSP 에서 'unsafe-inline' 을 빼기 위해: 인라인 onclick 을 data-속성으로 바꾸고 공통 처리기(보안 코어)에서 처리
 s, _n1 = _re.subn(r'onclick="location\.hash=\'(#[^\'"]*)\'"', r'data-wroute="\1"', s)

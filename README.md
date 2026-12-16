@@ -21,8 +21,10 @@
 - **이 저장소에 현장 자료, 백업 파일(.woomi), 출력한 PDF를 절대 올리지 마세요.**
 
 ## 수정 방법
-1. `src/`의 원본 HTML을 수정합니다.
+1. `src/`의 원본 HTML을 직접 수정합니다. (`build/patch_*.py` 같은 치환 패치 파일은 더 이상 쓰지 않습니다.)
 2. `python3 build/build.py`를 실행하면 `index.html`이 새로 만들어집니다.
+   - `python3 tools/check_build.py` — 커밋된 `index.html`이 원본 빌드 결과와 같은지 확인
+   - `tools/regress/gate.sh` — 기능이 사라지거나 깨지지 않았는지 확인 (`tools/regress/README.md` 참고)
 3. 커밋하고 푸시하면 모든 현장 화면이 1~2분 안에 업데이트됩니다.
 
 

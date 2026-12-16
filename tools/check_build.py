@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 안전망 0단계: 빌드 일치 검사
-#   1) src + build/patch_*.py 로 빌드한 결과가 커밋된 index.html 과 바이트 단위로 같은가
+#   1) src 로 빌드한 결과가 커밋된 index.html 과 바이트 단위로 같은가
 #   2) 산출물 안의 인라인 스크립트가 문법 오류 없이 파싱되는가 (node 있을 때)
 # 사용: python3 tools/check_build.py
 # 종료코드: 0 = 통과, 1 = 불일치/오류
@@ -31,7 +31,7 @@ def main():
             i = next((k for k in range(min(len(a), len(b))) if a[k] != b[k]), min(len(a), len(b)))
             fail(f"빌드 결과가 커밋된 index.html 과 다릅니다. "
                  f"(빌드 {len(a)}B vs 커밋 {len(b)}B, 첫 차이 오프셋 {i})")
-        print(f"✅ 빌드 일치: index.html == src+patches 빌드 결과 ({len(built)//1024} KB)")
+        print(f"✅ 빌드 일치: index.html == src 빌드 결과 ({len(built)//1024} KB)")
 
     # 인라인 스크립트 문법 검사 (node 있을 때만)
     node = shutil.which("node")
