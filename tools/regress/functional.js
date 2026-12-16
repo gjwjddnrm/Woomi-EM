@@ -174,6 +174,41 @@ async function run() {
     await ctx.close();
   } catch(e){ out.errors.security = e.message; }
 
+  // ---------- 클릭 스윕: 살아 있는 화면의 보이는 버튼을 모두 눌러 스크립트 오류 수집 ----------
+  //  (지운 함수를 버튼이 부를 때만 나는 오류를 잡기 위함. 대화상자는 자동으로 닫히고 인쇄는 막음)
+  try {
+    const { ctx, page, errors } = await newApp(browser, PW);
+    page.on("dialog", d => d.dismiss().catch(() => {}));
+    page.on("filechooser", () => {});
+    const stub = () => { window.print = () => {}; window.open = () => null; HTMLAnchorElement.prototype.click = function(){}; };
+    await page.evaluate(stub);
+    const sweep = { clicked: 0, errors: [] };
+    const SCREENS = [["b3", "#form/byeolji-3-1", null], ["b56", "#form/byeolji-5", null], ["hotwork", "#hotwork", "#hotworkFrame"]];
+    for (const [name, hash, frameSel] of SCREENS) {
+      await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(700);
+      const target = frameSel ? await (await page.$(frameSel)).contentFrame() : page;
+      if (frameSel) await target.evaluate(stub);
+      const n = await target.evaluate(() => document.querySelectorAll("button").length);
+      for (let i = 0; i < n; i++) {
+        const before = errors.length;
+        try {
+          if (!frameSel) await page.evaluate(h => { if (location.hash !== h) location.hash = h; }, hash);
+          const ok = await target.evaluate(i => {
+            const b = document.querySelectorAll("button")[i];
+            if (!b || !b.offsetParent || b.disabled) return false;
+            if (b.closest("#wsecLock,#wsecSettings,[data-wsec-lock],[data-wsec-settings]") || b.matches("[data-wsec-lock],[data-wsec-settings]")) return false;   // 보안(잠금/설정/삭제) 버튼은 제외
+            b.click(); return true;
+          }, i);
+          if (ok) { sweep.clicked++; await page.waitForTimeout(120); }
+        } catch (e) { /* 화면이 바뀌어 요소가 사라진 경우 등 */ }
+        for (const m of errors.slice(before)) if (m.startsWith("ERR")) sweep.errors.push(`${name}#${i}: ${m.slice(0, 140)}`);
+      }
+    }
+    sweep.errors = [...new Set(sweep.errors.map(e => e.replace(/^[^:]+: /, "")))].sort();
+    out.behavior.clickSweep = sweep;
+    await ctx.close();
+  } catch(e){ out.errors.clickSweep = e.message; }
+
   await browser.close();
   console.log(JSON.stringify(out, null, 2));
 }

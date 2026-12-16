@@ -52,6 +52,16 @@ def main():
     behav("behavior", "eduSave", {"persisted": True, "encryptedAtRest": True}, "교육일지 저장")
     behav("behavior", "backup", {"imported": True, "restored": True}, "백업 복원")
 
+    # 2-b) 클릭 스윕: 기준에 없던 스크립트 오류가 새로 생기면 회귀
+    bs, cs = base.get("behavior", {}).get("clickSweep"), cur.get("behavior", {}).get("clickSweep")
+    if bs is not None:
+        if not cs: problems.append("[동작회귀] 클릭 스윕 결과 없음")
+        else:
+            new = [e for e in cs.get("errors", []) if e not in set(bs.get("errors", []))]
+            if new: problems.append(f"[동작회귀] 버튼 클릭 시 새 오류 {len(new)}건: " + " | ".join(new[:5]))
+            if cs.get("clicked", 0) < bs.get("clicked", 0) * 0.9:
+                problems.append(f"[동작회귀] 눌린 버튼 수 감소 {bs.get('clicked')} → {cs.get('clicked')}")
+
     # 3) 보안 회귀
     sec = cur.get("security", {})
     if sec.get("xssExecuted", 0) != 0:

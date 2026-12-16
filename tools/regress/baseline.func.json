@@ -1745,13 +1745,19 @@
       "wiped": true,
       "imported": true,
       "restored": true
+    },
+    "clickSweep": {
+      "clicked": 131,
+      "errors": [
+        "ERR Cannot read properties of undefined (reading 'installFrame')"
+      ]
     }
   },
   "security": {
     "xssExecuted": 0,
     "backupIterCap": {
       "rejected": true,
-      "ms": 1
+      "ms": 2
     }
   },
   "errors": {
