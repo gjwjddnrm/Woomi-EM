@@ -19,7 +19,20 @@ def main():
     problems = []
 
     # 1) 인벤토리(화면별 버튼·입력·내비) 유실
+    # 1-a) 화면(…View)별: 개수까지 비교 (기준보다 줄면 유실)
+    from collections import Counter
+    bv, cv = base.get("inventory", {}).get("views", {}), cur.get("inventory", {}).get("views", {})
+    for view in bv:
+        if view not in cv:
+            problems.append(f"[화면유실] '{view}' 화면이 사라짐"); continue
+        for kind in ("ids", "buttons", "inputs"):
+            lost = Counter(bv[view].get(kind, [])) - Counter(cv[view].get(kind, []))
+            if lost:
+                items = [f"{k}×{n}" if n > 1 else k for k, n in lost.items()]
+                problems.append(f"[기능유실] {view}.{kind} 에서 {sum(lost.values())}개 줄어듦: " + ", ".join(map(repr, items[:8])) + (" ..." if len(items) > 8 else ""))
+
     for screen in base.get("inventory", {}):
+        if screen == "views": continue
         b = base["inventory"][screen]; c = cur.get("inventory", {}).get(screen, {})
         if c.get("MISSING"):
             problems.append(f"[화면유실] '{screen}' 화면/프레임이 사라짐"); continue

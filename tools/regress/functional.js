@@ -66,6 +66,22 @@ async function run() {
     // 안전점검
     await page.evaluate(() => location.hash = "#form/byeolji-5"); await page.waitForTimeout(800);
     out.inventory.inspect = await page.evaluate(collectDoc);
+    // 화면(…View)별 인벤토리: 요소 id + 라벨, 중복도 개수로 센다 (같은 라벨의 새 화면도 잡히게)
+    out.inventory.views = await page.evaluate(() => {
+      const res = {};
+      const lab = e => (e.textContent || e.value || "").trim().replace(/\s+/g, " ");
+      document.querySelectorAll('[id$="View"]').forEach(v => {
+        if (v.parentElement && v.parentElement.closest('[id$="View"]')) return;   // 바깥 화면에 포함
+        const ctl = [...v.querySelectorAll("button,[role=button],input,select,textarea")];
+        res[v.id] = {
+          ids: ctl.filter(e => e.id).map(e => e.id).sort(),
+          buttons: ctl.filter(e => e.matches("button,[role=button],input[type=button],input[type=submit]")).map(lab).filter(Boolean).sort(),
+          inputs: ctl.filter(e => e.matches("input:not([type=button]):not([type=submit]),select,textarea"))
+                     .map(e => e.id || e.getAttribute("data-k") || e.getAttribute("data-f") || ("type:" + e.type)).sort(),
+        };
+      });
+      return res;
+    });
     for (const k of ["main", "hotwork", "inspect"]) {
       if (out.inventory[k].buttons) out.inventory[k].buttons = uniqSort(out.inventory[k].buttons);
       if (out.inventory[k].inputs) out.inventory[k].inputs = uniqSort(out.inventory[k].inputs);
