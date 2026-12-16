@@ -21,7 +21,9 @@
 - **이 저장소에 현장 자료, 백업 파일(.woomi), 출력한 PDF를 절대 올리지 마세요.**
 
 ## 수정 방법
-1. `src/`의 원본 HTML을 직접 수정합니다. (`build/patch_*.py` 같은 치환 패치 파일은 더 이상 쓰지 않습니다.)
+1. `src/`의 원본 HTML을 직접 수정하거나, 예전처럼 `build/patch_*.py` 치환 패치를 새로 만들어 `build/build.py`에 연결합니다. 둘 다 됩니다.
+   - 지금까지의 패치는 원본에 반영(베이크)돼 있어요. 그 기능을 고칠 때는 원본을 고치거나, 그 위에 새 패치를 만들면 됩니다.
+   - 새 패치는 나중에 `python3 tools/bake.py patch_이름 --write`로 원본에 옮길 수 있어요(결과가 바이트 단위로 같을 때만 옮김).
 2. `python3 build/build.py`를 실행하면 `index.html`이 새로 만들어집니다.
    - `python3 tools/check_build.py` — 커밋된 `index.html`이 원본 빌드 결과와 같은지 확인
    - `tools/regress/gate.sh` — 기능이 사라지거나 깨지지 않았는지 확인 (`tools/regress/README.md` 참고)
