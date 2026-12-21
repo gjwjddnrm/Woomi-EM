@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+aNy1MYixNmaaIzNWahMdes1vEM96JG/a94CXBXOoVU=' 'sha256-Dr669ip+SCkl80AdGLiBUKrpisORYwwHIS0L8zsZTXs=' 'sha256-GFp6FfD2YLHJ3/9iqMnqvii227oOso/wUGNFrDnZ3Gw=' 'sha256-HiqYlR/28hcuAux2+Cl97WBwNEz4tEK0lq3AF5k2Sao=' 'sha256-nXDdD6pzztzCxnIvJ4uvRdt+T5U5gWeVL+l5T25ozZ4=' 'sha256-sDSEFkr0Xrappo0TFW+Hai2A7DLtlOvu7QbIB/s9tRg=' 'sha256-yJEQAz9XNjYo8iKd6lFXgluhd/tAq9Ah4QEiCvktBkM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src https://cdn.jsdelivr.net data: blob:; worker-src blob: https://cdn.jsdelivr.net; frame-src 'self' blob: data:; child-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+aNy1MYixNmaaIzNWahMdes1vEM96JG/a94CXBXOoVU=' 'sha256-Dr669ip+SCkl80AdGLiBUKrpisORYwwHIS0L8zsZTXs=' 'sha256-GFp6FfD2YLHJ3/9iqMnqvii227oOso/wUGNFrDnZ3Gw=' 'sha256-HiqYlR/28hcuAux2+Cl97WBwNEz4tEK0lq3AF5k2Sao=' 'sha256-PnjWRr5BrTNw51USzT9TyTj9J+qF2GdmRjifLYHVc7w=' 'sha256-nXDdD6pzztzCxnIvJ4uvRdt+T5U5gWeVL+l5T25ozZ4=' 'sha256-yJEQAz9XNjYo8iKd6lFXgluhd/tAq9Ah4QEiCvktBkM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src https://cdn.jsdelivr.net data: blob:; worker-src blob: https://cdn.jsdelivr.net; frame-src 'self' blob: data:; child-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="color-scheme" content="only light" />
@@ -4492,6 +4492,7 @@ html.wsec-locked #wsecLock{ display:flex; }
         <div class="field"><label for="b3a-miss-cnt">미실시 근로자수</label><input type="text" id="b3a-miss-cnt" placeholder="0" /></div>
         <div class="field"><label for="b3a-target-trade">대상 공종(협력업체) 요약</label><input type="text" id="b3a-target-trade" placeholder="예) 용접·화기작업 공종 (선택)" /></div>
       </div>
+      <div class="field" style="margin-top:10px"><label for="b3a-cnt-note">인원 특이사항 <small style="font-weight:400;color:#8a93a3">(쓴 날만 서식에 들어가요)</small></label><textarea id="b3a-cnt-note" rows="2" placeholder="예) 우천으로 외부 작업자 2명 미출역"></textarea></div>
       <div style="display:none">
       <label style="margin-top:10px;display:block">협력업체별 인원 · 역할</label>
       <input type="hidden" id="b3a-workers" />
@@ -4609,12 +4610,12 @@ html.wsec-locked #wsecLock{ display:flex; }
           <td colspan="4">□ 일자 : <span id="b3a-pv-date">&nbsp;</span> <span id="b3a-pv-time"></span> &nbsp;/&nbsp; □ 장소 : <span id="b3a-pv-place">&nbsp;</span></td>
         </tr>
         <tr>
-          <td class="label" rowspan="4">인원</td>
+          <td class="label" rowspan="4" id="b3a-pv-cnt-label">인원</td>
           <td class="nowrap">구분</td><td class="nowrap" style="width:1%; padding-left:4px; padding-right:4px; text-align:center;">계</td><td colspan="2" class="nowrap">대상 공종 (협력업체)</td>
         </tr>
         <tr><td class="nowrap">대상 근로자수</td><td id="b3a-pv-target-cnt" style="text-align:center">&nbsp;</td><td colspan="2" rowspan="3" class="trade-cell" id="b3a-pv-target-trade">&nbsp;</td></tr>
         <tr><td class="nowrap">실시 근로자수</td><td id="b3a-pv-done-cnt" style="text-align:center">&nbsp;</td></tr>
-        <tr><td class="nowrap">미 실시 근로자수</td><td id="b3a-pv-miss-cnt" style="text-align:center">&nbsp;</td></tr>
+        <tr><td class="nowrap">미 실시 근로자수</td><td id="b3a-pv-miss-cnt" style="text-align:center">&nbsp;</td></tr><tr id="b3a-pv-cntnote-row" style="display:none"><td class="nowrap">특이사항</td><td colspan="3" id="b3a-pv-cntnote" style="white-space:pre-line;text-align:left"></td></tr>
         <tr><td class="label">주요내용</td><td colspan="4" class="empty-tall" id="b3a-pv-main">&nbsp;</td></tr>
         <tr id="b3a-pv-lack-row"><td class="label">미비점</td><td colspan="4" id="b3a-pv-lack">&nbsp;</td></tr>
         <tr id="b3a-pv-improve-row"><td class="label">개선사항</td><td colspan="4" id="b3a-pv-improve">&nbsp;</td></tr>
@@ -6825,7 +6826,7 @@ html.wsec-locked #wsecLock{ display:flex; }
   /* ================= 별지 3-1: 소방안전 교육 및 훈련 결과 보고서 ================= */
   const B3A_STORAGE_KEY = "fireplan_byeolji3a_v1";
   const B3A_TEXT_FIELDS = ["b3a-date","b3a-place","b3a-target-cnt","b3a-done-cnt","b3a-miss-cnt","b3a-target-trade",
-    "b3a-time-start","b3a-time-end","b3a-workers","b3a-photo-note","b3a-date-note","b3a-check-note","b3a-main","b3a-lack","b3a-improve","b3a-officer-title","b3a-officer-name","b3a-proxy-name"];
+    "b3a-time-start","b3a-time-end","b3a-workers","b3a-photo-note","b3a-date-note","b3a-check-note","b3a-cnt-note","b3a-main","b3a-lack","b3a-improve","b3a-officer-title","b3a-officer-name","b3a-proxy-name"];
   const B3A_CHECK_FIELDS = ["b3a-proxy-on","b3a-chk-edu","b3a-chk-training","b3a-chk-recruit","b3a-chk-fire","b3a-chk-init-edu","b3a-chk-evac","b3a-chk-init-training"];
   const B3A_LOG_KEY = "fireplan_byeolji3a_log_v1";
   const B3A_SIGNATURE_DEFAULT_KEY = "fireplan_b3a_signature_default_v1";
@@ -7507,6 +7508,8 @@ html.wsec-locked #wsecLock{ display:flex; }
     document.getElementById("b3a-pv-target-cnt").textContent = document.getElementById("b3a-target-cnt").value || "\u00A0";
     document.getElementById("b3a-pv-done-cnt").textContent = document.getElementById("b3a-done-cnt").value || "\u00A0";
     document.getElementById("b3a-pv-miss-cnt").textContent = document.getElementById("b3a-miss-cnt").value || "\u00A0";
+    { const __cn = (document.getElementById("b3a-cnt-note").value || "").trim(), __row = document.getElementById("b3a-pv-cntnote-row");   // (WOOMI) 인원 특이사항: 쓴 날만
+      document.getElementById("b3a-pv-cntnote").textContent = __cn; __row.style.display = __cn ? "" : "none"; document.getElementById("b3a-pv-cnt-label").rowSpan = __cn ? 5 : 4; }
     {
       const ts = document.getElementById("b3a-time-start").value, te = document.getElementById("b3a-time-end").value;
       document.getElementById("b3a-pv-time").textContent = "";   // 교육시간은 표시하지 않음
