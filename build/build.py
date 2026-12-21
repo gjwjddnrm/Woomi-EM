@@ -54,6 +54,9 @@ for _o, _n in _m9.PAIRS: B = rep(B, _o, _n)
 # 화기작업: 허가서 PDF의 작업자 명단·화기작업자 읽기
 _spW = _u2.spec_from_file_location("patch_hotwork_workers", HERE / "patch_hotwork_workers.py"); _mW = _u2.module_from_spec(_spW); _spW.loader.exec_module(_mW)
 for _o, _n in _mW.PAIRS: B = rep(B, _o, _n)
+# 화기작업: 글자 정보가 없는 허가서 PDF는 글자 인식(OCR)으로 읽기
+_spO = _u2.spec_from_file_location("patch_hotwork_ocr", HERE / "patch_hotwork_ocr.py"); _mO = _u2.module_from_spec(_spO); _spO.loader.exec_module(_mO)
+for _o, _n in _mO.PAIRS: B = rep(B, _o, _n)
 # 소방안전관리자 이름 바꾸면 바로 반영 (화기작업 쪽)
 _spM = _u2.spec_from_file_location("patch_mgrname", HERE / "patch_mgrname.py"); _mM = _u2.module_from_spec(_spM); _spM.loader.exec_module(_mM)
 for _o, _n in _mM.PAIRS_B: B = rep(B, _o, _n)
