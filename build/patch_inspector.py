@@ -24,7 +24,11 @@ JS = r'''
     try{ saveB6Meta(); }catch(e){}
     try{ renderB9Form(); }catch(e){}
     try{ b56RenderSigs(); }catch(e){}
+    try{ const el = document.getElementById("b3a-officer-name"); if(el && !b3aEditingId && el.value.trim() !== B5_FIXED_INSPECTOR){ el.value = B5_FIXED_INSPECTOR; el.dispatchEvent(new Event("input", { bubbles:true })); } }catch(e){}
+    try{ const f = document.getElementById("hotworkFrame"), w = f && f.contentWindow; if(w && typeof w.__wSyncMgr === "function") w.__wSyncMgr(); }catch(e){}
   }
+  // 화기작업 화면에서 소방안전관리자 이름을 고쳤을 때 (같은 저장값을 씀)
+  window.__wSyncInspector = function(){ b56SetInspector(b56CustomInspector(), null); };
   (function setupB56Inspector(){
     [["b5-inspector", "점검자 이름을 바꾸면 계속 그 이름으로 들어가요 (비우면 로그인한 관리자)"], ["b6-confirmer", "확인자 = 별지 5 점검자와 같은 사람이에요. 바꾸면 계속 그 이름으로 들어가요 (비우면 로그인한 관리자)"]].forEach(([id, tip]) => {
       const el = document.getElementById(id); if(!el) return;
@@ -47,10 +51,8 @@ PAIRS_A = [
     # 기록을 열 때: 칸에는 지금 점검자 이름
     ('    saveB5Rows(); saveB6Rows(); saveB9Rows(); loadB5Meta(); loadB6Meta(); renderB5Form(); renderB6Form(); renderB9Form(); b56RenderSigs();',
      '    saveB5Rows(); saveB6Rows(); saveB9Rows(); loadB5Meta(); loadB6Meta(); renderB5Form(); renderB6Form(); renderB9Form(); b56RenderSigs();\n    try{ b56SyncInspector(null); }catch(e){}'),
-    # 로그인 이름을 바꿨을 때: 직접 바꾼 점검자 이름이 있으면 그대로 둠
-    ('    B5_FIXED_INSPECTOR = nw;\n', '    if(!b56CustomInspector()) B5_FIXED_INSPECTOR = nw;\n'),
-    ('      const pi = document.getElementById("b5-pdf-r-inspector"); if(pi) pi.value = nw;',
-     '      if(b56CustomInspector()) throw 0;   // 점검자를 직접 바꿔 둔 경우는 그대로\n      const pi = document.getElementById("b5-pdf-r-inspector"); if(pi) pi.value = nw;'),
-    ('    }catch(e){ console.error(e); }\n    try{   // 화기작업', '    }catch(e){ if(e !== 0) console.error(e); }\n    try{   // 화기작업'),
+    # 보안 설정에서 이름을 바꾸면: 직접 바꿔 둔 이름은 지우고 새 이름이 모든 서류에
+    ('    B5_FIXED_INSPECTOR = nw;\n', '    try{ localStorage.removeItem("' + KEY + '"); }catch(e){}   // (WOOMI) 마지막으로 바꾼 이름이 모든 서류에\n    B5_FIXED_INSPECTOR = nw;\n'),
+    ('nameEl.value = (function(){ try{ return (window.WoomiSec', 'nameEl.value = (function(){ try{ return (localStorage.getItem("' + KEY + '") || "").trim(); }catch(e){ return ""; } })() || (function(){ try{ return (window.WoomiSec'),
     ('  load();\n  wireHomeCoverInputs();', JS + '  load();\n  wireHomeCoverInputs();'),
 ]
